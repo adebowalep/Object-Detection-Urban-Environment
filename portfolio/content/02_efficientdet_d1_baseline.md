@@ -88,7 +88,7 @@ measures inference latency.
 - **Losses stay close.** Validation loss falls from 1.27 and ends about 0.04 above training loss, which shows
   no strong sign of overfitting within 2,000 steps.
 - **Object size dominates.** Large objects score far higher than small ones, and most boxes are small.
-- **Cyclists were not detected in evaluation.** Cyclist AP is 0.0000 at the end of training. Rarity (214
+- **Cyclists were not detected in evaluation.** Cyclist AP is 0.0000 at all five evaluated checkpoints. Rarity (214
   training boxes) is a plausible cause, but this run does not establish it.
 - **Scope.** This is one short run with no fixed seed on a small validation set. These scores do not show
   that the model is suitable for safety-critical driving.

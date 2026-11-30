@@ -72,4 +72,9 @@ the gap between training and validation loss, latency and training cost.
 The selection rule was fixed before training: the highest validation mAP wins, and if models are within 0.01
 of each other, the one with the lowest latency wins.
 
-<!-- cell: cc8b3808 from=1_model_training/1_train_model.ipynb -->
+<!-- cell: cc8b3808 quiet from=1_model_training/1_train_model.ipynb -->
+
+The full table, which marks any model that has not been run, is in
+[`reports/MODEL_COMPARISON.md`](../reports/MODEL_COMPARISON.md).
+
+![Model comparison](../reports/figures/model_comparison.png)

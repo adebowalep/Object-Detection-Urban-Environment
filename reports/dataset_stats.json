@@ -1,0 +1,70 @@
+{
+  "train": {
+    "files": 84,
+    "images": 1679,
+    "image_sizes": {
+      "640x640": 1679
+    },
+    "class_ids": [
+      1,
+      2,
+      4
+    ],
+    "objects_per_class": {
+      "vehicle": 27907,
+      "pedestrian": 8015,
+      "cyclist": 214
+    },
+    "images_containing_class": {
+      "vehicle": 1613,
+      "pedestrian": 831,
+      "cyclist": 163
+    },
+    "objects_per_image": {
+      "mean": 21.522334723049433,
+      "median": 17.0,
+      "max": 76
+    },
+    "box_size_coco_buckets": {
+      "small (<32px)": 27485,
+      "medium (32-96px)": 7006,
+      "large (>=96px)": 1645
+    },
+    "median_brightness": 104.30462076822917,
+    "dark_images (mean grey < 60)": 163
+  },
+  "val": {
+    "files": 13,
+    "images": 258,
+    "image_sizes": {
+      "640x640": 258
+    },
+    "class_ids": [
+      1,
+      2,
+      4
+    ],
+    "objects_per_class": {
+      "vehicle": 5963,
+      "pedestrian": 2114,
+      "cyclist": 42
+    },
+    "images_containing_class": {
+      "vehicle": 258,
+      "pedestrian": 162,
+      "cyclist": 42
+    },
+    "objects_per_image": {
+      "mean": 31.468992248062015,
+      "median": 30.0,
+      "max": 76
+    },
+    "box_size_coco_buckets": {
+      "small (<32px)": 6682,
+      "medium (32-96px)": 1172,
+      "large (>=96px)": 265
+    },
+    "median_brightness": 116.18981526692708,
+    "dark_images (mean grey < 60)": 20
+  }
+}

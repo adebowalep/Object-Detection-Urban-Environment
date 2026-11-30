@@ -21,7 +21,7 @@
 
 | Experiment | Job name | Status | Start | End | Billable s | Model artifact |
 |---|---|---|---|---|---|---|
-| EfficientDet D1 640x640 (baseline) | not run | | | | | |
+| EfficientDet D1 640x640 (baseline) | tf2-od-effdet-d1-2026-11-30-22-14-36-273 | Completed | 2026-11-30 22:15:47.151000+00:00 | 2026-11-30 23:10:04.929000+00:00 | 3257 | `s3://sagemaker-us-east-1-<ACCOUNT_ID>/tf2-od-effdet-d1/tf2-od-effdet-d1-2026-11-30-22-14-36-273/output/model.tar.gz` |
 | Faster R-CNN ResNet50 V1 640x640 | not run | | | | | |
 | SSD MobileNet V2 FPNLite 640x640 | not run | | | | | |
 <!-- generated:end -->

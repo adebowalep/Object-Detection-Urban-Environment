@@ -33,3 +33,9 @@ data/test_video/
 data/tfrecords/
 data/animation.gif
 outputs/*.avi
+
+# Waymo-derived street images: kept locally, not published (dataset terms)
+reports/figures/dataset_examples.png
+evidence/screenshots/E01_dataset_examples.*
+evidence/screenshots/E08_*
+evidence/screenshots/E11_*

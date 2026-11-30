@@ -38,4 +38,6 @@ and bucket names. Never capture access keys or session tokens.
 1. Copy the project and run `python scripts/sanitize_notebooks.py` in the copy; then search it for any
    remaining identifiers.
 2. Put a short clip or GIF of your own output video at the top of the README.
-3. Check the Udacity honor code and the Waymo Open Dataset terms before publishing publicly.
+3. Street images (E01 examples, E08, E11 and the example figure) are ignored by Git. Publish them only if
+   the dataset terms allow it.
+4. Check the Udacity honor code and the Waymo Open Dataset terms before publishing publicly.
