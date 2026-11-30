@@ -4,8 +4,10 @@ Detecting **vehicles, pedestrians and cyclists** in street scenes derived from t
 [Waymo Open Dataset](https://waymo.com/open/), using transfer learning with the TensorFlow 2 Object
 Detection API on AWS SageMaker (Python SDK v3).
 
-> **Project status:** code, configurations and tests are ready. The training jobs and deployment have
-> **not been run yet**, so there are no results in this repository.
+> **Project status:** dataset analysis and the EfficientDet D1 baseline are done (mAP 0.0711 after
+> 2,000 steps; cyclist AP 0.0000). The other two models and the deployment have **not been run yet**.
+
+**Read the project:** the notebooks in [`portfolio/`](portfolio/) explain each stage.
 
 ## What it does
 
