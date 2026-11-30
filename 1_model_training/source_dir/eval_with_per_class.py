@@ -45,6 +45,18 @@ def compute_metrics_and_save(self, *args, **kwargs):
     return summary, per_category
 
 
+def without_wait(eval_continuously):
+    """model_main_tf2.py waits 300 s between checkpoints, as it expects training to run
+    alongside. Here each call evaluates one finished checkpoint, so that wait is billed idle time."""
+    def run(*args, **kwargs):
+        kwargs['wait_interval'] = 0
+        return eval_continuously(*args, **kwargs)
+    return run
+
+
 if __name__ == '__main__':
+    from object_detection import model_lib_v2
+
     coco_tools.COCOEvalWrapper.ComputeMetrics = compute_metrics_and_save
+    model_lib_v2.eval_continuously = without_wait(model_lib_v2.eval_continuously)
     runpy.run_path('model_main_tf2.py', run_name='__main__')

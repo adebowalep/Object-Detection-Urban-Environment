@@ -113,6 +113,10 @@ def test_per_class_ap(tmp_path, monkeypatch):
     assert saved['per_class']['vehicle']['AP50'] == pytest.approx(0.7)
     assert saved['per_class']['cyclist']['AP'] is None
 
+    # model_main_tf2.py passes wait_interval=300; the wrapper removes only that wait.
+    seen = wrapper.without_wait(lambda **kwargs: kwargs)(wait_interval=300, timeout=10)
+    assert seen == {'wait_interval': 0, 'timeout': 10}
+
 
 @pytest.mark.parametrize('path', NOTEBOOKS, ids=lambda p: p.name)
 def test_notebook_installs_what_the_lab_kernel_lacks(path):
