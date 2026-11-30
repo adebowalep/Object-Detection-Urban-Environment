@@ -1,0 +1,7 @@
+pytest
+numpy
+opencv-python
+matplotlib
+Pillow
+six
+nbformat

@@ -1,0 +1,35 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# Credentials - never commit
+.env
+*.pem
+*credentials*
+.aws/
+
+# TensorFlow / training artifacts
+1_model_training/docker/models/
+1_model_training/docker/ecr_image_fullname.txt
+1_model_training/build/
+1_model_training/source_dir/checkpoint/
+1_model_training/source_dir/model_main_tf2.py
+1_model_training/source_dir/exporter_main_v2.py
+checkpoint/
+*.tar.gz
+*.tfrecord
+saved_model/
+logs/
+backups/
+dist/
+
+# Large media: test frames come from the Udacity starter repo (see docs/ENVIRONMENT_SETUP.md)
+data/test_video/
+data/tfrecords/
+data/animation.gif
+outputs/*.avi

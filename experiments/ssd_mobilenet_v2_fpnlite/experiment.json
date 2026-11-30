@@ -1,0 +1,9 @@
+{
+  "name": "ssd_mobilenet_v2_fpnlite",
+  "title": "SSD MobileNet V2 FPNLite 640x640",
+  "baseline": false,
+  "job_base_name": "tf2-od-ssd-mnv2",
+  "checkpoint_dir_in_archive": "ssd_mobilenet_v2_fpnlite_640x640_coco17_tpu-8",
+  "checkpoint_url": "http://download.tensorflow.org/models/object_detection/tf2/20200711/ssd_mobilenet_v2_fpnlite_640x640_coco17_tpu-8.tar.gz",
+  "config_source": "TF2 Model Zoo configs/tf2/ssd_mobilenet_v2_fpnlite_640x640_coco17_tpu-8.config"
+}

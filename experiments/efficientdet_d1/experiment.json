@@ -1,0 +1,9 @@
+{
+  "name": "efficientdet_d1",
+  "title": "EfficientDet D1 640x640 (baseline)",
+  "baseline": true,
+  "job_base_name": "tf2-od-effdet-d1",
+  "checkpoint_dir_in_archive": "efficientdet_d1_coco17_tpu-32",
+  "checkpoint_url": "http://download.tensorflow.org/models/object_detection/tf2/20200711/efficientdet_d1_coco17_tpu-32.tar.gz",
+  "config_source": "Udacity starter pipeline.config"
+}
