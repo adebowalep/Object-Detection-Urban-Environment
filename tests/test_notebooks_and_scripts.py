@@ -112,3 +112,13 @@ def test_per_class_ap(tmp_path, monkeypatch):
     assert saved['per_class']['vehicle']['AP'] == pytest.approx(0.25)
     assert saved['per_class']['vehicle']['AP50'] == pytest.approx(0.7)
     assert saved['per_class']['cyclist']['AP'] is None
+
+
+@pytest.mark.parametrize('path', NOTEBOOKS, ids=lambda p: p.name)
+def test_notebook_installs_what_the_lab_kernel_lacks(path):
+    """The lab's conda_python3 kernel has no OpenCV, so each notebook installs its own."""
+    code = [c.source for c in nbformat.read(path, as_version=4).cells if c.cell_type == 'code']
+    installs = '\n'.join(line for source in code for line in source.split('\n') if line.startswith('%pip install'))
+    assert 'matplotlib' in installs
+    if path.name in ('0_explore_dataset.ipynb', '2_deploy_model.ipynb'):
+        assert 'opencv-python-headless' in installs
