@@ -12,11 +12,11 @@ and bucket names. Never capture access keys or session tokens.
 | [x] | E01 | after dataset notebook | class counts, overview and example figures (also saved to `reports/figures/`) | data understanding |
 | [x] | E02 | before training | the three service quotas | rubric support |
 | [x] | E03 | after image push | ECR repository and image tag | MLOps |
-| EfficientDet, SSD | E04 | during **each** job | training job InProgress | execution proof |
-| EfficientDet, SSD | E05 | after **each** job | job page: Completed, billable time, S3 artifact | reproducibility |
-| EfficientDet, SSD | E06 | after **each** job | CloudWatch: final `Eval metrics at step` and `PER_CLASS_METRICS` | measured mAP |
-| EfficientDet, SSD | E07 | after **each** job | TensorBoard loss and mAP curves | rubric: loss discussion |
-| EfficientDet, SSD | E08 | after **each** job | TensorBoard Images tab | qualitative results |
+| [x] | E04 | during **each** job | training job InProgress | execution proof |
+| [x] | E05 | after **each** job | job page: Completed, billable time, S3 artifact | reproducibility |
+| [x] | E06 | after **each** job | CloudWatch: final `Eval metrics at step` and `PER_CLASS_METRICS` | measured mAP |
+| [x] | E07 | after **each** job | TensorBoard loss and mAP curves | rubric: loss discussion |
+| [x] | E08 | after **each** job | TensorBoard Images tab | qualitative results |
 | [ ] | E09 | endpoint ready | endpoint InService, instance type | **deployment proof** |
 | [ ] | E10 | after inference | saved deployment notebook with outputs | **rubric** |
 | [ ] | E11 | after video | one frame each with vehicle, pedestrian, cyclist; keep `output.avi` | **rubric and showcase** |

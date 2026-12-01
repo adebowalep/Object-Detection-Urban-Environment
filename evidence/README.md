@@ -24,9 +24,12 @@ Files marked *local only* show Waymo street images and are not published.
 |---|---|
 | [E04_effdet_inprogress.png](screenshots/E04_effdet_inprogress.png) | EfficientDet D1 job in progress |
 | [E04_ssd_inprogress.png](screenshots/E04_ssd_inprogress.png) | SSD MobileNet V2 job in progress |
+| [E04_frcnn_inprogress.png](screenshots/E04_frcnn_inprogress.png) | Faster R-CNN job in progress, with the two completed jobs |
 | [E05_both_jobs_completed.png](screenshots/E05_both_jobs_completed.png) | Both jobs completed (older jobs in the list are not part of this project) |
 | [E05_effdet_completed.png](screenshots/E05_effdet_completed.png) | EfficientDet D1: completed, 3257 billable seconds |
 | [E05_ssd_completed.png](screenshots/E05_ssd_completed.png) | SSD: completed, 1048 billable seconds |
+| [E05_frcnn_completed.png](screenshots/E05_frcnn_completed.png) | Faster R-CNN: completed, 1365 billable seconds |
+| [E05_all_three_completed.png](screenshots/E05_all_three_completed.png) | All three project jobs completed |
 
 ## Metrics
 
@@ -44,6 +47,9 @@ Files marked *local only* show Waymo street images and are not published.
 | [E06_effdet_eval_all_checkpoints.png](screenshots/E06_effdet_eval_all_checkpoints.png) | EfficientDet D1 evaluation lines, all five checkpoints |
 | [E06_ssd_final_metrics.jpg](screenshots/E06_ssd_final_metrics.jpg) | SSD final COCO and per-class metrics from CloudWatch |
 | [E06_ssd_results_table.png](screenshots/E06_ssd_results_table.png) | SSD results table collected in the notebook |
+| [E06_frcnn_training_log_steps_100_to_900.png](screenshots/E06_frcnn_training_log_steps_100_to_900.png) | Faster R-CNN training loss and step time, steps 100 to 900 |
+| [E06_frcnn_final_metrics.png](screenshots/E06_frcnn_final_metrics.png) | Faster R-CNN final COCO and per-class metrics from CloudWatch |
+| [E06_frcnn_results_table.png](screenshots/E06_frcnn_results_table.png) | Faster R-CNN results table collected in the notebook |
 
 ## TensorBoard
 
@@ -51,12 +57,14 @@ Files marked *local only* show Waymo street images and are not published.
 |---|---|
 | [E07_effdet_tensorboard_map_loss.jpg](screenshots/E07_effdet_tensorboard_map_loss.jpg) | EfficientDet D1 mAP and loss, no smoothing |
 | [E07_comparison_effdet_ssd_map_loss.jpg](screenshots/E07_comparison_effdet_ssd_map_loss.jpg) | EfficientDet D1 and SSD on the same axes, no smoothing |
+| [E07_all_three_models_map.jpg](screenshots/E07_all_three_models_map.jpg) | Validation mAP, AP50 and AP75 for all three models, no smoothing |
+| [E07_all_three_models_loss.jpg](screenshots/E07_all_three_models_loss.jpg) | Training and validation total loss for all three models, no smoothing |
 | `E08_effdet_tensorboard_images_side_by_side.jpg` (local only) | EfficientDet D1 predictions beside ground truth |
 | `E08_effdet_tensorboard_image_detail.jpg` (local only) | EfficientDet D1 predictions, enlarged |
 | `E08_ssd_and_effdet_tensorboard_images.jpg` (local only) | Predictions beside ground truth for both models (different frames) |
+| `E08_all_three_models_images.jpg` (local only) | Predictions beside ground truth for all three models (different frames) |
 
 ## Still to capture
 
-- Faster R-CNN: E04 to E08.
 - Deployment and video: E09 to E12.
 - Cleanup and final cost: E13 to E15.

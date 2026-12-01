@@ -64,8 +64,23 @@ measures inference latency.
 
 <!-- cell: 3715c4ed -->
 
-Read the table and curves above together: overall COCO mAP, AP for each class, AP by object size,
-the gap between training and validation loss, latency and training cost.
+## Analysis
+
+| Step | mAP (IoU 0.50 to 0.95) |
+|---|---|
+| 0 (before training) | 0.0000 |
+| 500 | 0.0832 |
+| 1,000 | 0.0910 |
+| 1,500 | 0.1024 |
+| 2,000 | 0.1061 |
+
+- **Fast start, steady gains.** After 500 steps it already scores above the final result of both single-stage
+  models, and mAP is still rising slowly when training stops.
+- **First model to score on cyclists.** Cyclist AP is 0.0267 (AP50 0.0564). That is low, and with only 42
+  validation cyclists it is also a noisy estimate, so it does not show reliable cyclist detection.
+- **Losses.** Validation total loss falls to 0.9992, against 0.8119 for the final training reading. Single
+  training readings jump from batch to batch, and total loss is not comparable between architectures.
+- **The price is size and speed.** It is the largest model and has the highest latency of the three.
 
 ## Comparing the three models
 
@@ -74,7 +89,30 @@ of each other, the one with the lowest latency wins.
 
 <!-- cell: cc8b3808 quiet from=1_model_training/1_train_model.ipynb -->
 
-The full table, which marks any model that has not been run, is in
-[`reports/MODEL_COMPARISON.md`](../reports/MODEL_COMPARISON.md).
+| Metric | EfficientDet D1 | SSD MobileNet V2 | Faster R-CNN ResNet50 |
+|---|---|---|---|
+| mAP (IoU 0.50 to 0.95) | 0.0711 | 0.0792 | **0.1061** |
+| AP50 / AP75 | 0.1647 / 0.0544 | 0.1640 / 0.0694 | **0.2182 / 0.0913** |
+| Small objects | 0.0300 | 0.0305 | **0.0473** |
+| Medium / large objects | 0.2402 / 0.5713 | 0.2754 / 0.6697 | **0.3893 / 0.8172** |
+| Vehicle AP | 0.1608 | 0.1869 | **0.2125** |
+| Pedestrian AP | 0.0526 | 0.0506 | **0.0792** |
+| Cyclist AP | 0.0000 | 0.0000 | **0.0267** |
+| Median latency on ml.g5.xlarge | 28.7 ms | **15.8 ms** | 35.9 ms |
+| Saved model size | 51.0 MB | **16.5 MB** | 118.5 MB |
+| Billable time / estimated cost | 54.3 min / $1.27 | **17.5 min / $0.41** | 22.8 min / $0.53 |
 
-![Model comparison](../reports/figures/model_comparison.png)
+**Selected model: Faster R-CNN ResNet50.** Its mAP is 0.027 above the next best, well outside the 0.01 tie
+margin, so latency does not decide. It leads on every accuracy measure in the table. SSD MobileNet V2 remains
+the better choice where speed and model size matter more than accuracy.
+
+These are single short runs without a fixed seed on a small validation set, and none of these scores shows
+suitability for safety-critical driving.
+
+## Proof of execution
+
+![All three training jobs completed](../evidence/screenshots/E05_all_three_completed.png)
+
+![Validation mAP for all three models](../evidence/screenshots/E07_all_three_models_map.jpg)
+
+![Training and validation loss for all three models](../evidence/screenshots/E07_all_three_models_loss.jpg)

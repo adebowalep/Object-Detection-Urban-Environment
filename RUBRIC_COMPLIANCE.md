@@ -6,27 +6,27 @@ marked PASS from code alone. Update this table after the runs; the block at the 
 
 | # | Requirement | Evidence location | Status | Actual result | Outstanding |
 |---|---|---|---|---|---|
-| A1 | Two pretrained non-EfficientNet models tried | `experiments/ssd_mobilenet_v2_fpnlite/`, `experiments/faster_rcnn_resnet50/` | NOT TESTED | configs parse against the API schema; not trained | run notebooks 1b, 1c |
-| A2 | `pipeline.config` and notebooks submitted for all models | `experiments/*/pipeline.config`, `1_model_training/1*.ipynb` | NOT TESTED | files written; notebooks not executed | execute and save notebooks |
-| B1 | mAP of the models tried | `reports/MODEL_COMPARISON.md`, write-up | NOT TESTED | none yet | training |
-| B2 | Validation loss against training loss | `reports/figures/*_training_curves.png`, write-up section 3 | NOT TESTED | none yet | analysis |
-| B3 | Was the behaviour expected | write-up section 4 | NOT TESTED | none yet | analysis |
-| B4 | How to improve further | write-up section 6 | NOT TESTED | candidate list only | tie to results |
-| B5 | Best model chosen with evidence | `reports/MODEL_SELECTION.md` | NOT TESTED | rule fixed, no selection | training |
+| A1 | Two pretrained non-EfficientNet models tried | `experiments/ssd_mobilenet_v2_fpnlite/`, `experiments/faster_rcnn_resnet50/` | PASS | SSD MobileNet V2 and Faster R-CNN ResNet50 trained, both jobs Completed | none |
+| A2 | `pipeline.config` and notebooks submitted for all models | `experiments/*/pipeline.config`, `1_model_training/1*.ipynb` | PASS | three configs; executed notebooks saved (street images and account ids removed from the published copy) | submit the course notebooks |
+| B1 | mAP of the models tried | `reports/MODEL_COMPARISON.md`, write-up | PASS | mAP 0.0711, 0.0792, 0.1061 | none |
+| B2 | Validation loss against training loss | `reports/figures/*_training_curves.png`, write-up section 3 | PASS | curves and write-up section 3 | author review of the wording |
+| B3 | Was the behaviour expected | write-up section 4 | PASS | write-up section 4 | author review of the wording |
+| B4 | How to improve further | write-up section 6 | PASS | write-up section 6 | author review of the wording |
+| B5 | Best model chosen with evidence | `reports/MODEL_SELECTION.md` | PASS | Faster R-CNN selected by the rule fixed beforehand | none |
 | C1 | `2_deploy_model.ipynb` completed and run; best model deployed | the notebook, `outputs/deployment_record.json` | NOT TESTED | frame-to-video cells smoke-tested with fake responses only | deploy |
 | C2 | Video with vehicle, pedestrian and cyclist detections from the deployed model | `outputs/output.avi`, `outputs/detection_summary.json` | NOT TESTED | none yet | inference; watch the video |
 
 <!-- audit:start -->
-Automated audit, 2026-12-01T01:02:59+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
+Automated audit, 2026-12-01T01:56:26+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
 
 | Check | Status | Evidence |
 |---|---|---|
-| A1 two non-EfficientNet models trained | NOT TESTED / INCOMPLETE | experiments/*/job.json, results.json |
+| A1 two non-EfficientNet models trained | PASS | experiments/*/job.json, results.json |
 | A2 pipeline.config for every model is consistent | PASS | experiments/*/pipeline.config (static check) |
-| A2 every training notebook executed | NOT TESTED / INCOMPLETE | 1_model_training/*.ipynb |
-| B mAP measured for all models | NOT TESTED / INCOMPLETE | reports/MODEL_COMPARISON.md |
-| B write-up completed (no "To be written" left) | NOT TESTED / INCOMPLETE | 1_train_model.ipynb |
-| B model selected | NOT TESTED / INCOMPLETE | reports/MODEL_SELECTION.md |
+| A2 every training notebook executed | PASS | 1_model_training/*.ipynb |
+| B mAP measured for all models | PASS | reports/MODEL_COMPARISON.md |
+| B write-up completed (no "To be written" left) | PASS | 1_train_model.ipynb |
+| B model selected | PASS | reports/MODEL_SELECTION.md |
 | C deployment reached InService | NOT TESTED / INCOMPLETE | outputs/deployment_record.json |
 | C deployment notebook executed | NOT TESTED / INCOMPLETE | 2_deploy_model.ipynb |
 | C video generated and decodable | NOT TESTED / INCOMPLETE | outputs/output.avi |
