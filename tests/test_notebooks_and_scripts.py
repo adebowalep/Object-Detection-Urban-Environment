@@ -126,3 +126,28 @@ def test_notebook_installs_what_the_lab_kernel_lacks(path):
     assert 'matplotlib' in installs
     if path.name in ('0_explore_dataset.ipynb', '2_deploy_model.ipynb', '2b_cyclist_clip.ipynb'):
         assert 'opencv-python-headless' in installs
+
+
+@pytest.mark.skipif(sys.version_info < (3, 12), reason='older Python rejects this by itself')
+def test_fstrings_also_parse_on_the_lab_python():
+    """The lab runs Python 3.10, which cannot reuse an f-string's own quote inside its braces."""
+    import io
+    import json
+    import tokenize
+    sources = [(str(p), p.read_text()) for folder in ('src', 'scripts') for p in (ROOT / folder).rglob('*.py')]
+    for path in ROOT.rglob('*.ipynb'):
+        for cell in json.loads(path.read_text())['cells']:
+            if cell['cell_type'] == 'code':
+                code = ''.join(cell['source'])
+                sources.append((path.name, '\n'.join('pass' if line.lstrip().startswith(('%', '!')) else line
+                                                     for line in code.split('\n'))))
+    for name, code in sources:
+        quotes = []
+        for token in tokenize.generate_tokens(io.StringIO(code).readline):
+            if token.type in (tokenize.FSTRING_START, tokenize.STRING):
+                quote = token.string.lstrip('rRbBuUfF')[0]
+                assert quote not in quotes, f'{name}: {token.line.strip()}'
+            if token.type == tokenize.FSTRING_START:
+                quotes.append(quote)
+            elif token.type == tokenize.FSTRING_END:
+                quotes.pop()
