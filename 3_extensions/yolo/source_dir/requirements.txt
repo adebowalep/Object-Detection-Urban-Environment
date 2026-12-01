@@ -1,2 +1,3 @@
 ultralytics-opencv-headless==8.4.224
 pycocotools==2.0.11
+tensorboard==2.20.0

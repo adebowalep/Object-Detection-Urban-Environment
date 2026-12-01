@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from urban_detection import yolo
+from urban_detection import yolo, yolo_tb
 
 
 def main():
@@ -47,6 +47,20 @@ def main():
     if args.match_steps:
         settings.update(nbs=args.batch)
     model = YOLO(args.model)
+    # SageMaker copies this folder to S3 while the job runs, so TensorBoard can follow the training.
+    try:
+        board = yolo_tb.Writer(os.environ.get('TENSORBOARD_DIR', '/opt/ml/output/tensorboard'))
+    except Exception as error:
+        board = None
+        print(f'TensorBoard is unavailable: {error}')
+
+    def log_epoch(trainer):
+        try:  # a logging problem must never end a billed training job
+            board.row(yolo_tb.read_rows(Path(trainer.save_dir) / 'results.csv')[-1])
+        except Exception as error:
+            print(f'TensorBoard logging skipped: {error}')
+
+    model.add_callback('on_fit_epoch_end', log_epoch)
     model.train(data=str(data / 'data.yaml'), epochs=args.epochs, batch=args.batch, imgsz=args.imgsz,
                 cos_lr=True, warmup_epochs=args.warmup_epochs, close_mosaic=args.close_mosaic,
                 patience=args.epochs, seed=args.seed, workers=4, project='/tmp/yolo_runs', name='run',
@@ -54,6 +68,15 @@ def main():
     run = Path(model.trainer.save_dir)
     for name in ('results.csv', 'args.yaml'):
         shutil.copy(run / name, output / name)
+    # Ultralytics' plots; the validation images come from its "best" checkpoint. They show street scenes.
+    for plot in [*run.glob('val_batch*.jpg'), *run.glob('*.png')]:
+        shutil.copy(plot, output / plot.name)
+        try:
+            board.image(plot, args.epochs)
+        except Exception as error:
+            print(f'TensorBoard image skipped: {error}')
+    if board:
+        board.close()
 
     model_dir = Path(os.environ['SM_MODEL_DIR'])
     truth = yolo.coco_ground_truth(val)
