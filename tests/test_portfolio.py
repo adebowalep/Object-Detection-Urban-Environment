@@ -11,7 +11,7 @@ import build_portfolio  # noqa: E402
 
 def test_every_portfolio_notebook_is_built_and_valid():
     contents = sorted((ROOT / 'portfolio/content').glob('*.md'))
-    assert len(contents) == 5
+    assert len(contents) == 6
     for content in contents:
         nb = nbformat.read(ROOT / 'portfolio' / f'{content.stem}.ipynb', as_version=4)
         nbformat.validate(nb)

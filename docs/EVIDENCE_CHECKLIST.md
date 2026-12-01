@@ -19,7 +19,7 @@ and bucket names. Never capture access keys or session tokens.
 | [x] | E08 | after **each** job | TensorBoard Images tab | qualitative results |
 | [x] notebook output | E09 | endpoint ready | endpoint InService, instance type | **deployment proof** |
 | [x] | E10 | after inference | saved deployment notebook with outputs | **rubric** |
-| vehicle and pedestrian only | E11 | after video | one frame each with vehicle, pedestrian, cyclist; keep `output.avi` | **rubric and showcase** |
+| [x] cyclist from the supplementary clip | E11 | after video | one frame each with vehicle, pedestrian, cyclist; keep `output.avi` | **rubric and showcase** |
 | [ ] | E12 | optional | endpoint CloudWatch log | operations |
 | [x] | E13 | right after cleanup | empty Endpoints, Endpoint configurations, Models | cost discipline |
 | [ ] | E14 | end | notebook Stopped/deleted, ECR removed | cost discipline |

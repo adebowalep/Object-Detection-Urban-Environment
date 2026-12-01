@@ -6,7 +6,8 @@ Detection API on AWS SageMaker (Python SDK v3).
 
 > **Outcome:** three detectors were trained on SageMaker and compared. **Faster R-CNN ResNet50** performed
 > best (mAP 0.1061) and was deployed, run on a 100-frame street video and removed. It detects vehicles and
-> pedestrians, but **not cyclists** in that video: the main open limitation.
+> pedestrians in that video; no cyclist is boxed there. On labelled dataset frames it finds cyclists in only
+> **1 of 42** unseen cases: the main open limitation.
 
 **Read the project:** the notebooks in [`portfolio/`](portfolio/) explain each stage.
 
@@ -68,7 +69,8 @@ the training instance. "unavailable" means the job did not report the value.
 | Endpoint | ml.g4dn.xlarge, InService after 5.0 minutes, deleted and verified afterwards |
 | Request latency (median) | 436 ms round trip from the notebook |
 | Boxes drawn at score 0.6 across 100 frames | 800 vehicle, 821 pedestrian, 0 cyclist |
-| Estimated training and endpoint cost | $2.32 (from billable time; excludes notebook hours and storage) |
+| Second deployment, labelled cyclist clip | 1 of 42 validation and 16 of 214 training cyclist boxes found |
+| Estimated training and endpoint cost | $2.96 (four jobs, two deployments; excludes notebook hours and storage) |
 
 ## Engineering work on top of the starter
 
@@ -81,6 +83,8 @@ the training instance. "unavailable" means the job did not report the value.
 - **Removed a 300-second idle wait** between checkpoint evaluations in each training job.
 - **Diagnosed the zero cyclist AP** from the model's raw scores: the class is barely learned, even on training
   images ([details](portfolio/02_efficientdet_d1_baseline.ipynb)).
+- **Tested a fix for cyclists** by oversampling. It made unseen-cyclist AP worse (0.0267 to 0.0069), a sign of
+  memorisation ([details](portfolio/06_cyclists.ipynb)).
 - **Cost guards**: explicit confirmation before billed actions and a runtime limit.
 - **Tests** for configs, data parsing, the training script, video output and report generation.
 
@@ -92,7 +96,7 @@ Details: [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
 |---|---|
 | `portfolio/` | **start here**: explained notebooks with saved outputs |
 | `1_model_training/` | dataset notebook, one training notebook per model, Docker image, training scripts |
-| `2_run_inference/` | deployment and video notebook |
+| `2_run_inference/` | deployment and video notebooks |
 | `experiments/<model>/` | `pipeline.config`, metadata, and (after a run) job record and results |
 | `3_extensions/yolo/` | prepared YOLO benchmark, **not run** (Ultralytics is AGPL-3.0) |
 | `src/urban_detection/` | shared, tested Python code |

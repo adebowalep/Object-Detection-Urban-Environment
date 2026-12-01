@@ -88,8 +88,10 @@ def cost_report(experiments) -> str:
             total += cost or 0
             lines.append(f"| training {e['name']} (latest job only) | {j['instance_type']} | {hours:.2f} | "
                          f"{'unknown rate' if cost is None else f'{cost:.2f}'} |")
-    record = read_json(OUTPUTS / 'deployment_record.json')
-    if record and record.get('deleted'):
+    for file in ('deployment_record.json', 'cyclist_deployment_record.json'):
+        record = read_json(OUTPUTS / file)
+        if not (record and record.get('deleted')):
+            continue
         from datetime import datetime
         hours = (datetime.fromisoformat(record['deleted']) - datetime.fromisoformat(record['created'])).total_seconds() / 3600
         # "created" is written once the endpoint is InService; add the creation time.
@@ -103,7 +105,9 @@ def cost_report(experiments) -> str:
 
 
 def build_reports():
-    experiments = load_experiments()
+    every = load_experiments()
+    # Follow-up runs on altered training data are reported separately and never compete for selection.
+    experiments = [e for e in every if not (e['folder'] / 'oversampling.json').exists()]
     replace_block(REPORTS / 'EXPERIMENT_SUMMARY.md', 'generated',
                   f'## Configurations\n\n{configuration_table(experiments)}\n\n## Training jobs\n\n{job_table(experiments)}',
                   'Experiment summary')
@@ -116,7 +120,7 @@ def build_reports():
                   f'Generated {now()} from `experiments/*/results.json`.\n\n{table}\n\n{DEFINITIONS}\n\n'
                   '![comparison](figures/model_comparison.png)', 'Model comparison')
     plot_comparison(experiments)
-    replace_block(REPORTS / 'AWS_COST_REPORT.md', 'generated', cost_report(experiments), 'AWS cost report')
+    replace_block(REPORTS / 'AWS_COST_REPORT.md', 'generated', cost_report(every), 'AWS cost report')
     replace_block(ROOT / 'README.md', 'results', f'{table}\n\n{DEFINITIONS}', 'Results')
     rows = {e['name']: row(e['results']) for e in done}
     if len(done) < len(experiments):

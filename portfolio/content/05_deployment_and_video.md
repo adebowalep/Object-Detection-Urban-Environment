@@ -107,6 +107,7 @@ risk showing false detections, so it was not lowered.
 
 ## What would come next
 
-These steps were not run. Repeating cyclist images in the training data, a feature-pyramid version of Faster
-R-CNN or a higher input resolution, and longer training are the first things to test.
+Repeating cyclist images was tried afterwards and did not help; see [the cyclist follow-up](06_cyclists.ipynb),
+which also shows the deployed model on frames with cyclists. Not yet run: more distinct cyclist data, a
+feature-pyramid version of Faster R-CNN or a higher input resolution, and longer training.
 

@@ -32,6 +32,8 @@ def main():
     videos = read_json(OUTPUTS / 'video_check.json')
     deployment = read_json(OUTPUTS / 'deployment_record.json') or {}
 
+    clip = read_json(OUTPUTS / 'cyclist_clip_summary.json') or {}
+
     checks = [
         ('A1 two non-EfficientNet models trained', len(trained) >= 2, 'experiments/*/job.json, results.json'),
         ('A2 pipeline.config for every model is consistent',
@@ -48,6 +50,9 @@ def main():
         ('C video generated and decodable', bool(videos) and (OUTPUTS / 'output.avi').exists(), 'outputs/output.avi'),
         *[(f'C {name} detections drawn', seen.get(name, {}).get('count', 0) > 0, 'outputs/detection_summary.json')
           for name in ('vehicle', 'pedestrian', 'cyclist')],
+        ('C cyclist found in the supplementary clip',
+         any(s.get('cyclist_boxes_found', 0) > 0 for s in clip.get('splits', {}).values())
+         and (OUTPUTS / 'cyclist_clip.avi').exists(), 'outputs/cyclist_clip_summary.json'),
         ('Cleanup: endpoint deleted', bool(deployment.get('deleted')), 'outputs/deployment_record.json'),
     ]
     lines = [f'Automated audit, {now()}. A static check shows PASS without any cloud run; every other '

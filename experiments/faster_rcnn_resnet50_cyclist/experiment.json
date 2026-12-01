@@ -1,0 +1,9 @@
+{
+  "name": "faster_rcnn_resnet50_cyclist",
+  "title": "Faster R-CNN ResNet50 + cyclist oversampling",
+  "baseline": false,
+  "job_base_name": "tf2-od-frcnn-cyc",
+  "checkpoint_dir_in_archive": "faster_rcnn_resnet50_v1_640x640_coco17_tpu-8",
+  "checkpoint_url": "http://download.tensorflow.org/models/object_detection/tf2/20200711/faster_rcnn_resnet50_v1_640x640_coco17_tpu-8.tar.gz",
+  "config_source": "TF2 Model Zoo configs/tf2/faster_rcnn_resnet50_v1_640x640_coco17_tpu-8.config"
+}

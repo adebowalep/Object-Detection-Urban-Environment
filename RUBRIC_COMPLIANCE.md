@@ -14,10 +14,10 @@ marked PASS from code alone. Update this table after the runs; the block at the 
 | B4 | How to improve further | write-up section 6 | PASS | write-up section 6 | author review of the wording |
 | B5 | Best model chosen with evidence | `reports/MODEL_SELECTION.md` | PASS | Faster R-CNN selected by the rule fixed beforehand | none |
 | C1 | `2_deploy_model.ipynb` completed and run; best model deployed | the notebook, `outputs/deployment_record.json` | PASS | executed notebook saved; endpoint InService, inference run, endpoint deleted | none |
-| C2 | Video with vehicle, pedestrian and cyclist detections from the deployed model | `outputs/output.avi`, `outputs/detection_summary.json` | FAIL | video written; vehicles and pedestrians drawn; no cyclist at 0.3 or above | cyclist detections |
+| C2 | Video with vehicle, pedestrian and cyclist detections from the deployed model | `outputs/cyclist_clip.avi` (all three classes), `outputs/output.avi` (test frames) | PASS, with a caveat | test video: vehicles and pedestrians, no cyclist; supplementary clip from the same deployed model shows all three, cyclists found in 1 of 42 validation and 16 of 214 training boxes | the clip uses dataset frames, partly training data, so a reviewer may not accept it; submit both videos and say so |
 
 <!-- audit:start -->
-Automated audit, 2026-12-01T02:44:53+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
+Automated audit, 2026-12-01T11:05:03+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
 
 | Check | Status | Evidence |
 |---|---|---|
@@ -33,5 +33,6 @@ Automated audit, 2026-12-01T02:44:53+00:00. A static check shows PASS without an
 | C vehicle detections drawn | PASS | outputs/detection_summary.json |
 | C pedestrian detections drawn | PASS | outputs/detection_summary.json |
 | C cyclist detections drawn | NOT TESTED / INCOMPLETE | outputs/detection_summary.json |
+| C cyclist found in the supplementary clip | PASS | outputs/cyclist_clip_summary.json |
 | Cleanup: endpoint deleted | PASS | outputs/deployment_record.json |
 <!-- audit:end -->

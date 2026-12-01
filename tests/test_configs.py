@@ -17,8 +17,9 @@ EXPERIMENTS = load_experiments()
 
 def test_three_experiments_two_without_efficientnet():
     assert len(EXPERIMENTS) in (3, 4) and EXPERIMENTS[0]['baseline']  # 4th: cyclist oversampling
-    extractors = [summarize((e['folder'] / 'pipeline.config').read_text())['feature_extractor'] for e in EXPERIMENTS]
-    assert sum('efficient' not in x for x in extractors) == 2
+    compared = [e for e in EXPERIMENTS if not (e['folder'] / 'oversampling.json').exists()]
+    extractors = [summarize((e['folder'] / 'pipeline.config').read_text())['feature_extractor'] for e in compared]
+    assert len(compared) == 3 and sum('efficient' not in x for x in extractors) == 2
 
 
 @pytest.mark.parametrize('exp', EXPERIMENTS, ids=lambda e: e['name'])

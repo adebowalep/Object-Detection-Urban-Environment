@@ -9,5 +9,6 @@ Read these in order. Each notebook explains the decisions and shows the saved re
 | [3. SSD MobileNet V2](03_ssd_mobilenet_v2_fpnlite.ipynb) | What does a light, fast detector give up? |
 | [4. Faster R-CNN and comparison](04_faster_rcnn_resnet50.ipynb) | Does a two-stage detector help, and which model wins? |
 | [5. Deployment and video](05_deployment_and_video.ipynb) | How does the selected model behave when deployed? |
+| [6. Cyclists](06_cyclists.ipynb) | Does oversampling help, and what does the deployed model find? |
 
 Street images from the Waymo Open Dataset are left out of the published copies.

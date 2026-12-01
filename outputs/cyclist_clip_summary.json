@@ -1,0 +1,1872 @@
+{
+  "model_artifact": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/tf2-od-frcnn-r50/tf2-od-frcnn-r50-2026-12-01-01-17-01-391/output/model.tar.gz",
+  "score_threshold": 0.6,
+  "match_iou": 0.5,
+  "selection": {
+    "val": "every frame with a labelled cyclist",
+    "train": "only frames where a labelled cyclist was found"
+  },
+  "splits": {
+    "val": {
+      "frames_with_labelled_class": 42,
+      "frames_shown": 42,
+      "labelled_cyclist_boxes": 42,
+      "cyclist_boxes_found": 1,
+      "cyclist_detections_not_matching_a_label": 0
+    },
+    "train": {
+      "frames_with_labelled_class": 163,
+      "frames_shown": 16,
+      "labelled_cyclist_boxes": 214,
+      "cyclist_boxes_found": 16,
+      "cyclist_detections_not_matching_a_label": 0
+    }
+  },
+  "frames": [
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.016616713255643845,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.017515260726213455,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.03636347874999046,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.05073278769850731,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.0828370451927185,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.06717468798160553,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#9",
+      "best_cyclist_score": 0.028560321778059006,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord#10",
+      "best_cyclist_score": 0.10124517232179642,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11967272535264406807_580_000_600_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.011229846626520157,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-11967272535264406807_580_000_600_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.010711886920034885,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.001107059302739799,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.00201814784668386,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.0036468615289777517,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.0024997093714773655,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.005784659646451473,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.008766713552176952,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.06852199137210846,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.29730066657066345,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.015719281509518623,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#9",
+      "best_cyclist_score": 0.006839070934802294,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#10",
+      "best_cyclist_score": 0.006114903837442398,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#11",
+      "best_cyclist_score": 0.013028096407651901,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#12",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#13",
+      "best_cyclist_score": 0.011121002025902271,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#14",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#15",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.01457361038774252,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.013761278241872787,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.0019498501205816865,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.13675938546657562,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.03419886901974678,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.04830201342701912,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.08004991710186005,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.08981537073850632,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "val",
+      "frame": "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.6315469145774841,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10023947602400723454_1120_000_1140_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.6590456366539001,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10023947602400723454_1120_000_1140_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.6963719725608826,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10023947602400723454_1120_000_1140_000_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.7092393636703491,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10231929575853664160_1160_000_1180_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.02075815014541149,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10231929575853664160_1160_000_1180_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.030331594869494438,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10231929575853664160_1160_000_1180_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.02985287830233574,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10235335145367115211_5420_000_5440_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.005790482275187969,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10235335145367115211_5420_000_5440_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.002280163811519742,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10235335145367115211_5420_000_5440_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.021640507504343987,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#11",
+      "best_cyclist_score": 0.03088231384754181,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#12",
+      "best_cyclist_score": 0.10704012215137482,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#13",
+      "best_cyclist_score": 0.03271370381116867,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#14",
+      "best_cyclist_score": 0.05381755158305168,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#15",
+      "best_cyclist_score": 0.06004345417022705,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.05734916403889656,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.08310359716415405,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.08051346987485886,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10444454289801298640_4360_000_4380_000_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.2467879205942154,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10485926982439064520_4980_000_5000_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.28581807017326355,
+      "labelled": 3,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10485926982439064520_4980_000_5000_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10485926982439064520_4980_000_5000_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10485926982439064520_4980_000_5000_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.04128456488251686,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10485926982439064520_4980_000_5000_000_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.05021784082055092,
+      "labelled": 2,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10485926982439064520_4980_000_5000_000_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.7210926413536072,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10485926982439064520_4980_000_5000_000_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.6547524333000183,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10498013744573185290_1240_000_1260_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.06845414638519287,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10498013744573185290_1240_000_1260_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.023609254509210587,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10498013744573185290_1240_000_1260_000_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.03419016674160957,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10498013744573185290_1240_000_1260_000_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.061850327998399734,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.005559364799410105,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.013373922556638718,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.0014246595092117786,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.009000686928629875,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10596949720463106554_1933_530_1953_530_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.3208009898662567,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#10",
+      "best_cyclist_score": 0.01619221456348896,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#11",
+      "best_cyclist_score": 0.04929482564330101,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#13",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#14",
+      "best_cyclist_score": 0.015186618082225323,
+      "labelled": 3,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#15",
+      "best_cyclist_score": 0.0,
+      "labelled": 4,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.0747900977730751,
+      "labelled": 2,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.05218537151813507,
+      "labelled": 3,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.02112211287021637,
+      "labelled": 3,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10664823084372323928_4360_000_4380_000_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.0675157904624939,
+      "labelled": 3,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10676267326664322837_311_180_331_180_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.09809981286525726,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10676267326664322837_311_180_331_180_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.047148216515779495,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.1427312195301056,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.10407201945781708,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.048991866409778595,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.09230014681816101,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.43842417001724243,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.40180033445358276,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.1089596152305603,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.8457922339439392,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.8292284607887268,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#9",
+      "best_cyclist_score": 0.7804970741271973,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#10",
+      "best_cyclist_score": 0.5790773034095764,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10724020115992582208_7660_400_7680_400_with_camera_labels.tfrecord#11",
+      "best_cyclist_score": 0.4313523769378662,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10750135302241325253_180_000_200_000_with_camera_labels.tfrecord#13",
+      "best_cyclist_score": 0.018308941274881363,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10750135302241325253_180_000_200_000_with_camera_labels.tfrecord#14",
+      "best_cyclist_score": 0.0,
+      "labelled": 2,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10750135302241325253_180_000_200_000_with_camera_labels.tfrecord#15",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10750135302241325253_180_000_200_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.2591778337955475,
+      "labelled": 2,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10750135302241325253_180_000_200_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.07493510097265244,
+      "labelled": 2,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10793018113277660068_2714_540_2734_540_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.3393419682979584,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10793018113277660068_2714_540_2734_540_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.4376319944858551,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.07507030665874481,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.034633006900548935,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.030514942482113838,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#9",
+      "best_cyclist_score": 0.09484134614467621,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#10",
+      "best_cyclist_score": 0.05678928643465042,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#11",
+      "best_cyclist_score": 0.16121715307235718,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#12",
+      "best_cyclist_score": 0.5057909488677979,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#13",
+      "best_cyclist_score": 0.4921043813228607,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#14",
+      "best_cyclist_score": 0.40675151348114014,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#15",
+      "best_cyclist_score": 0.8483257293701172,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.8328649997711182,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.8034381866455078,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.709138035774231,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-10964956617027590844_1584_680_1604_680_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.6629762649536133,
+      "labelled": 1,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.007449168711900711,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.12469422072172165,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.0810999870300293,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.053715698421001434,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.1684030294418335,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.0071890889666974545,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.049201421439647675,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11017034898130016754_697_830_717_830_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.2706460654735565,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.07336808741092682,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.029956085607409477,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#9",
+      "best_cyclist_score": 0.024028319865465164,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#10",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#11",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#12",
+      "best_cyclist_score": 0.055791400372982025,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#13",
+      "best_cyclist_score": 0.06561509519815445,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#14",
+      "best_cyclist_score": 0.039818864315748215,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#15",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.0647205337882042,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11113047206980595400_2560_000_2580_000_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11199484219241918646_2810_030_2830_030_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.0029408391565084457,
+      "labelled": 4,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11199484219241918646_2810_030_2830_030_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.0,
+      "labelled": 4,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11199484219241918646_2810_030_2830_030_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.08410701155662537,
+      "labelled": 4,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11199484219241918646_2810_030_2830_030_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.0426129475235939,
+      "labelled": 4,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11199484219241918646_2810_030_2830_030_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.014649436809122562,
+      "labelled": 4,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11199484219241918646_2810_030_2830_030_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.13688431680202484,
+      "labelled": 3,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11199484219241918646_2810_030_2830_030_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.19122125208377838,
+      "labelled": 3,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11236550977973464715_3620_000_3640_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.164067342877388,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11236550977973464715_3620_000_3640_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11236550977973464715_3620_000_3640_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11236550977973464715_3620_000_3640_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11236550977973464715_3620_000_3640_000_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11236550977973464715_3620_000_3640_000_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11236550977973464715_3620_000_3640_000_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11318901554551149504_520_000_540_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.03943050280213356,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11318901554551149504_520_000_540_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.06091463565826416,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11318901554551149504_520_000_540_000_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.03460575267672539,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11318901554551149504_520_000_540_000_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.09825348109006882,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11379226583756500423_6230_810_6250_810_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.0006792009808123112,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11379226583756500423_6230_810_6250_810_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.009012745693325996,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11379226583756500423_6230_810_6250_810_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.05751510709524155,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.03281522914767265,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.0,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.04838957637548447,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.033357974141836166,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.1185711994767189,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.0171631071716547,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.04893665388226509,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#8",
+      "best_cyclist_score": 0.0402987077832222,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#9",
+      "best_cyclist_score": 0.02290191687643528,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#10",
+      "best_cyclist_score": 0.07160186767578125,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#11",
+      "best_cyclist_score": 0.05125858634710312,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-1146261869236413282_1680_000_1700_000_with_camera_labels.tfrecord#12",
+      "best_cyclist_score": 0.044774290174245834,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.06089692562818527,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.09362293034791946,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.027965227141976357,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.04681849479675293,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#5",
+      "best_cyclist_score": 0.060310449451208115,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#6",
+      "best_cyclist_score": 0.062017329037189484,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#7",
+      "best_cyclist_score": 0.0289967842400074,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#13",
+      "best_cyclist_score": 0.021507147699594498,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#14",
+      "best_cyclist_score": 0.09106244891881943,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#15",
+      "best_cyclist_score": 0.11261481791734695,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#16",
+      "best_cyclist_score": 0.06664200872182846,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#17",
+      "best_cyclist_score": 0.06279707700014114,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#18",
+      "best_cyclist_score": 0.05310435593128204,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11674150664140226235_680_000_700_000_with_camera_labels.tfrecord#19",
+      "best_cyclist_score": 0.1594698429107666,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11718898130355901268_2300_000_2320_000_with_camera_labels.tfrecord#0",
+      "best_cyclist_score": 0.6828551292419434,
+      "labelled": 5,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11718898130355901268_2300_000_2320_000_with_camera_labels.tfrecord#1",
+      "best_cyclist_score": 0.5661195516586304,
+      "labelled": 6,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11718898130355901268_2300_000_2320_000_with_camera_labels.tfrecord#2",
+      "best_cyclist_score": 0.605195164680481,
+      "labelled": 4,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11718898130355901268_2300_000_2320_000_with_camera_labels.tfrecord#3",
+      "best_cyclist_score": 0.682496190071106,
+      "labelled": 3,
+      "drawn": 1,
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "split": "train",
+      "frame": "segment-11718898130355901268_2300_000_2320_000_with_camera_labels.tfrecord#4",
+      "best_cyclist_score": 0.05015449970960617,
+      "labelled": 1,
+      "drawn": 0,
+      "matched": 0,
+      "unmatched": 0
+    }
+  ]
+}

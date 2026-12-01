@@ -1,0 +1,24 @@
+{
+  "val": {
+    "images": 42,
+    "ground_truth_boxes": 42,
+    "with_an_overlapping_prediction": 14,
+    "median_best_cyclist_score": 0.0233764941804111,
+    "max_best_cyclist_score": 0.929253876209259,
+    "cyclist_score_at_least_0.05": 4,
+    "cyclist_score_at_least_0.3": 1,
+    "cyclist_score_at_least_0.6": 1,
+    "another_class_scores_higher": 13
+  },
+  "train": {
+    "images": 163,
+    "ground_truth_boxes": 214,
+    "with_an_overlapping_prediction": 139,
+    "median_best_cyclist_score": 0.657557487487793,
+    "max_best_cyclist_score": 0.9999091029167175,
+    "cyclist_score_at_least_0.05": 101,
+    "cyclist_score_at_least_0.3": 81,
+    "cyclist_score_at_least_0.6": 72,
+    "another_class_scores_higher": 45
+  }
+}

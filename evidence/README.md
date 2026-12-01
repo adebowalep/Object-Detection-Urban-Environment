@@ -72,11 +72,12 @@ Files marked *local only* show Waymo street images and are not published.
 | [E10_detection_summary.png](screenshots/E10_detection_summary.png) | Detection counts by threshold; no cyclist boxes |
 | `E11_frame_063_vehicles_pedestrians.png` (local only) | Video frame with vehicle and pedestrian detections |
 | `E11_frame_000_person_with_bicycle.png` (local only) | Person with a bicycle, detected as a pedestrian |
+| `E11_cyclist_validation_frame.png` (local only) | Cyclist found in a validation frame (second deployment) |
+| `E11_cyclist_training_frame.png` (local only) | Cyclist found in a training frame (second deployment) |
 | [E13_notebook_cleanup_verified.png](screenshots/E13_notebook_cleanup_verified.png) | Endpoint, configuration and model deleted and verified |
 | [E13_console_no_endpoints.png](screenshots/E13_console_no_endpoints.png) | Console: no endpoints left |
 
 ## Still to capture
 
-- A cyclist frame (E11): no cyclist was detected.
 - E12 (endpoint log) is optional and was not captured.
 - Final cleanup and cost: E14 and E15.
