@@ -88,7 +88,32 @@ measures inference latency.
 - **Losses stay close.** Validation loss falls from 1.27 and ends about 0.04 above training loss, which shows
   no strong sign of overfitting within 2,000 steps.
 - **Object size dominates.** Large objects score far higher than small ones, and most boxes are small.
-- **Cyclists were not detected in evaluation.** Cyclist AP is 0.0000 at all five evaluated checkpoints. Rarity (214
-  training boxes) is a plausible cause, but this run does not establish it.
+- **Cyclists were not detected in evaluation.** Cyclist AP is 0.0000 at all five evaluated checkpoints
+  (investigated below).
 - **Scope.** This is one short run with no fixed seed on a small validation set. These scores do not show
   that the model is suitable for safety-critical driving.
+
+## Why is cyclist AP zero?
+
+[`scripts/diagnose_class.py`](../scripts/diagnose_class.py) compares the exported model's raw scores, before
+non-maximum suppression, with every cyclist ground-truth box. For each box it takes the highest score among
+predicted boxes that overlap it (IoU of at least 0.5).
+[Full output](../reports/cyclist_diagnosis.json).
+
+| | Train | Validation |
+|---|---|---|
+| Cyclist boxes | 214 | 42 |
+| With any overlapping predicted box | 117 (55%) | 15 (36%) |
+| Median best cyclist score | 0.023 | 0.028 |
+| Highest best cyclist score | 0.094 | 0.050 |
+| Boxes scoring at least 0.3 | 0 | 0 |
+| Covered boxes where another class scores higher | 117 of 117 | 15 of 15 |
+
+- **The class was barely learned, even on training images.** Scores stay far below any usable threshold. The
+  classifier starts at about 0.01 by design, and cyclists ended only slightly above that. This is
+  underfitting of the class rather than a failure to generalise.
+- **Localisation is also weak.** Many cyclist boxes have no predicted box overlapping them at all.
+- **Likely cause, still to be tested.** Cyclists are 0.6% of training boxes and training was short. Low scores
+  would also leave cyclists outside the 100 detections kept per image.
+- **Next experiment.** Show the model cyclist images more often, using training data only, and compare per-class
+  AP with this run.
