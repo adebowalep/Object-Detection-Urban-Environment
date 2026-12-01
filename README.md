@@ -85,6 +85,7 @@ Details: [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
 | `1_model_training/` | dataset notebook, one training notebook per model, Docker image, training scripts |
 | `2_run_inference/` | deployment and video notebook |
 | `experiments/<model>/` | `pipeline.config`, metadata, and (after a run) job record and results |
+| `3_extensions/yolo/` | optional YOLO benchmark (not yet run; Ultralytics is AGPL-3.0) |
 | `src/urban_detection/` | shared, tested Python code |
 | `scripts/` | reports, rubric audit, backup, redaction, upload bundle |
 | `reports/` | experiment summary, comparison, selection, cost, figures |

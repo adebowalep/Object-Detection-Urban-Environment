@@ -39,3 +39,6 @@ reports/figures/dataset_examples.png
 evidence/screenshots/E01_dataset_examples.*
 evidence/screenshots/E08_*
 evidence/screenshots/E11_*
+3_extensions/yolo/build/
+3_extensions/yolo/results/output/
+*.pt
