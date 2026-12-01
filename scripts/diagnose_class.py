@@ -69,6 +69,7 @@ def main():
     parser.add_argument('--model', required=True, help='model.tar.gz or an extracted SavedModel folder')
     parser.add_argument('--data', default=str(ROOT / 'data/tfrecords'))
     parser.add_argument('--class_id', type=int, default=4, choices=sorted(CATEGORY_INDEX))
+    parser.add_argument('--output', help='default: reports/<class>_diagnosis.json')
     args = parser.parse_args()
 
     import tensorflow as tf
@@ -105,7 +106,7 @@ def main():
                     print(f'{split}: {images} images', flush=True)
         report[split] = {'images': images, **summarise(rows, args.class_id)}
     name = CATEGORY_INDEX[args.class_id]['name']
-    target = ROOT / 'reports' / f'{name}_diagnosis.json'
+    target = Path(args.output) if args.output else ROOT / 'reports' / f'{name}_diagnosis.json'
     target.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
     print(f'Saved {target}')

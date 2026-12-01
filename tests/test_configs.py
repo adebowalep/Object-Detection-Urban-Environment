@@ -16,7 +16,7 @@ EXPERIMENTS = load_experiments()
 
 
 def test_three_experiments_two_without_efficientnet():
-    assert len(EXPERIMENTS) == 3 and EXPERIMENTS[0]['baseline']
+    assert len(EXPERIMENTS) in (3, 4) and EXPERIMENTS[0]['baseline']  # 4th: cyclist oversampling
     extractors = [summarize((e['folder'] / 'pipeline.config').read_text())['feature_extractor'] for e in EXPERIMENTS]
     assert sum('efficient' not in x for x in extractors) == 2
 

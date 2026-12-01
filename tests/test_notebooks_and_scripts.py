@@ -29,7 +29,7 @@ def test_notebook_is_valid_python_and_sdk_v3(path):
 
 
 def test_all_expected_notebooks_exist():
-    assert len(NOTEBOOKS) == 5
+    assert len(NOTEBOOKS) == 6
 
 
 def test_billed_actions_need_confirmation():
