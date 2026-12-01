@@ -12,4 +12,5 @@ Read these in order. Each notebook explains the decisions and shows the saved re
 | [6. Cyclists](06_cyclists.ipynb) | Does oversampling help, and what does the deployed model find? |
 | [7. YOLO benchmark](07_yolo_benchmark.ipynb) | How far does a current single-stage detector get? |
 
-Street images from the Waymo Open Dataset are left out of the published copies.
+Street images come from the [Waymo Open Dataset](https://waymo.com/open/) and remain subject to
+[its terms](https://waymo.com/open/terms/).

@@ -35,12 +35,6 @@ data/animation.gif
 outputs/*.avi
 outputs/*.mp4
 
-# Waymo-derived street images: kept locally, not published (dataset terms)
-reports/figures/dataset_examples.png
-reports/figures/detection_*.png
-evidence/screenshots/E01_dataset_examples.*
-evidence/screenshots/E08_*
-evidence/screenshots/E11_*
 3_extensions/yolo/build/
 3_extensions/yolo/results/*/output/*.jpg
 3_extensions/yolo/results/*/output/*.tar.gz

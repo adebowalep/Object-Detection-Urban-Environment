@@ -38,10 +38,9 @@ use `num_classes: 4`, and the cell below fails if an unexpected id appears.
 ## Hard scenes
 
 Frames are picked by simple measurable criteria (darkest, most crowded, most cyclists, most pedestrians).
-They show the extremes, not typical frames. The images themselves are not published here, because they come
-from the Waymo Open Dataset; the cell below reproduces them when run.
+They show the extremes, not typical frames. Images: Waymo Open Dataset.
 
-<!-- cell: 23664a91 quiet -->
+<!-- cell: 23664a91 -->
 
 ## Findings
 

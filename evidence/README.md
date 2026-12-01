@@ -2,7 +2,7 @@
 
 Screenshots of the real runs. Item numbers follow
 [`docs/EVIDENCE_CHECKLIST.md`](../docs/EVIDENCE_CHECKLIST.md). Account details are cropped or blacked out.
-Files marked *local only* show Waymo street images and are not published.
+Street images come from the Waymo Open Dataset and remain subject to its terms.
 
 ## Cost and setup
 
@@ -11,7 +11,7 @@ Files marked *local only* show Waymo street images and are not published.
 | [E00_budget_before_resources.png](screenshots/E00_budget_before_resources.png) | Udacity budget before any resource was created |
 | [E00_budget_after_two_jobs_display.png](screenshots/E00_budget_after_two_jobs_display.png) | Budget panel after two jobs; it still showed $25.00, so it lags behind usage |
 | [E01_dataset_overview.png](screenshots/E01_dataset_overview.png) | Class counts, box sizes, objects per image and brightness for both splits |
-| `E01_dataset_examples.webp` (local only) | Example street scenes with ground-truth boxes |
+| [E01_dataset_examples.webp](screenshots/E01_dataset_examples.webp) | Example street scenes with ground-truth boxes |
 | [E02_quota_g5_notebook_and_training.png](screenshots/E02_quota_g5_notebook_and_training.png) | ml.g5.xlarge notebook and training quotas |
 | [E02_quota_g4dn_endpoint.png](screenshots/E02_quota_g4dn_endpoint.png) | ml.g4dn.xlarge endpoint quota |
 | [E02_quota_m5_notebook.png](screenshots/E02_quota_m5_notebook.png) | ml.m5.xlarge notebook quota (the instance used) |
@@ -59,10 +59,10 @@ Files marked *local only* show Waymo street images and are not published.
 | [E07_comparison_effdet_ssd_map_loss.jpg](screenshots/E07_comparison_effdet_ssd_map_loss.jpg) | EfficientDet D1 and SSD on the same axes, no smoothing |
 | [E07_all_three_models_map.jpg](screenshots/E07_all_three_models_map.jpg) | Validation mAP, AP50 and AP75 for all three models, no smoothing |
 | [E07_all_three_models_loss.jpg](screenshots/E07_all_three_models_loss.jpg) | Training and validation total loss for all three models, no smoothing |
-| `E08_effdet_tensorboard_images_side_by_side.jpg` (local only) | EfficientDet D1 predictions beside ground truth |
-| `E08_effdet_tensorboard_image_detail.jpg` (local only) | EfficientDet D1 predictions, enlarged |
-| `E08_ssd_and_effdet_tensorboard_images.jpg` (local only) | Predictions beside ground truth for both models (different frames) |
-| `E08_all_three_models_images.jpg` (local only) | Predictions beside ground truth for all three models (different frames) |
+| [E08_effdet_tensorboard_images_side_by_side.jpg](screenshots/E08_effdet_tensorboard_images_side_by_side.jpg) | EfficientDet D1 predictions beside ground truth |
+| [E08_effdet_tensorboard_image_detail.jpg](screenshots/E08_effdet_tensorboard_image_detail.jpg) | EfficientDet D1 predictions, enlarged |
+| [E08_ssd_and_effdet_tensorboard_images.jpg](screenshots/E08_ssd_and_effdet_tensorboard_images.jpg) | Predictions beside ground truth for both models (different frames) |
+| [E08_all_three_models_images.jpg](screenshots/E08_all_three_models_images.jpg) | Predictions beside ground truth for all three models (different frames) |
 
 ## YOLO extension
 
@@ -77,7 +77,7 @@ Files marked *local only* show Waymo street images and are not published.
 | [E06_yolo_best_progress_epoch_10.png](screenshots/E06_yolo_best_progress_epoch_10.png) | Per-epoch scores read from CloudWatch at epoch 10 |
 | [E07_yolo_both_runs_metrics.jpg](screenshots/E07_yolo_both_runs_metrics.jpg) | Precision, recall and mAP of both runs, no smoothing |
 | [E07_yolo_both_runs_loss.jpg](screenshots/E07_yolo_both_runs_loss.jpg) | Training and validation losses of both runs, no smoothing |
-| `E08_yolo_best_validation_predictions.jpg` (local only) | YOLO26-medium predictions on validation images (validation-picked checkpoint) |
+| [E08_yolo_best_validation_predictions.jpg](screenshots/E08_yolo_best_validation_predictions.jpg) | YOLO26-medium predictions on validation images (validation-picked checkpoint) |
 
 ## Deployment and cleanup
 
@@ -85,10 +85,10 @@ Files marked *local only* show Waymo street images and are not published.
 |---|---|
 | [E09_notebook_endpoint_inservice.png](screenshots/E09_notebook_endpoint_inservice.png) | Notebook output: endpoint InService after 5.0 minutes |
 | [E10_detection_summary.png](screenshots/E10_detection_summary.png) | Detection counts by threshold; no cyclist boxes |
-| `E11_frame_063_vehicles_pedestrians.png` (local only) | Video frame with vehicle and pedestrian detections |
-| `E11_frame_000_person_with_bicycle.png` (local only) | Person with a bicycle, detected as a pedestrian |
-| `E11_cyclist_validation_frame.png` (local only) | Cyclist found in a validation frame (second deployment) |
-| `E11_cyclist_training_frame.png` (local only) | Cyclist found in a training frame (second deployment) |
+| [E11_frame_063_vehicles_pedestrians.png](screenshots/E11_frame_063_vehicles_pedestrians.png) | Video frame with vehicle and pedestrian detections |
+| [E11_frame_000_person_with_bicycle.png](screenshots/E11_frame_000_person_with_bicycle.png) | Person with a bicycle, detected as a pedestrian |
+| [E11_cyclist_validation_frame.png](screenshots/E11_cyclist_validation_frame.png) | Cyclist found in a validation frame (second deployment) |
+| [E11_cyclist_training_frame.png](screenshots/E11_cyclist_training_frame.png) | Cyclist found in a training frame (second deployment) |
 | [E13_notebook_cleanup_verified.png](screenshots/E13_notebook_cleanup_verified.png) | Endpoint, configuration and model deleted and verified |
 | [E13_console_no_endpoints.png](screenshots/E13_console_no_endpoints.png) | Console: no endpoints left |
 

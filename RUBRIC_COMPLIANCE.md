@@ -7,7 +7,7 @@ marked PASS from code alone. Update this table after the runs; the block at the 
 | # | Requirement | Evidence location | Status | Actual result | Outstanding |
 |---|---|---|---|---|---|
 | A1 | Two pretrained non-EfficientNet models tried | `experiments/ssd_mobilenet_v2_fpnlite/`, `experiments/faster_rcnn_resnet50/` | PASS | SSD MobileNet V2 and Faster R-CNN ResNet50 trained, both jobs Completed | none |
-| A2 | `pipeline.config` and notebooks submitted for all models | `experiments/*/pipeline.config`, `1_model_training/1*.ipynb` | PASS | three configs; executed notebooks saved (street images and account ids removed from the published copy) | submit the course notebooks |
+| A2 | `pipeline.config` and notebooks submitted for all models | `experiments/*/pipeline.config`, `1_model_training/1*.ipynb` | PASS | three configs; executed notebooks saved (account ids removed from the published copy) | submit the course notebooks |
 | B1 | mAP of the models tried | `reports/MODEL_COMPARISON.md`, write-up | PASS | mAP 0.0711, 0.0792, 0.1061 | none |
 | B2 | Validation loss against training loss | `reports/figures/*_training_curves.png`, write-up section 3 | PASS | curves and write-up section 3 | author review of the wording |
 | B3 | Was the behaviour expected | write-up section 4 | PASS | write-up section 4 | author review of the wording |

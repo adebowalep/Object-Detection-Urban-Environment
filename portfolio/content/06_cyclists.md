@@ -66,6 +66,10 @@ labelled with its split. It illustrates behaviour and does not measure accuracy.
 The clip holds 58 frames: 42 validation and 16 training. Finding 1 of 42 unseen cyclists means the model is
 **not reliable on cyclists**.
 
+### Examples
+
+<!-- cell: clip-examples from=2_run_inference/2b_cyclist_clip.ipynb -->
+
 ## Cleanup
 
 <!-- cell: clip-delete from=2_run_inference/2b_cyclist_clip.ipynb -->

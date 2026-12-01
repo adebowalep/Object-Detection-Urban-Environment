@@ -90,7 +90,7 @@ validation shows the model still **generalises poorly to unseen cyclists**.
 
 ### Side-by-side frames
 
-Street images are left out of this published copy.
+Images: Waymo Open Dataset. The cyclist frames shown were chosen because YOLO found the cyclist.
 
 <!-- cell: yv-compare from=3_extensions/yolo/2_yolo_video.ipynb -->
 
