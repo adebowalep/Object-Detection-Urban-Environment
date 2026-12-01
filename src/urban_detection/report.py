@@ -88,6 +88,12 @@ def cost_report(experiments) -> str:
             total += cost or 0
             lines.append(f"| training {e['name']} (latest job only) | {j['instance_type']} | {hours:.2f} | "
                          f"{'unknown rate' if cost is None else f'{cost:.2f}'} |")
+    for path in sorted((ROOT / '3_extensions/yolo/results').glob('*/job.json')):
+        j = read_json(path)
+        hours = j['billable_seconds'] / 3600
+        cost = hours * PRICE_PER_HOUR[j['instance_type']]
+        total += cost
+        lines.append(f"| training yolo {path.parent.name} | {j['instance_type']} | {hours:.2f} | {cost:.2f} |")
     for file in ('deployment_record.json', 'cyclist_deployment_record.json'):
         record = read_json(OUTPUTS / file)
         if not (record and record.get('deleted')):

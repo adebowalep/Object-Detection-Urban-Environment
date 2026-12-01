@@ -10,5 +10,6 @@ Read these in order. Each notebook explains the decisions and shows the saved re
 | [4. Faster R-CNN and comparison](04_faster_rcnn_resnet50.ipynb) | Does a two-stage detector help, and which model wins? |
 | [5. Deployment and video](05_deployment_and_video.ipynb) | How does the selected model behave when deployed? |
 | [6. Cyclists](06_cyclists.ipynb) | Does oversampling help, and what does the deployed model find? |
+| [7. YOLO benchmark](07_yolo_benchmark.ipynb) | How far does a current single-stage detector get? |
 
 Street images from the Waymo Open Dataset are left out of the published copies.

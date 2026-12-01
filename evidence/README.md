@@ -64,6 +64,21 @@ Files marked *local only* show Waymo street images and are not published.
 | `E08_ssd_and_effdet_tensorboard_images.jpg` (local only) | Predictions beside ground truth for both models (different frames) |
 | `E08_all_three_models_images.jpg` (local only) | Predictions beside ground truth for all three models (different frames) |
 
+## YOLO extension
+
+| File | What it shows |
+|---|---|
+| [E04_yolo_matched_inprogress.png](screenshots/E04_yolo_matched_inprogress.png) | YOLO26-small (matched) job in progress |
+| [E07_yolo_matched_tensorboard_metrics.jpg](screenshots/E07_yolo_matched_tensorboard_metrics.jpg) | Ultralytics validation precision, recall and mAP per epoch, no smoothing |
+| [E07_yolo_matched_tensorboard_loss.jpg](screenshots/E07_yolo_matched_tensorboard_loss.jpg) | Training and validation losses per epoch, no smoothing |
+
+| [E04_yolo_best_inprogress.png](screenshots/E04_yolo_best_inprogress.png) | YOLO26-medium 1280 job in progress |
+| [E05_yolo_jobs_completed.png](screenshots/E05_yolo_jobs_completed.png) | YOLO jobs completed (the second small job was an accidental repeat; older jobs are not part of this project) |
+| [E06_yolo_best_progress_epoch_10.png](screenshots/E06_yolo_best_progress_epoch_10.png) | Per-epoch scores read from CloudWatch at epoch 10 |
+| [E07_yolo_both_runs_metrics.jpg](screenshots/E07_yolo_both_runs_metrics.jpg) | Precision, recall and mAP of both runs, no smoothing |
+| [E07_yolo_both_runs_loss.jpg](screenshots/E07_yolo_both_runs_loss.jpg) | Training and validation losses of both runs, no smoothing |
+| `E08_yolo_best_validation_predictions.jpg` (local only) | YOLO26-medium predictions on validation images (validation-picked checkpoint) |
+
 ## Deployment and cleanup
 
 | File | What it shows |

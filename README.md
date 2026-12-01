@@ -9,6 +9,9 @@ Detection API on AWS SageMaker (Python SDK v3).
 > pedestrians in that video; no cyclist is boxed there. On labelled dataset frames it finds cyclists in only
 > **1 of 42** unseen cases: the main open limitation.
 
+> **Extension:** a YOLO26-medium benchmark at 1280 px reached **mAP 0.2664** on the same validation images
+> ([details](portfolio/07_yolo_benchmark.ipynb)). It was not deployed and is not the course selection.
+
 **Read the project:** the notebooks in [`portfolio/`](portfolio/) explain each stage.
 
 ## What it does
@@ -70,7 +73,19 @@ the training instance. "unavailable" means the job did not report the value.
 | Request latency (median) | 436 ms round trip from the notebook |
 | Boxes drawn at score 0.6 across 100 frames | 800 vehicle, 821 pedestrian, 0 cyclist |
 | Second deployment, labelled cyclist clip | 1 of 42 validation and 16 of 214 training cyclist boxes found |
-| Estimated training and endpoint cost | $2.96 (four jobs, two deployments; excludes notebook hours and storage) |
+| Estimated training and endpoint cost | $6.11 (six recorded jobs, two deployments; excludes notebook hours, storage and one repeated YOLO job) |
+
+## YOLO extension
+
+| Metric | Faster R-CNN (selected) | YOLO26-small, 640 px | YOLO26-medium, 1280 px |
+|---|---|---|---|
+| mAP (IoU 0.50 to 0.95) | 0.1061 | 0.1804 | **0.2664** |
+| Vehicle / pedestrian / cyclist AP | 0.213 / 0.079 / 0.027 | 0.326 / 0.177 / 0.038 | **0.416 / 0.248 / 0.136** |
+| Median latency (ml.g5.xlarge) | 35.9 ms | **9.6 ms** | 31.4 ms |
+| Training time (billable) | 22.8 min | 8.9 min | 125.4 min |
+
+Last checkpoint, same COCO scoring (checked against a TensorFlow model). The larger run changes resolution,
+duration and model size together, so it is not a like-for-like architecture comparison.
 
 ## Engineering work on top of the starter
 
@@ -98,7 +113,7 @@ Details: [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
 | `1_model_training/` | dataset notebook, one training notebook per model, Docker image, training scripts |
 | `2_run_inference/` | deployment and video notebooks |
 | `experiments/<model>/` | `pipeline.config`, metadata, and (after a run) job record and results |
-| `3_extensions/yolo/` | YOLO benchmark (two presets), **not yet run** (Ultralytics is AGPL-3.0) |
+| `3_extensions/yolo/` | YOLO benchmark, two completed runs (Ultralytics is AGPL-3.0) |
 | `src/urban_detection/` | shared, tested Python code |
 | `scripts/` | reports, rubric audit, backup, redaction, upload bundle |
 | `reports/` | experiment summary, comparison, selection, cost, figures |
