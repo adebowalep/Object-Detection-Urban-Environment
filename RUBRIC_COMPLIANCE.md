@@ -13,11 +13,11 @@ marked PASS from code alone. Update this table after the runs; the block at the 
 | B3 | Was the behaviour expected | write-up section 4 | PASS | write-up section 4 | author review of the wording |
 | B4 | How to improve further | write-up section 6 | PASS | write-up section 6 | author review of the wording |
 | B5 | Best model chosen with evidence | `reports/MODEL_SELECTION.md` | PASS | Faster R-CNN selected by the rule fixed beforehand | none |
-| C1 | `2_deploy_model.ipynb` completed and run; best model deployed | the notebook, `outputs/deployment_record.json` | NOT TESTED | frame-to-video cells smoke-tested with fake responses only | deploy |
-| C2 | Video with vehicle, pedestrian and cyclist detections from the deployed model | `outputs/output.avi`, `outputs/detection_summary.json` | NOT TESTED | none yet | inference; watch the video |
+| C1 | `2_deploy_model.ipynb` completed and run; best model deployed | the notebook, `outputs/deployment_record.json` | PASS | executed notebook saved; endpoint InService, inference run, endpoint deleted | none |
+| C2 | Video with vehicle, pedestrian and cyclist detections from the deployed model | `outputs/output.avi`, `outputs/detection_summary.json` | FAIL | video written; vehicles and pedestrians drawn; no cyclist at 0.3 or above | cyclist detections |
 
 <!-- audit:start -->
-Automated audit, 2026-12-01T01:56:26+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
+Automated audit, 2026-12-01T02:44:53+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
 
 | Check | Status | Evidence |
 |---|---|---|
@@ -27,11 +27,11 @@ Automated audit, 2026-12-01T01:56:26+00:00. A static check shows PASS without an
 | B mAP measured for all models | PASS | reports/MODEL_COMPARISON.md |
 | B write-up completed (no "To be written" left) | PASS | 1_train_model.ipynb |
 | B model selected | PASS | reports/MODEL_SELECTION.md |
-| C deployment reached InService | NOT TESTED / INCOMPLETE | outputs/deployment_record.json |
-| C deployment notebook executed | NOT TESTED / INCOMPLETE | 2_deploy_model.ipynb |
-| C video generated and decodable | NOT TESTED / INCOMPLETE | outputs/output.avi |
-| C vehicle detections drawn | NOT TESTED / INCOMPLETE | outputs/detection_summary.json |
-| C pedestrian detections drawn | NOT TESTED / INCOMPLETE | outputs/detection_summary.json |
+| C deployment reached InService | PASS | outputs/deployment_record.json |
+| C deployment notebook executed | PASS | 2_deploy_model.ipynb |
+| C video generated and decodable | PASS | outputs/output.avi |
+| C vehicle detections drawn | PASS | outputs/detection_summary.json |
+| C pedestrian detections drawn | PASS | outputs/detection_summary.json |
 | C cyclist detections drawn | NOT TESTED / INCOMPLETE | outputs/detection_summary.json |
-| Cleanup: endpoint deleted | NOT TESTED / INCOMPLETE | outputs/deployment_record.json |
+| Cleanup: endpoint deleted | PASS | outputs/deployment_record.json |
 <!-- audit:end -->

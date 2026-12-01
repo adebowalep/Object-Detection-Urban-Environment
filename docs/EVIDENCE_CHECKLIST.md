@@ -17,11 +17,11 @@ and bucket names. Never capture access keys or session tokens.
 | [x] | E06 | after **each** job | CloudWatch: final `Eval metrics at step` and `PER_CLASS_METRICS` | measured mAP |
 | [x] | E07 | after **each** job | TensorBoard loss and mAP curves | rubric: loss discussion |
 | [x] | E08 | after **each** job | TensorBoard Images tab | qualitative results |
-| [ ] | E09 | endpoint ready | endpoint InService, instance type | **deployment proof** |
-| [ ] | E10 | after inference | saved deployment notebook with outputs | **rubric** |
-| [ ] | E11 | after video | one frame each with vehicle, pedestrian, cyclist; keep `output.avi` | **rubric and showcase** |
+| [x] notebook output | E09 | endpoint ready | endpoint InService, instance type | **deployment proof** |
+| [x] | E10 | after inference | saved deployment notebook with outputs | **rubric** |
+| vehicle and pedestrian only | E11 | after video | one frame each with vehicle, pedestrian, cyclist; keep `output.avi` | **rubric and showcase** |
 | [ ] | E12 | optional | endpoint CloudWatch log | operations |
-| [ ] | E13 | right after cleanup | empty Endpoints, Endpoint configurations, Models | cost discipline |
+| [x] | E13 | right after cleanup | empty Endpoints, Endpoint configurations, Models | cost discipline |
 | [ ] | E14 | end | notebook Stopped/deleted, ECR removed | cost discipline |
 | [ ] | E15 | a day later | Cost Explorer or remaining budget | cost report |
 

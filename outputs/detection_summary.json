@@ -1,0 +1,65 @@
+{
+  "frames": 100,
+  "score_threshold_drawn": 0.6,
+  "request_latency_ms_p50": 435.72390449935483,
+  "request_latency_ms_p95": 471.16915619899373,
+  "latency_note": "round trip from the notebook, including JSON encoding of the image",
+  "boxes_by_threshold": {
+    "0.3": {
+      "vehicle": 1305,
+      "pedestrian": 1646,
+      "cyclist": 0
+    },
+    "0.4": {
+      "vehicle": 1094,
+      "pedestrian": 1281,
+      "cyclist": 0
+    },
+    "0.5": {
+      "vehicle": 929,
+      "pedestrian": 1015,
+      "cyclist": 0
+    },
+    "0.6": {
+      "vehicle": 800,
+      "pedestrian": 821,
+      "cyclist": 0
+    }
+  },
+  "frames_with_class_at_drawn_threshold": {
+    "vehicle": {
+      "count": 99,
+      "examples": [
+        "frame_0.png",
+        "frame_1.png",
+        "frame_2.png",
+        "frame_3.png",
+        "frame_4.png",
+        "frame_5.png",
+        "frame_6.png",
+        "frame_7.png",
+        "frame_8.png",
+        "frame_9.png"
+      ]
+    },
+    "pedestrian": {
+      "count": 94,
+      "examples": [
+        "frame_0.png",
+        "frame_1.png",
+        "frame_2.png",
+        "frame_3.png",
+        "frame_4.png",
+        "frame_5.png",
+        "frame_6.png",
+        "frame_7.png",
+        "frame_8.png",
+        "frame_9.png"
+      ]
+    },
+    "cyclist": {
+      "count": 0,
+      "examples": []
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Model comparison
 
 <!-- generated:start -->
-Generated 2026-12-01T01:56:23+00:00 from `experiments/*/results.json`.
+Generated 2026-12-01T02:44:49+00:00 from `experiments/*/results.json`.
 
 | Metric | EfficientDet D1 640x640 (baseline) | Faster R-CNN ResNet50 V1 640x640 | SSD MobileNet V2 FPNLite 640x640 |
 |---|---|---|---|

@@ -1,0 +1,71 @@
+{
+  "source": "notebook cell over the endpoint responses, 2026-12-01; values rounded to 4 decimals",
+  "top_frames": [
+    {
+      "frame": "frame_54.png",
+      "highest_cyclist_score": 0.2313
+    },
+    {
+      "frame": "frame_60.png",
+      "highest_cyclist_score": 0.1658
+    },
+    {
+      "frame": "frame_51.png",
+      "highest_cyclist_score": 0.1486
+    },
+    {
+      "frame": "frame_52.png",
+      "highest_cyclist_score": 0.1332
+    },
+    {
+      "frame": "frame_39.png",
+      "highest_cyclist_score": 0.1282
+    },
+    {
+      "frame": "frame_33.png",
+      "highest_cyclist_score": 0.1133
+    },
+    {
+      "frame": "frame_63.png",
+      "highest_cyclist_score": 0.1091
+    },
+    {
+      "frame": "frame_59.png",
+      "highest_cyclist_score": 0.1062
+    },
+    {
+      "frame": "frame_57.png",
+      "highest_cyclist_score": 0.105
+    },
+    {
+      "frame": "frame_61.png",
+      "highest_cyclist_score": 0.1027
+    },
+    {
+      "frame": "frame_0.png",
+      "highest_cyclist_score": 0.0996
+    },
+    {
+      "frame": "frame_18.png",
+      "highest_cyclist_score": 0.0973
+    },
+    {
+      "frame": "frame_65.png",
+      "highest_cyclist_score": 0.0753
+    },
+    {
+      "frame": "frame_68.png",
+      "highest_cyclist_score": 0.074
+    },
+    {
+      "frame": "frame_58.png",
+      "highest_cyclist_score": 0.0728
+    }
+  ],
+  "frames_with_highest_score_at_least": {
+    "0.01": 56,
+    "0.05": 31,
+    "0.1": 10,
+    "0.2": 1
+  }
+}

@@ -64,7 +64,19 @@ Files marked *local only* show Waymo street images and are not published.
 | `E08_ssd_and_effdet_tensorboard_images.jpg` (local only) | Predictions beside ground truth for both models (different frames) |
 | `E08_all_three_models_images.jpg` (local only) | Predictions beside ground truth for all three models (different frames) |
 
+## Deployment and cleanup
+
+| File | What it shows |
+|---|---|
+| [E09_notebook_endpoint_inservice.png](screenshots/E09_notebook_endpoint_inservice.png) | Notebook output: endpoint InService after 5.0 minutes |
+| [E10_detection_summary.png](screenshots/E10_detection_summary.png) | Detection counts by threshold; no cyclist boxes |
+| `E11_frame_063_vehicles_pedestrians.png` (local only) | Video frame with vehicle and pedestrian detections |
+| `E11_frame_000_person_with_bicycle.png` (local only) | Person with a bicycle, detected as a pedestrian |
+| [E13_notebook_cleanup_verified.png](screenshots/E13_notebook_cleanup_verified.png) | Endpoint, configuration and model deleted and verified |
+| [E13_console_no_endpoints.png](screenshots/E13_console_no_endpoints.png) | Console: no endpoints left |
+
 ## Still to capture
 
-- Deployment and video: E09 to E12.
-- Cleanup and final cost: E13 to E15.
+- A cyclist frame (E11): no cyclist was detected.
+- E12 (endpoint log) is optional and was not captured.
+- Final cleanup and cost: E14 and E15.

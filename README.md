@@ -4,9 +4,9 @@ Detecting **vehicles, pedestrians and cyclists** in street scenes derived from t
 [Waymo Open Dataset](https://waymo.com/open/), using transfer learning with the TensorFlow 2 Object
 Detection API on AWS SageMaker (Python SDK v3).
 
-> **Project status:** all three models are trained. **Faster R-CNN ResNet50** performs best (mAP 0.1061,
-> cyclist AP 0.0267) ahead of SSD MobileNet V2 (0.0792) and EfficientDet D1 (0.0711). The deployment and
-> detection video have **not been completed**.
+> **Outcome:** three detectors were trained on SageMaker and compared. **Faster R-CNN ResNet50** performed
+> best (mAP 0.1061) and was deployed, run on a 100-frame street video and removed. It detects vehicles and
+> pedestrians, but **not cyclists** in that video: the main open limitation.
 
 **Read the project:** the notebooks in [`portfolio/`](portfolio/) explain each stage.
 
@@ -61,6 +61,15 @@ the training instance. "unavailable" means the job did not report the value.
 
 ![SSD MobileNet V2 training curves](reports/figures/ssd_mobilenet_v2_fpnlite_training_curves.png)
 
+## Deployment
+
+| Measure | Value |
+|---|---|
+| Endpoint | ml.g4dn.xlarge, InService after 5.0 minutes, deleted and verified afterwards |
+| Request latency (median) | 436 ms round trip from the notebook |
+| Boxes drawn at score 0.6 across 100 frames | 800 vehicle, 821 pedestrian, 0 cyclist |
+| Estimated training and endpoint cost | $2.32 (from billable time; excludes notebook hours and storage) |
+
 ## Engineering work on top of the starter
 
 - **Found that cyclists could not be learned.** The label map uses ids 1, 2, 4 while the starter set
@@ -85,7 +94,7 @@ Details: [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md).
 | `1_model_training/` | dataset notebook, one training notebook per model, Docker image, training scripts |
 | `2_run_inference/` | deployment and video notebook |
 | `experiments/<model>/` | `pipeline.config`, metadata, and (after a run) job record and results |
-| `3_extensions/yolo/` | optional YOLO benchmark (not yet run; Ultralytics is AGPL-3.0) |
+| `3_extensions/yolo/` | prepared YOLO benchmark, **not run** (Ultralytics is AGPL-3.0) |
 | `src/urban_detection/` | shared, tested Python code |
 | `scripts/` | reports, rubric audit, backup, redaction, upload bundle |
 | `reports/` | experiment summary, comparison, selection, cost, figures |

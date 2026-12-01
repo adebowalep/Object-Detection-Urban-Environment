@@ -1,0 +1,20 @@
+[
+  {
+    "path": "output.avi",
+    "frames": 100,
+    "fps": 10.0,
+    "width": 640,
+    "height": 640,
+    "bytes": 8323454,
+    "duration_s": 10.0
+  },
+  {
+    "path": "output.mp4",
+    "frames": 100,
+    "fps": 10.0,
+    "width": 640,
+    "height": 640,
+    "bytes": 6711318,
+    "duration_s": 10.0
+  }
+]
