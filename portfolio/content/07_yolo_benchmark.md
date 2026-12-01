@@ -88,6 +88,12 @@ At the drawing threshold of 0.25 YOLO finds 10 of 42 validation and 173 of 214 t
 detection that misses a label on validation frames and 24 on training frames. The large gap between training and
 validation shows the model still **generalises poorly to unseen cyclists**.
 
+### Side-by-side frames
+
+Street images are left out of this published copy.
+
+<!-- cell: yv-compare from=3_extensions/yolo/2_yolo_video.ipynb -->
+
 ## Proof of execution
 
 ![YOLO jobs completed](../evidence/screenshots/E05_yolo_jobs_completed.png)
