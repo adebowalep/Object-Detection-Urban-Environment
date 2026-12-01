@@ -59,6 +59,35 @@ Progress recorded from CloudWatch (Ultralytics' own scorer):
 - **Limits.** One run each, one validation set of 258 images from few driving segments. YOLO was not deployed to
   an endpoint, and Faster R-CNN remains the model selected by the rule fixed beforehand.
 
+## Inference videos
+
+The best-effort model (last checkpoint) was run on the notebook's CPU. This is **not a deployment**.
+
+<!-- cell: yv-test-summary from=3_extensions/yolo/2_yolo_video.ipynb -->
+
+| Boxes counted on the 100 test frames | Faster R-CNN, score above 0.6 | YOLO26-medium, above 0.6 | YOLO26-medium, above 0.25 (drawn) |
+|---|---|---|---|
+| Vehicle | 800 | 1,608 | 2,248 |
+| Pedestrian | 821 | 1,317 | 2,235 |
+| Cyclist | 0 | 7 | 50 |
+
+The test frames are unlabelled, so these counts are **not accuracy**, and the two models' scores are not on the
+same scale. The cyclist boxes seen when checking the video are mostly small, distant figures that could not be
+confirmed as cyclists; some may be false detections.
+
+### Labelled cyclist frames
+
+<!-- cell: yv-cyc-summary from=3_extensions/yolo/2_yolo_video.ipynb -->
+
+| Labelled cyclist boxes found, score above 0.6 | Faster R-CNN | YOLO26-medium |
+|---|---|---|
+| Validation, not trained on (42 boxes) | 1 | **6** |
+| Training, seen by the model (214 boxes) | 16 | **146** |
+
+At the drawing threshold of 0.25 YOLO finds 10 of 42 validation and 173 of 214 training boxes, with no cyclist
+detection that misses a label on validation frames and 24 on training frames. The large gap between training and
+validation shows the model still **generalises poorly to unseen cyclists**.
+
 ## Proof of execution
 
 ![YOLO jobs completed](../evidence/screenshots/E05_yolo_jobs_completed.png)

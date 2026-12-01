@@ -1,0 +1,32 @@
+{
+  "model": "YOLO26-medium, last checkpoint",
+  "frames": 100,
+  "image_size": 1280,
+  "score_threshold_drawn": 0.25,
+  "boxes_by_threshold": {
+    "0.25": {
+      "vehicle": 2248,
+      "pedestrian": 2235,
+      "cyclist": 50
+    },
+    "0.4": {
+      "vehicle": 1948,
+      "pedestrian": 1797,
+      "cyclist": 15
+    },
+    "0.6": {
+      "vehicle": 1608,
+      "pedestrian": 1317,
+      "cyclist": 7
+    }
+  },
+  "video": {
+    "path": "yolo_output.avi",
+    "frames": 100,
+    "fps": 10.0,
+    "width": 640,
+    "height": 640,
+    "bytes": 8595580,
+    "duration_s": 10.0
+  }
+}

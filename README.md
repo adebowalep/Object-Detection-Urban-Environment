@@ -84,6 +84,9 @@ the training instance. "unavailable" means the job did not report the value.
 | Median latency (ml.g5.xlarge) | 35.9 ms | **9.6 ms** | 31.4 ms |
 | Training time (billable) | 22.8 min | 8.9 min | 125.4 min |
 
+On labelled cyclist frames at a score above 0.6, YOLO26-medium finds 6 of 42 unseen cyclist boxes (Faster R-CNN: 1)
+and 146 of 214 training ones (16): better, but still poor on unseen data.
+
 Last checkpoint, same COCO scoring (checked against a TensorFlow model). The larger run changes resolution,
 duration and model size together, so it is not a like-for-like architecture comparison.
 
