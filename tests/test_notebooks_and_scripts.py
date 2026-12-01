@@ -29,7 +29,7 @@ def test_notebook_is_valid_python_and_sdk_v3(path):
 
 
 def test_all_expected_notebooks_exist():
-    assert len(NOTEBOOKS) == 6
+    assert len(NOTEBOOKS) == 7
 
 
 def test_billed_actions_need_confirmation():
@@ -124,5 +124,5 @@ def test_notebook_installs_what_the_lab_kernel_lacks(path):
     code = [c.source for c in nbformat.read(path, as_version=4).cells if c.cell_type == 'code']
     installs = '\n'.join(line for source in code for line in source.split('\n') if line.startswith('%pip install'))
     assert 'matplotlib' in installs
-    if path.name in ('0_explore_dataset.ipynb', '2_deploy_model.ipynb'):
+    if path.name in ('0_explore_dataset.ipynb', '2_deploy_model.ipynb', '2b_cyclist_clip.ipynb'):
         assert 'opencv-python-headless' in installs
