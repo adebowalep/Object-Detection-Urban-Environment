@@ -82,6 +82,26 @@ measures inference latency.
   training readings jump from batch to batch, and total loss is not comparable between architectures.
 - **The price is size and speed.** It is the largest model and has the highest latency of the three.
 
+## How well are cyclists detected?
+
+[`scripts/diagnose_class.py`](../scripts/diagnose_class.py) compares the exported model's raw scores with every
+cyclist ground-truth box. [Full output](../reports/cyclist_diagnosis_faster_rcnn.json).
+
+| Cyclist boxes | Train | Validation |
+|---|---|---|
+| Total | 214 | 42 |
+| With an overlapping predicted box (IoU at least 0.5) | 112 (52%) | 12 (29%) |
+| Median best cyclist score | 0.047 | 0.054 |
+| Highest best cyclist score | 0.854 | 0.629 |
+| Scoring at least 0.3 | 31 | 1 |
+| Scoring at least 0.6 | 17 | 1 |
+
+- **Learned in part, generalises poorly.** Unlike the baseline, this model gives some cyclists confident scores,
+  but mostly on images it trained on.
+- **Many cyclists are never proposed.** Most validation cyclists have no overlapping box.
+- Overlap counts are not comparable with the baseline's, which has far more candidate boxes per image than the
+  300 proposals here.
+
 ## Comparing the three models
 
 The selection rule was fixed before training: the highest validation mAP wins, and if models are within 0.01
