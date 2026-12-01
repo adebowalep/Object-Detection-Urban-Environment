@@ -17,7 +17,7 @@ marked PASS from code alone. Update this table after the runs; the block at the 
 | C2 | Video with vehicle, pedestrian and cyclist detections from the deployed model | `outputs/output.avi`, `outputs/detection_summary.json` | NOT TESTED | none yet | inference; watch the video |
 
 <!-- audit:start -->
-Automated audit, 2026-11-30T23:35:58+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
+Automated audit, 2026-12-01T01:02:59+00:00. A static check shows PASS without any cloud run; every other PASS needs files produced by execution. Watch the video and read the write-up yourself.
 
 | Check | Status | Evidence |
 |---|---|---|

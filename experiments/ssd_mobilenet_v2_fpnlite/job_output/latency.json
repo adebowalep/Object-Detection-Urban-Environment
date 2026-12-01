@@ -1,0 +1,11 @@
+{
+  "num_images": 50,
+  "latency_ms_mean": 15.772391820005396,
+  "latency_ms_p50": 15.762497999958214,
+  "latency_ms_p95": 16.042917050060623,
+  "saved_model_mb": 16.5,
+  "gpus": [
+    "NVIDIA A10G"
+  ],
+  "note": "Model forward pass and post-processing only, on the training instance."
+}

@@ -117,3 +117,9 @@ predicted boxes that overlap it (IoU of at least 0.5).
   would also leave cyclists outside the 100 detections kept per image.
 - **Next experiment.** Show the model cyclist images more often, using training data only, and compare per-class
   AP with this run.
+
+## Proof of execution
+
+![Completed SageMaker training job](../evidence/screenshots/E05_effdet_completed.png)
+
+![TensorBoard: mAP and loss](../evidence/screenshots/E07_effdet_tensorboard_map_loss.jpg)

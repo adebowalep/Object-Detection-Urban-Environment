@@ -1,1 +1,62 @@
-Console screenshots, named as in `docs/EVIDENCE_CHECKLIST.md`. Redact account details before publishing.
+# Evidence
+
+Screenshots of the real runs. Item numbers follow
+[`docs/EVIDENCE_CHECKLIST.md`](../docs/EVIDENCE_CHECKLIST.md). Account details are cropped or blacked out.
+Files marked *local only* show Waymo street images and are not published.
+
+## Cost and setup
+
+| File | What it shows |
+|---|---|
+| [E00_budget_before_resources.png](screenshots/E00_budget_before_resources.png) | Udacity budget before any resource was created |
+| [E00_budget_after_two_jobs_display.png](screenshots/E00_budget_after_two_jobs_display.png) | Budget panel after two jobs; it still showed $25.00, so it lags behind usage |
+| [E01_dataset_overview.png](screenshots/E01_dataset_overview.png) | Class counts, box sizes, objects per image and brightness for both splits |
+| `E01_dataset_examples.webp` (local only) | Example street scenes with ground-truth boxes |
+| [E02_quota_g5_notebook_and_training.png](screenshots/E02_quota_g5_notebook_and_training.png) | ml.g5.xlarge notebook and training quotas |
+| [E02_quota_g4dn_endpoint.png](screenshots/E02_quota_g4dn_endpoint.png) | ml.g4dn.xlarge endpoint quota |
+| [E02_quota_m5_notebook.png](screenshots/E02_quota_m5_notebook.png) | ml.m5.xlarge notebook quota (the instance used) |
+| [E03_ecr_images_current.png](screenshots/E03_ecr_images_current.png) | Training images in ECR; the newer tag is the one used for training |
+| [E03_ecr_repository_images.png](screenshots/E03_ecr_repository_images.png) | Earlier first image, which failed the config check on Python 3.8 (superseded) |
+
+## Training jobs
+
+| File | What it shows |
+|---|---|
+| [E04_effdet_inprogress.png](screenshots/E04_effdet_inprogress.png) | EfficientDet D1 job in progress |
+| [E04_ssd_inprogress.png](screenshots/E04_ssd_inprogress.png) | SSD MobileNet V2 job in progress |
+| [E05_both_jobs_completed.png](screenshots/E05_both_jobs_completed.png) | Both jobs completed (older jobs in the list are not part of this project) |
+| [E05_effdet_completed.png](screenshots/E05_effdet_completed.png) | EfficientDet D1: completed, 3257 billable seconds |
+| [E05_ssd_completed.png](screenshots/E05_ssd_completed.png) | SSD: completed, 1048 billable seconds |
+
+## Metrics
+
+| File | What it shows |
+|---|---|
+| [E06_effdet_training_log_1.png](screenshots/E06_effdet_training_log_1.png) | EfficientDet D1 training loss log, part 1 |
+| [E06_effdet_training_log_2.png](screenshots/E06_effdet_training_log_2.png) | EfficientDet D1 training loss log, part 2 |
+| [E06_effdet_training_log_3.png](screenshots/E06_effdet_training_log_3.png) | EfficientDet D1 training loss log, part 3 |
+| [E06_effdet_training_log_4.png](screenshots/E06_effdet_training_log_4.png) | EfficientDet D1 training loss log, part 4 |
+| [E06_effdet_training_log_5.png](screenshots/E06_effdet_training_log_5.png) | EfficientDet D1 training loss log, part 5 |
+| [E06_effdet_training_log_6.png](screenshots/E06_effdet_training_log_6.png) | EfficientDet D1 training loss log, part 6 |
+| [E06_effdet_training_log_7.png](screenshots/E06_effdet_training_log_7.png) | EfficientDet D1 training loss log, part 7 |
+| [E06_effdet_eval_steps_0_to_1000.png](screenshots/E06_effdet_eval_steps_0_to_1000.png) | EfficientDet D1 evaluation lines, steps 0 to 1,000 |
+| [E06_effdet_eval_steps_0_to_1500.png](screenshots/E06_effdet_eval_steps_0_to_1500.png) | EfficientDet D1 evaluation lines, steps 0 to 1,500 |
+| [E06_effdet_eval_all_checkpoints.png](screenshots/E06_effdet_eval_all_checkpoints.png) | EfficientDet D1 evaluation lines, all five checkpoints |
+| [E06_ssd_final_metrics.jpg](screenshots/E06_ssd_final_metrics.jpg) | SSD final COCO and per-class metrics from CloudWatch |
+| [E06_ssd_results_table.png](screenshots/E06_ssd_results_table.png) | SSD results table collected in the notebook |
+
+## TensorBoard
+
+| File | What it shows |
+|---|---|
+| [E07_effdet_tensorboard_map_loss.jpg](screenshots/E07_effdet_tensorboard_map_loss.jpg) | EfficientDet D1 mAP and loss, no smoothing |
+| [E07_comparison_effdet_ssd_map_loss.jpg](screenshots/E07_comparison_effdet_ssd_map_loss.jpg) | EfficientDet D1 and SSD on the same axes, no smoothing |
+| `E08_effdet_tensorboard_images_side_by_side.jpg` (local only) | EfficientDet D1 predictions beside ground truth |
+| `E08_effdet_tensorboard_image_detail.jpg` (local only) | EfficientDet D1 predictions, enlarged |
+| `E08_ssd_and_effdet_tensorboard_images.jpg` (local only) | Predictions beside ground truth for both models (different frames) |
+
+## Still to capture
+
+- Faster R-CNN: E04 to E08.
+- Deployment and video: E09 to E12.
+- Cleanup and final cost: E13 to E15.

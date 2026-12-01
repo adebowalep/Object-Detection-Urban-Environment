@@ -8,15 +8,15 @@ and bucket names. Never capture access keys or session tokens.
 
 | Done | Id | When | What to capture | Portfolio value |
 |---|---|---|---|---|
-| [ ] | E00 | before creating anything | remaining Udacity budget | cost discipline |
-| [ ] | E01 | after dataset notebook | class counts, overview and example figures (also saved to `reports/figures/`) | data understanding |
-| [ ] | E02 | before training | the three service quotas | rubric support |
-| [ ] | E03 | after image push | ECR repository and image tag | MLOps |
-| [ ] | E04 | during **each** job | training job InProgress | execution proof |
-| [ ] | E05 | after **each** job | job page: Completed, billable time, S3 artifact | reproducibility |
-| [ ] | E06 | after **each** job | CloudWatch: final `Eval metrics at step` and `PER_CLASS_METRICS` | measured mAP |
-| [ ] | E07 | after **each** job | TensorBoard loss and mAP curves | rubric: loss discussion |
-| [ ] | E08 | after **each** job | TensorBoard Images tab | qualitative results |
+| [x] | E00 | before creating anything | remaining Udacity budget | cost discipline |
+| [x] | E01 | after dataset notebook | class counts, overview and example figures (also saved to `reports/figures/`) | data understanding |
+| [x] | E02 | before training | the three service quotas | rubric support |
+| [x] | E03 | after image push | ECR repository and image tag | MLOps |
+| EfficientDet, SSD | E04 | during **each** job | training job InProgress | execution proof |
+| EfficientDet, SSD | E05 | after **each** job | job page: Completed, billable time, S3 artifact | reproducibility |
+| EfficientDet, SSD | E06 | after **each** job | CloudWatch: final `Eval metrics at step` and `PER_CLASS_METRICS` | measured mAP |
+| EfficientDet, SSD | E07 | after **each** job | TensorBoard loss and mAP curves | rubric: loss discussion |
+| EfficientDet, SSD | E08 | after **each** job | TensorBoard Images tab | qualitative results |
 | [ ] | E09 | endpoint ready | endpoint InService, instance type | **deployment proof** |
 | [ ] | E10 | after inference | saved deployment notebook with outputs | **rubric** |
 | [ ] | E11 | after video | one frame each with vehicle, pedestrian, cyclist; keep `output.avi` | **rubric and showcase** |
