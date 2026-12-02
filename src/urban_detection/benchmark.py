@@ -15,6 +15,8 @@ from .results import load_experiments, read_json, row
 
 YOLO_RESULTS = ROOT / '3_extensions' / 'yolo' / 'results'
 REFERENCE = ROOT / 'configs' / 'benchmark_reference.json'
+CONTROL_RUN = 'yolo_matched'                       # the baseline of the single-factor YOLO experiments
+YOLO_HEADLINE_RUNS = ('yolo_matched', 'yolo_best')  # the other YOLO runs are variants of CONTROL_RUN
 
 # Reported in the order of the comparison tables.
 METRIC_COLUMNS = ['mAP', 'AP50', 'AP75', 'mAP_small', 'mAP_medium', 'mAP_large', 'AR@100',
@@ -37,6 +39,9 @@ class Run:
     latency_scope: str
     source: str                    # repository-relative path of the results file
     metrics: dict = field(default_factory=dict)
+    variant_of: str | None = None  # a controlled experiment against this run (see configs/experiments/)
+    changes: dict = field(default_factory=dict)   # settings that differ from that run
+    hyperparameters: dict = field(default_factory=dict)
 
 
 def _input_size(config_text: str) -> int | None:
@@ -86,7 +91,13 @@ def _yolo_runs(base: Path) -> list[Run]:
             batch=config.get('batch'), seed=config.get('seed'), instance=job.get('instance_type'),
             gpu=(latency.get('gpus') or [None])[0], follow_up=False,
             latency_scope='predict call including pre- and post-processing', source=_relative(folder),
-            metrics=row(results)))
+            metrics=row(results), hyperparameters={k: v for k, v in config.items() if k != 'num_steps'}))
+    base = next((run for run in runs if run.key == CONTROL_RUN), None)
+    for run in runs:
+        if base and run.key not in YOLO_HEADLINE_RUNS:
+            run.variant_of = base.key
+            run.changes = {k: v for k, v in run.hyperparameters.items() if base.hyperparameters.get(k) != v}
+            run.follow_up = True
     return runs
 
 
@@ -179,10 +190,48 @@ def verify_reference(runs: list[Run], reference: dict) -> list[str]:
     return problems
 
 
+def headline_runs(runs: list[Run]) -> list[Run]:
+    return [run for run in runs if run.variant_of is None]
+
+
+def experiment_table(runs: list[Run]) -> str:
+    """The single-factor YOLO experiments next to their control, with the change from the control."""
+    control = next((run for run in runs if run.key == CONTROL_RUN), None)
+    variants = [run for run in runs if run.variant_of == CONTROL_RUN]
+    if control is None or not variants:
+        return ''
+    seeds = [control] + sorted((run for run in variants if set(run.changes) == {'seed'}), key=lambda run: run.seed)
+    others = sorted((run for run in variants if set(run.changes) != {'seed'}),
+                    key=lambda run: (sorted(run.changes), [str(v) for v in run.changes.values()]))
+
+    def cells(run, label):
+        m = run.metrics
+        delta = lambda key: f"{m[key] - control.metrics[key]:+.4f}" if run is not control else ''  # noqa: E731
+        return (f"| {label} | {fmt(m['mAP'])} | {delta('mAP')} | {fmt(m['AP_cyclist'])} | {delta('AP_cyclist')} | "
+                f"{fmt(m['mAP_small'])} | {fmt(m['job_minutes'], 1)} | {fmt(m['est_cost_usd'], 2)} |")
+
+    lines = ['| Run (change from the control) | mAP | vs control | Cyclist AP | vs control | mAP small | Billable min | Est. USD |',
+             '|---|---|---|---|---|---|---|---|', cells(control, f'{control.title} (control, seed {control.seed})')]
+    lines += [cells(run, f"seed {run.seed} (seed only)") for run in seeds[1:]]
+    lines += [cells(run, f"{run.title}: {', '.join(f'{k} {v}' for k, v in run.changes.items())}") for run in others]
+    spread = [r.metrics for r in seeds]
+    if len(spread) > 1:
+        low = lambda key: min(m[key] for m in spread)  # noqa: E731
+        high = lambda key: max(m[key] for m in spread)  # noqa: E731
+        lines += ['', f'Seed-to-seed spread at 640 px, 10 epochs ({len(spread)} runs): mAP {low("mAP"):.4f} to {high("mAP"):.4f} '
+                      f'(range {high("mAP") - low("mAP"):.4f}), cyclist AP {low("AP_cyclist"):.4f} to {high("AP_cyclist"):.4f} '
+                      f'(range {high("AP_cyclist") - low("AP_cyclist"):.4f}).']
+    return '\n'.join(lines)
+
+
 def report_block(runs: list[Run]) -> str:
     """The generated part of reports/MODEL_BENCHMARK.md."""
-    lines = [markdown_table(runs), '', '**What is not held equal across these runs:**', '']
-    lines += [f'- {note}' for note in differences(runs)]
+    main = headline_runs(runs)
+    lines = [markdown_table(main), '', '**What is not held equal across these runs:**', '']
+    lines += [f'- {note}' for note in differences(main)]
+    table = experiment_table(runs)
+    if table:
+        lines += ['', '### Single-factor YOLO experiments', '', table]
     lines += ['', 'Sources: ' + ', '.join(f'`{run.source}`' for run in runs) + '.']
     return '\n'.join(lines)
 

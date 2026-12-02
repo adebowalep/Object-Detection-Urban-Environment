@@ -11,7 +11,7 @@ student starter and is documented as such: see [NOTICE.md](NOTICE.md).
 
 ## Key findings
 
-All numbers are from the owner's runs, are single runs, and use a validation set of 258 images
+All numbers are from the owner's runs and use a validation set of 258 images. Runs are single unless noted
 ([details and caveats](reports/MODEL_BENCHMARK.md)).
 
 | Model | mAP@[.50:.95] | Cyclist AP | Median latency | Setup |
@@ -26,9 +26,12 @@ All numbers are from the owner's runs, are single runs, and use a validation set
   repeated, and latency is measured differently for TF and YOLO. The YOLO-medium gain mixes three changes.
 - **Cyclists are the weak point for every model.** They are 0.59% of training objects (214 of 36,136), and the 42
   validation cyclists come from only 4 driving segments.
-- **Oversampling cyclists did not help unseen cyclists.** For Faster R-CNN it raised the share of cyclist images from
-  9.7% to 35.0%, training-frame hits at score 0.6 from 17 to 72 of 214, left unseen hits at 1 of 42, and lowered
-  cyclist AP from 0.0267 to 0.0069: memorisation, not learning the class.
+- **Repeating cyclist images helped one detector and not the other.** For Faster R-CNN it raised the share of cyclist
+  images from 9.7% to 35.0% and training-frame hits at score 0.6 from 17 to 72 of 214, left unseen hits at 1 of 42,
+  and lowered cyclist AP from 0.0267 to 0.0069 (memorisation). For YOLO26-small the same repetition raised cyclist AP
+  from about 0.034 to 0.087, well beyond the seed-to-seed spread of 0.011.
+- **What moved YOLO26-small most** ([controlled runs](reports/MODEL_BENCHMARK.md)): resolution for overall mAP (0.18 to
+  0.235 at 1280 px), longer training and cyclist repetition for cyclist AP (about 0.085 each). Each is one run.
 - **Fixing a configuration defect was needed before cyclists could be learned at all.** The starter set
   `num_classes: 3` while labels use ids 1, 2 and 4, which turns cyclist targets into all zeros
   ([findings](docs/STARTER_CODE_FINDINGS.md)).
@@ -82,9 +85,9 @@ for the owner described there.
 [reports/CYCLIST_FAILURE_ANALYSIS.md](reports/CYCLIST_FAILURE_ANALYSIS.md) separates what the data show from what they
 suggest. In short: cyclists are rare and few distinct scenes; for the selected model about 70% of unseen cyclists have
 no overlapping prediction at all, and where a box overlaps another class scores higher; score thresholds do not fix
-Faster R-CNN; more exposure to the same images does not transfer. Small size is plausible but cyclist-specific box sizes
-need the TFRecords and are pending. Five single-factor follow-up experiments are planned and **not run**
-([`configs/experiments/`](configs/experiments/)).
+Faster R-CNN; repeating the same images does not transfer for Faster R-CNN but does help YOLO. Small size is
+plausible but cyclist-specific box sizes need the TFRecords and are pending. Four of five planned single-factor
+experiments have been run ([`configs/experiments/`](configs/experiments/)); the fifth, threshold calibration, has not.
 
 ## Reproducibility
 
@@ -93,7 +96,7 @@ pip install -e ".[dev]"
 urbanvision verify              # quoted numbers against the result files
 urbanvision benchmark           # table, JSON and CSV from the result files
 urbanvision failure-analysis    # cyclist analysis JSON
-urbanvision experiments         # planned experiments, with costs; none are run
+urbanvision experiments         # planned and completed experiments, with costs
 ```
 
 What is recorded per run, what is not (seeds, commit) and what you cannot reproduce without AWS is in
@@ -152,7 +155,8 @@ notebook for no behavioural gain ([audit](docs/MODERNIZATION_AUDIT.md)).
 
 ## Limitations
 
-- Single runs, unfixed seeds for TensorFlow, no variance estimate; settings differ between model families.
+- Single runs. Seed noise is measured only for YOLO26-small at 640 px (3 seeds); TensorFlow seeds are not fixed.
+  Settings differ between model families.
 - One validation set (258 images, 13 segments), also used to compare checkpoints; no separate test set.
 - Cyclist evidence is 42 boxes in 4 segments. Cyclist box sizes, precision and calibration are not analysed.
 - The video shows vehicles and pedestrians; no cyclist is detected in the 100 test frames by the deployed model. A
@@ -161,9 +165,10 @@ notebook for no behavioural gain ([audit](docs/MODERNIZATION_AUDIT.md)).
 
 ## Future work
 
-Ordered by information gained per cost: seed repeats, a resolution ablation, a schedule ablation, class-balanced
-sampling on YOLO, per-class threshold calibration (all in [`configs/experiments/`](configs/experiments/)); then more
-distinct cyclist scenes, which is a hypothesis this repository has no experiment for.
+The single factors are now measured, so the next experiments are combinations: resolution with a longer schedule and
+cyclist repetition on YOLO26-small, then YOLO26-medium to isolate model size; also seed repeats at the new
+settings and per-class threshold calibration. Then more distinct cyclist scenes, for which
+[a plan](docs/CUSTOM_CYCLIST_DATASET_PLAN.md) exists but no experiment yet.
 
 ## Licence and attribution
 

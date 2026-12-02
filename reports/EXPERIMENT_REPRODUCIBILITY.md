@@ -11,9 +11,11 @@ What is recorded for each run, what is not, and what you can and cannot reproduc
 | Cyclist analysis numbers | **Recomputed** from saved diagnoses and clip summaries | `urbanvision failure-analysis` |
 | Quoted headline values of 2026-12-02 | **Checked**, all five match | `configs/benchmark_reference.json`, `urbanvision verify` |
 | Any training, evaluation on GPU, deployment or cleanup against AWS | **Not run** in the modernization | n/a |
-| Planned experiments | **Pending**, none launched | `configs/experiments/*.yaml` |
+| Four single-factor YOLO experiments (seeds, resolution, schedule, cyclist repetition) | **New measurements**, run on AWS on 2026-12-02 after the modernization, about 2 USD | `3_extensions/yolo/results/{seed1,seed2,res960,res1280,epochs80,balanced}/`, `configs/experiments/` |
+| Per-class threshold calibration | **Pending**, not run | `configs/experiments/05_threshold_calibration.yaml` |
 
-Nothing in the modernization was retrained, and no figure was changed.
+The modernization itself retrained nothing and changed no earlier figure. The new runs add rows; they do not alter
+the historical ones.
 
 ## What is recorded per run
 
@@ -58,11 +60,11 @@ python -m pytest                # no AWS, GPU or dataset needed
 
 ## Variance and fairness
 
-Single runs, no repeated seeds: the spread between runs is unknown, so small gaps (for example 0.0792 versus 0.0711
-mAP) should not be read as ordering. Settings that differ between columns of the benchmark are listed in
-[MODEL_BENCHMARK.md](MODEL_BENCHMARK.md). The first planned experiment (`configs/experiments/01_seed_variance.yaml`,
-about 0.42 USD) measures the spread for YOLO; there is no equivalent for the TensorFlow runs because they have no
-seed hook yet.
+The TensorFlow runs were single runs with no fixed seed, so their spread is unknown and small gaps (for example
+0.0792 versus 0.0711 mAP) should not be read as ordering. For YOLO26-small at 640 px, three seeds give mAP 0.1762 to
+0.1820 and cyclist AP 0.0267 to 0.0378, so cyclist differences below about 0.01 are within noise. That spread was
+measured at one setting and is assumed, not shown, for the others. Settings that differ between columns of the
+benchmark are listed in [MODEL_BENCHMARK.md](MODEL_BENCHMARK.md). The TensorFlow runs have no seed hook yet.
 
 ## Artifacts
 

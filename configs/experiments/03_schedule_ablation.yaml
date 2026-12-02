@@ -1,5 +1,5 @@
 name: schedule_ablation_yolo_small
-status: pending
+status: completed
 priority: 3
 question: Is the gain of the best-effort run due to the 80-epoch schedule rather than the larger model or resolution?
 change: number of epochs (10 to 80)
@@ -15,3 +15,8 @@ reproducibility: one seed
 relevance_to_cyclists: Direct; tests the training-duration hypothesis.
 how_to_run: >
   Owner approval given on 2026-12-02. Same notebook, PRESET 'epochs80' (640 px, 80 epochs).
+cost_actual_usd: 0.80
+cost_actual_basis: estimated from billable seconds at 1.408 USD/h, not read from AWS
+run_keys: [yolo_epochs80]
+result: >
+  mAP 0.2060, cyclist AP 0.0842, small mAP 0.1522. Longer training lifts cyclist AP more than either resolution run (0.084 against 0.057 and 0.062) and mAP less than resolution. One run.

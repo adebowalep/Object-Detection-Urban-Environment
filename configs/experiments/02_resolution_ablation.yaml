@@ -1,5 +1,5 @@
 name: resolution_ablation_yolo_small
-status: pending
+status: completed
 priority: 2
 question: Does a larger input size alone raise cyclist AP, and by how much for small objects?
 change: input size (960, then 1280 px)
@@ -16,3 +16,8 @@ relevance_to_cyclists: Direct. Tests the small-object hypothesis.
 how_to_run: >
   Owner approval given on 2026-12-02. Same notebook, PRESET 'res960' then 'res1280'. If 1280 runs out
   of memory, stop and ask before changing the batch size, which would add a second changed factor.
+cost_actual_usd: 0.58
+cost_actual_basis: estimated from billable seconds at 1.408 USD/h, not read from AWS
+run_keys: [yolo_res960, yolo_res1280]
+result: >
+  960 px: mAP 0.2158, cyclist AP 0.0572, small mAP 0.1633. 1280 px: mAP 0.2349, cyclist AP 0.0618, small mAP 0.1822. mAP gains (+0.035, +0.055) are many times the seed range; cyclist gains (+0.019, +0.024) are about twice it. Batch 8 fitted at 1280 px, so no second factor changed. One run each.

@@ -1,0 +1,27 @@
+{
+  "job_name": "yolo-seed2-2026-12-02-11-01-18-336",
+  "status": "Completed",
+  "failure_reason": null,
+  "created": "2026-12-02 11:01:20.396000+00:00",
+  "training_start": "2026-12-02 11:07:01.616000+00:00",
+  "training_end": "2026-12-02 11:16:07.773000+00:00",
+  "billable_seconds": 546,
+  "training_seconds": 546,
+  "instance_type": "ml.g5.xlarge",
+  "training_image": "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/pytorch-training:2.8.0-gpu-py312",
+  "hyperparameters": {
+    "batch": "8",
+    "close_mosaic": "3",
+    "epochs": "10",
+    "imgsz": "640",
+    "match_steps": "1",
+    "model": "yolo26s.pt",
+    "optimizer": "SGD",
+    "seed": "2",
+    "warmup_epochs": "1"
+  },
+  "model_artifact": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-seed2/yolo-seed2-2026-12-02-11-01-18-336/output/model.tar.gz",
+  "output_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-seed2",
+  "tensorboard_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/logs/",
+  "recorded": "2026-12-02T11:16:15+00:00"
+}

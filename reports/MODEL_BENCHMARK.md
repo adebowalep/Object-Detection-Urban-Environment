@@ -1,12 +1,12 @@
 # Model benchmark
 
-Six measured runs on one validation set: three TensorFlow Object Detection API models, a follow-up that
-oversampled cyclists, and two Ultralytics YOLO26 runs. The table is generated from the result files by
+Twelve measured runs on one validation set: three TensorFlow Object Detection API models, a follow-up that
+oversampled cyclists, two Ultralytics YOLO26 headline runs, and six single-factor YOLO experiments. The table is generated from the result files by
 `urbanvision benchmark`; `urbanvision verify` checks quoted numbers against them.
 
 > **This is not a controlled comparison.** The runs differ in framework, input size, schedule and augmentation,
-> and none was repeated. A gap between two columns can come from the architecture, from those settings, or from
-> noise that was never measured. The list under the table says exactly what differs.
+> and the headline runs were not repeated. A gap between two columns can come from the architecture, from those
+> settings, or from noise. Noise was measured only for YOLO26-small at 640 px (three seeds, see the second table). The list under the table says exactly what differs.
 
 ## Results
 
@@ -42,7 +42,21 @@ oversampled cyclists, and two Ultralytics YOLO26 runs. The table is generated fr
 - latency scope differs: forward pass and post-processing, predict call including pre- and post-processing
 - random seed is not fixed for the TensorFlow runs; no run was repeated, so run-to-run variance is unknown
 
-Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/best/results.json`.
+### Single-factor YOLO experiments
+
+| Run (change from the control) | mAP | vs control | Cyclist AP | vs control | mAP small | Billable min | Est. USD |
+|---|---|---|---|---|---|---|---|
+| YOLO26-small, matched (control, seed 0) | 0.1804 |  | 0.0378 |  | 0.1202 | 8.9 | 0.21 |
+| seed 1 (seed only) | 0.1762 | -0.0042 | 0.0267 | -0.0111 | 0.1263 | 8.9 | 0.21 |
+| seed 2 (seed only) | 0.1820 | +0.0016 | 0.0369 | -0.0009 | 0.1252 | 9.1 | 0.21 |
+| YOLO26-small, 640 px, 80 epochs: epochs 80 | 0.2060 | +0.0256 | 0.0842 | +0.0464 | 0.1522 | 34.2 | 0.80 |
+| YOLO26-small, 1280 px: imgsz 1280 | 0.2349 | +0.0545 | 0.0618 | +0.0240 | 0.1822 | 14.1 | 0.33 |
+| YOLO26-small, 960 px: imgsz 960 | 0.2158 | +0.0354 | 0.0572 | +0.0194 | 0.1633 | 10.6 | 0.25 |
+| YOLO26-small, cyclist images repeated: oversample_extra 4, oversample_class 4 | 0.1992 | +0.0188 | 0.0869 | +0.0491 | 0.1477 | 10.1 | 0.24 |
+
+Seed-to-seed spread at 640 px, 10 epochs (3 runs): mAP 0.1762 to 0.1820 (range 0.0058), cyclist AP 0.0267 to 0.0378 (range 0.0111).
+
+Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/seed2/results.json`, `3_extensions/yolo/results/balanced/results.json`, `3_extensions/yolo/results/epochs80/results.json`, `3_extensions/yolo/results/seed1/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/res960/results.json`, `3_extensions/yolo/results/res1280/results.json`, `3_extensions/yolo/results/best/results.json`.
 <!-- benchmark:end -->
 
 `reports/benchmark.json` and `reports/benchmark.csv` hold the same values with more columns (AR@100, AP@.75).
@@ -58,7 +72,7 @@ Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_re
 | TensorFlow checkpoints | every checkpoint is scored (`job_output/eval_ckpt-N.json`); the headline is the final one. |
 | YOLO checkpoints | the headline is the **last** epoch. Ultralytics' "best" checkpoint was chosen on these same validation images, so its 0.2788 (YOLO26-medium) is optimistic and reported only beside the headline. |
 | Hardware | training and latency on one NVIDIA A10G (`ml.g5.xlarge`) |
-| Seeds | TensorFlow runs: not fixed. YOLO runs: seed 0. No run repeated. |
+| Seeds | TensorFlow runs: not fixed, not repeated. YOLO runs: seed 0, plus seeds 1 and 2 for the 640 px control only. |
 | Cost | estimated from billable seconds at approximate on-demand rates (`reports/AWS_COST_REPORT.md`), not read from AWS. |
 
 ### Latency
@@ -87,8 +101,16 @@ What the table supports:
 - YOLO26-small at 640 px with a similar step budget scores higher than the three TensorFlow runs (0.1804), which is
   informative about this data and training recipe. It is not a ranking of architectures: augmentation, optimiser and
   schedule details differ too.
-- The best YOLO run changed model size, resolution and epochs together, so the cause of its gain (0.2664) is unknown.
-  Planned single-factor experiments are in `configs/experiments/`.
+- The best YOLO run changed model size, resolution and epochs together. Single-factor runs on YOLO26-small, each
+  against the 640 px, 10-epoch control, split that gain (second table, `configs/experiments/`):
+  - **Noise:** across three seeds mAP varies by 0.006 and cyclist AP by 0.011.
+  - **Resolution** raises mAP most (+0.035 at 960 px, +0.055 at 1280 px) and small-object mAP, and cyclist AP by
+    about 0.02.
+  - **A longer schedule** (80 epochs at 640 px) raises mAP by 0.026 and cyclist AP by 0.046.
+  - **Repeating the cyclist training images four times** raises cyclist AP by 0.049 and mAP by 0.019; that run also
+    takes about 39% more optimiser steps.
+  - None of these reaches the best run (mAP 0.2664, cyclist AP 0.1359), so model size or the combination matters;
+    combinations were not run. Each variant is a single run.
 
 What it does not support: a statement that one architecture is better in general, any statement about performance
 outside this validation set, or anything about safety.
@@ -97,9 +119,10 @@ outside this validation set, or anything about safety.
 
 - One validation set of 258 images from 13 driving segments, also used to compare checkpoints. There is no
   separate test set. The cyclist class has 42 labelled boxes in 4 segments.
-- No run-to-run variance. Total training loss is not comparable between architectures and is not tabulated here.
+- Run-to-run variance is known only for YOLO26-small at 640 px (3 seeds); the effects of the single-factor runs are
+  each one run, compared with that spread. Total training loss is not comparable between architectures and is not tabulated here.
 - YOLO latency and TensorFlow latency are measured differently (above).
-- Costs are estimates. Notebook hours, storage and one repeated YOLO job are not included.
+- Costs are estimates from billable time. Notebook hours, storage and one repeated YOLO job are not included.
 - The dataset licence allows non-commercial use only.
 
 ## Reproduce

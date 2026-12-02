@@ -54,7 +54,9 @@ def _experiments(args) -> int:
     for plan in plans:
         problems = experiment_record.validate_plan(plan)
         flag = 'INVALID ' + '; '.join(problems) if problems else ''
-        print(f"{plan['priority']}. {plan['name']} [{plan['status']}] about ${plan['cost_estimate_usd']:.2f}  {flag}")
+        cost = f"${plan['cost_actual_usd']} actual (estimated {plan['cost_estimate_usd']:.2f})" if 'cost_actual_usd' in plan \
+            else f"about ${plan['cost_estimate_usd']:.2f}"
+        print(f"{plan['priority']}. {plan['name']} [{plan['status']}] {cost}  {flag}")
         if args.details:
             print(f"   question: {plan['question']}\n   change:   {plan['change']}\n   run:      {' '.join(plan['how_to_run'].split())}")
     return 1 if any(experiment_record.validate_plan(p) for p in plans) else 0

@@ -63,6 +63,8 @@ def validate_plan(plan: dict) -> list[str]:
         problems.append(f"status must be one of {STATUSES}")
     if isinstance(plan.get('change'), list):
         problems.append('change must name one factor, as a string; several changes at once cannot be separated')
+    if plan.get('status') == 'completed' and not plan.get('result'):
+        problems.append('a completed plan must record its result')
     if plan.get('status') == 'pending' and 'approval' not in str(plan.get('how_to_run', '')).lower():
         problems.append('a pending plan must say that running it needs the owner approval')
     return problems
