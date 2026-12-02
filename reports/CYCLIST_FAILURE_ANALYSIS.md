@@ -121,6 +121,9 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
 | 80 epochs | 0.2060 | 0.0842 | 0.1522 |
 | Cyclist images repeated 4 extra times | 0.1992 | 0.0869 | 0.1477 |
 | 80 epochs and cyclist images repeated (combination) | 0.1979 | 0.0741 | 0.1428 |
+| YOLO26-medium, 640 px, 10 epochs | 0.2127 | 0.0827 | 0.1564 |
+| 1280 px + 80 epochs + repeated cyclists, seed 0 | 0.2299 | 0.0691 | 0.1793 |
+| same, seed 1 | 0.2478 | 0.1236 | 0.1975 |
 
 - Resolution acts mainly on overall and small-object mAP; its effect on cyclist AP (+0.02) is about twice the seed range.
 - A longer schedule and repeating cyclist images each add about +0.05 cyclist AP, several times the seed range.
@@ -131,8 +134,11 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
 - **The two gains do not add up.** The combination of 80 epochs and repeated cyclist images (cyclist AP 0.0741) is not
   better than either alone (0.0842, 0.0869); the gap is about the seed range (0.011), so the plain reading is that
   once training is long, repeating the same 163 cyclist images adds nothing. One run.
-- None reaches YOLO26-medium at 1280 px for 80 epochs (cyclist AP 0.1359); model size and the 1280 px combinations are
-  still being run.
+- At 1280 px the same combination gave cyclist AP 0.0691 (seed 0) and 0.1236 (seed 1): seed noise at that size is
+  about 0.055, five times the 640 px spread, so these two runs cannot rank the settings. The medium model at 640 px
+  reached 0.0827, about the gain of each single factor on the small model.
+- None reaches YOLO26-medium at 1280 px for 80 epochs (cyclist AP 0.1359); the large model with resolution and
+  schedule together is the only configuration so far above 0.13 without a seed-dependent result.
 
 ### I. Per-class thresholds (YOLO26-medium, 1280 px, all 258 validation images)
 
@@ -164,7 +170,7 @@ Greedy matching at IoU 0.5 per class and image, from `scripts/export_predictions
 | Few distinct training scenes | **Plausible** | 163 images from 22 segments; memorisation under oversampling for Faster R-CNN (E); not seen for YOLO (H). Untested directly. |
 | Visual similarity with pedestrians | **Consistent with the data** | Another class outscored cyclist in every validation case where a box overlapped (C). Not tested directly. |
 | Short training | **Supported for YOLO26-small** | 80 epochs raised cyclist AP by about 0.05 (H); rising at the final TF checkpoint (G). |
-| Model capacity | **Unknown** | The medium run's cyclist AP 0.136 exceeds any single-factor small run (at most 0.087); model size or the combination of factors accounts for the rest. Not isolated. |
+| Model capacity | **Contributes** | The medium model at 640 px, 10 epochs reaches cyclist AP 0.083 (+0.045 over the small control, one seed), about the gain of each other single factor; the best medium run (0.136) combines size, resolution and schedule. |
 | Confidence threshold | **Not the cause** | Faster R-CNN raw scores are low (C, D). For YOLO26-medium, 0.10 finds the same 10 of 42 as 0.25 (I). |
 | Occlusion, annotation quality | **Not analysed** | No attributes or manual audit available. |
 | Domain shift between train and validation | **Cannot be separated** | Confounded with the segment effect (F). |

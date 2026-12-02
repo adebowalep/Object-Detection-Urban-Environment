@@ -32,7 +32,7 @@ def test_verify_reports_a_wrong_number_instead_of_correcting_it(runs):
 def test_follow_up_runs_are_flagged(runs):
     flagged = {run.key for run in runs if run.follow_up}
     variants = {run.key for run in runs if run.variant_of}
-    assert flagged == {'faster_rcnn_resnet50_cyclist'} | variants and len(variants) == 7
+    assert flagged == {'faster_rcnn_resnet50_cyclist'} | variants and len(variants) == 10
 
 
 def test_input_size_is_read_from_the_config(runs):

@@ -1,5 +1,5 @@
 name: model_size_yolo
-status: pending
+status: completed
 priority: 7
 question: How much of the best-effort run's gain comes from the larger model rather than resolution and schedule?
 change: model (yolo26s to yolo26m)
@@ -14,3 +14,11 @@ reproducibility: one seed
 relevance_to_cyclists: Direct.
 how_to_run: >
   Owner approval given on 2026-12-02 (within the 7 USD for experiments 06 and 07). PRESET 'medium640'.
+cost_actual_usd: 0.24
+cost_actual_basis: 602 billable seconds at 1.408 USD/h (measured job time; notebook time not included)
+run_keys: [yolo_medium640]
+result: >
+  YOLO26-medium at 640 px and 10 epochs reached mAP 0.2127 (+0.0323 over the small control) and cyclist AP 0.0827
+  (+0.0449), about as much as 80 epochs or repeated cyclists on the small model, at 10.6 ms against 9.6 ms. So model
+  size explains a real part of the best-effort run's gain, but 0.0827 is still below that run's 0.1359; the rest comes
+  from resolution and schedule together. One seed; the 640 px small-model seed spread was 0.011.

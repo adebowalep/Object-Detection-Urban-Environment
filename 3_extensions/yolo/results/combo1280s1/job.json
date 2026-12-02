@@ -1,0 +1,28 @@
+{
+  "job_name": "yolo-combo1280s1-2026-12-02-20-06-16-192",
+  "status": "Completed",
+  "failure_reason": null,
+  "created": "2026-12-02 20:06:18.436000+00:00",
+  "training_start": "2026-12-02 20:09:27.228000+00:00",
+  "training_end": "2026-12-02 21:48:41.776000+00:00",
+  "billable_seconds": 5954,
+  "training_seconds": 5954,
+  "instance_type": "ml.g5.xlarge",
+  "training_image": "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/pytorch-training:2.8.0-gpu-py312",
+  "hyperparameters": {
+    "batch": "8",
+    "close_mosaic": "3",
+    "match_steps": "1",
+    "optimizer": "SGD",
+    "warmup_epochs": "1",
+    "epochs": "80",
+    "imgsz": "1280",
+    "model": "yolo26s.pt",
+    "oversample_class": "4",
+    "oversample_extra": "4",
+    "seed": "1"
+  },
+  "model_artifact": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-combo1280s1/yolo-combo1280s1-2026-12-02-20-06-16-192/output/model.tar.gz",
+  "output_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-combo1280s1",
+  "tensorboard_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/logs/"
+}

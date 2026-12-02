@@ -253,9 +253,15 @@ def combination_table(runs: list[Run]) -> str:
 
     lines = ['| Run (change from the control) | mAP | vs control | Cyclist AP | vs control | mAP small | Billable min | Est. USD |',
              '|---|---|---|---|---|---|---|---|', cells(control, f'{control.title} (control, seed {control.seed})')]
-    for run in sorted(combos, key=lambda r: (r.input_px or 0, r.seed or 0, r.key)):
-        parts = [singles.get(frozenset({f})) for f in sorted(factors(run.changes))]
-        lines += [cells(part, f"{part.title} (single factor)") for part in parts if part is not None]
+    ordered = sorted(combos, key=lambda r: (r.input_px or 0, r.seed or 0, r.key))
+    shown: dict[str, Run] = {}
+    for run in ordered:  # each single factor once, however many combinations use it
+        for f in sorted(factors(run.changes) - {'seed'}):
+            part = singles.get(frozenset({f}))
+            if part is not None:
+                shown.setdefault(part.key, part)
+    lines += [cells(part, f"{part.title} (single factor)") for part in shown.values()]
+    for run in ordered:
         lines.append(cells(run, f"{run.title}: {', '.join(f'{k} {v}' for k, v in run.changes.items())}"))
     return '\n'.join(lines)
 

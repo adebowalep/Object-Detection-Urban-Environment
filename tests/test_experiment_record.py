@@ -49,7 +49,7 @@ def test_completed_plans_point_at_result_files_that_exist():
     from urban_detection import benchmark
     keys = {run.key for run in benchmark.load_runs()}
     completed = [p for p in er.load_plans() if p['status'] == 'completed']
-    assert len(completed) == 5
+    assert len(completed) == 7
     for plan in completed:
         assert plan['result'] and set(plan['run_keys']) <= keys, plan['name']
 
