@@ -1,0 +1,16 @@
+name: per_class_threshold_calibration
+status: pending
+priority: 5
+question: Does a per-class score threshold find more unseen cyclists at an acceptable false-positive rate than one global threshold?
+change: score threshold per class, chosen on half of the validation images and scored on the other half
+held_equal: trained weights, split, scorer
+base_run: yolo_best
+expected_information: >
+  Medium. YOLO draws 7 cyclists at 0.6 and 50 at 0.25 on the test frames, but no label exists to say which are
+  real. Calibration needs saved per-image predictions and cannot be done from the committed files.
+cost_estimate_usd: 0.0
+cost_basis: runs on a CPU with the downloaded weights; no cloud spend
+reproducibility: deterministic given fixed half-splits by image index; the choice of split is the main risk with 42 cyclist boxes
+relevance_to_cyclists: Direct for deployment behaviour; does not change the model.
+how_to_run: >
+  Needs the model weights from the owner (kept outside Git) and no approval for spend. Not implemented yet.
