@@ -1,0 +1,17 @@
+name: resolution_ablation_yolo_small
+status: pending
+priority: 2
+question: Does a larger input size alone raise cyclist AP, and by how much for small objects?
+change: input size (960, then 1280 px)
+held_equal: model yolo26s, 10 epochs, batch 8, seed 0, same split and scorer
+base_run: yolo_matched
+expected_information: >
+  High. The best-effort YOLO run changed model size, resolution and schedule together (cyclist AP 0.0378 to 0.1359),
+  so the cause is unknown. Most validation cyclists are small; resolution is the most likely single factor and the
+  cheapest to isolate.
+cost_estimate_usd: 1.30
+cost_basis: matched-run cost scaled by pixel count (about 2.25x at 960 and 4x at 1280), 0.47 + 0.84 USD; batch 8 may not fit at 1280, which would need batch 4 and change a second factor
+reproducibility: one seed each; compare against the seed spread from experiment 1
+relevance_to_cyclists: Direct. Tests the small-object hypothesis.
+how_to_run: >
+  Needs the owner approval before any spend. Same notebook as experiment 1 with IMGSZ set per run.

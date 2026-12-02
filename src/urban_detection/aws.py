@@ -46,9 +46,11 @@ def list_running() -> dict:
     """Billable SageMaker resources that exist right now."""
     sm = _client('sagemaker')
     calls = {
-        'training jobs in progress': lambda: [j['TrainingJobName'] for j in sm.list_training_jobs(StatusEquals='InProgress')['TrainingJobSummaries']],
+        'training jobs in progress': lambda: [
+            j['TrainingJobName'] for j in sm.list_training_jobs(StatusEquals='InProgress')['TrainingJobSummaries']],
         'endpoints': lambda: [e['EndpointName'] for e in sm.list_endpoints()['Endpoints']],
-        'notebook instances in service': lambda: [n['NotebookInstanceName'] for n in sm.list_notebook_instances(StatusEquals='InService')['NotebookInstances']],
+        'notebook instances in service': lambda: [
+            n['NotebookInstanceName'] for n in sm.list_notebook_instances(StatusEquals='InService')['NotebookInstances']],
         'endpoint configs': lambda: [c['EndpointConfigName'] for c in sm.list_endpoint_configs()['EndpointConfigs']],
         'models': lambda: [m['ModelName'] for m in sm.list_models()['Models']],
     }

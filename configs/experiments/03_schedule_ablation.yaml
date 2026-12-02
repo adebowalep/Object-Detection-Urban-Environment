@@ -1,0 +1,17 @@
+name: schedule_ablation_yolo_small
+status: pending
+priority: 3
+question: Is the gain of the best-effort run due to the 80-epoch schedule rather than the larger model or resolution?
+change: number of epochs (10 to 80)
+held_equal: model yolo26s, 640 px, batch 8, seed 0, same split and scorer
+base_run: yolo_matched
+expected_information: >
+  Medium to high. Together with experiment 2 it separates schedule from resolution, leaving model size as the
+  remainder of the best-effort gap. The best run's validation losses were flat after about epoch 45, so a long
+  schedule alone may not help.
+cost_estimate_usd: 1.40
+cost_basis: linear scaling of the matched run's 8.9 minutes by 8x epochs, 0.21 x 8 = 1.68 upper bound; start-up and evaluation overhead do not scale, so about 1.40
+reproducibility: one seed
+relevance_to_cyclists: Direct; tests the training-duration hypothesis.
+how_to_run: >
+  Needs the owner approval before any spend. Same notebook, EPOCHS = 80 with the 640 px 'matched' settings.

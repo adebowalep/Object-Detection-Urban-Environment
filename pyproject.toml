@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urbanvision"
+version = "0.2.0"
+description = "Urban object detection benchmark: vehicles, pedestrians and cyclists, with failure analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# Image and video helpers, plots
+viz = ["opencv-python-headless>=4.5", "pillow>=9.5", "matplotlib>=3.7"]
+# Only for talking to SageMaker. Nothing in the tests needs this.
+aws = ["boto3>=1.34"]
+# Local demo (app/). YOLO weights need Ultralytics, which is AGPL-3.0.
+demo = ["gradio>=4.0", "pillow>=9.5", "ultralytics>=8.4"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.5",
+    "nbformat>=5",
+    "six",
+    "protobuf>=4",
+    "opencv-python-headless>=4.5",
+    "pillow>=9.5",
+    "matplotlib>=3.7",
+]
+
+[project.scripts]
+urbanvision = "urban_detection.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts", "app"]
+markers = [
+    "external: needs a TensorFlow models checkout, AWS, a GPU or model weights; skipped in CI",
+]
+
+[tool.ruff]
+line-length = 140
+extend-exclude = ["2_run_inference/visualization_utils.py", "backups", "dist", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts add src/ to sys.path so they also run from a plain checkout.
+"scripts/*.py" = ["E402"]

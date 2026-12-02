@@ -1,0 +1,680 @@
+{
+  "class_balance": {
+    "train": {
+      "images": 1679,
+      "objects": {
+        "vehicle": 27907,
+        "pedestrian": 8015,
+        "cyclist": 214
+      },
+      "share_of_objects": {
+        "vehicle": 0.772276953730352,
+        "pedestrian": 0.22180097409785254,
+        "cyclist": 0.005922072171795439
+      },
+      "images_containing": {
+        "vehicle": 1613,
+        "pedestrian": 831,
+        "cyclist": 163
+      },
+      "share_of_images": {
+        "vehicle": 0.9606908874329958,
+        "pedestrian": 0.4949374627754616,
+        "cyclist": 0.09708159618820726
+      },
+      "objects_per_image_containing": {
+        "vehicle": 17.301301921884686,
+        "pedestrian": 9.645006016847173,
+        "cyclist": 1.312883435582822
+      },
+      "vehicle_to_cyclist_ratio": 130.40654205607476
+    },
+    "val": {
+      "images": 258,
+      "objects": {
+        "vehicle": 5963,
+        "pedestrian": 2114,
+        "cyclist": 42
+      },
+      "share_of_objects": {
+        "vehicle": 0.734450055425545,
+        "pedestrian": 0.26037689370612144,
+        "cyclist": 0.005173050868333539
+      },
+      "images_containing": {
+        "vehicle": 258,
+        "pedestrian": 162,
+        "cyclist": 42
+      },
+      "share_of_images": {
+        "vehicle": 1.0,
+        "pedestrian": 0.627906976744186,
+        "cyclist": 0.16279069767441862
+      },
+      "objects_per_image_containing": {
+        "vehicle": 23.112403100775193,
+        "pedestrian": 13.049382716049383,
+        "cyclist": 1.0
+      },
+      "vehicle_to_cyclist_ratio": 141.97619047619048
+    }
+  },
+  "ap_by_checkpoint": {
+    "efficientdet_d1": [
+      {
+        "checkpoint": 1,
+        "mAP": 0.0003422608211540456,
+        "vehicle": 0.0010256892389670447,
+        "pedestrian": 1.0932244950918639e-06,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 2,
+        "mAP": 0.0362622633572565,
+        "vehicle": 0.09544240116092809,
+        "pedestrian": 0.013344388910841418,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 3,
+        "mAP": 0.06631364163350058,
+        "vehicle": 0.15292321465214462,
+        "pedestrian": 0.04601771024835712,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 4,
+        "mAP": 0.07045187897746331,
+        "vehicle": 0.15985617111600944,
+        "pedestrian": 0.05149946581638047,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 5,
+        "mAP": 0.07112173553262127,
+        "vehicle": 0.1607993871697562,
+        "pedestrian": 0.05256581942810759,
+        "cyclist": 0.0
+      }
+    ],
+    "faster_rcnn_resnet50": [
+      {
+        "checkpoint": 1,
+        "mAP": 2.64023248435628e-06,
+        "vehicle": 7.92069745306884e-06,
+        "pedestrian": 0.0,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 2,
+        "mAP": 0.08317400037045403,
+        "vehicle": 0.17953363889439153,
+        "pedestrian": 0.059630395171617036,
+        "cyclist": 0.010357967045353488
+      },
+      {
+        "checkpoint": 3,
+        "mAP": 0.09103279704506614,
+        "vehicle": 0.19581583478745956,
+        "pedestrian": 0.0693358748708428,
+        "cyclist": 0.007946681476896054
+      },
+      {
+        "checkpoint": 4,
+        "mAP": 0.10244204031527109,
+        "vehicle": 0.20886810128050995,
+        "pedestrian": 0.07728290094350973,
+        "cyclist": 0.021175118721793534
+      },
+      {
+        "checkpoint": 5,
+        "mAP": 0.1061408179982239,
+        "vehicle": 0.21248497659167054,
+        "pedestrian": 0.07923590289002566,
+        "cyclist": 0.026701574512975543
+      }
+    ],
+    "faster_rcnn_resnet50_cyclist": [
+      {
+        "checkpoint": 1,
+        "mAP": 0.0,
+        "vehicle": 0.0,
+        "pedestrian": 0.0,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 2,
+        "mAP": 0.0766352833046895,
+        "vehicle": 0.16076264698481046,
+        "pedestrian": 0.056308023144229585,
+        "cyclist": 0.012835179785028438
+      },
+      {
+        "checkpoint": 3,
+        "mAP": 0.08741884190085174,
+        "vehicle": 0.18830841271964083,
+        "pedestrian": 0.07084291135490035,
+        "cyclist": 0.003105201628014065
+      },
+      {
+        "checkpoint": 4,
+        "mAP": 0.09564399852333988,
+        "vehicle": 0.20553766963215125,
+        "pedestrian": 0.07509285278506472,
+        "cyclist": 0.006301473152803644
+      },
+      {
+        "checkpoint": 5,
+        "mAP": 0.09812508679966363,
+        "vehicle": 0.21028784879992296,
+        "pedestrian": 0.07714704113578591,
+        "cyclist": 0.006940370463282026
+      }
+    ],
+    "ssd_mobilenet_v2_fpnlite": [
+      {
+        "checkpoint": 1,
+        "mAP": 0.0,
+        "vehicle": 0.0,
+        "pedestrian": 0.0,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 2,
+        "mAP": 0.0013359432341000738,
+        "vehicle": 0.0040078297023002215,
+        "pedestrian": 0.0,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 3,
+        "mAP": 0.0092089433394898,
+        "vehicle": 0.027606309831735697,
+        "pedestrian": 2.0520186733699277e-05,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 4,
+        "mAP": 0.04520759070651922,
+        "vehicle": 0.11756827390314818,
+        "pedestrian": 0.018054498216409472,
+        "cyclist": 0.0
+      },
+      {
+        "checkpoint": 5,
+        "mAP": 0.07916768683911508,
+        "vehicle": 0.18689077393847725,
+        "pedestrian": 0.05061228657886801,
+        "cyclist": 0.0
+      }
+    ]
+  },
+  "score_recall": {
+    "efficientdet_d1": {
+      "val": {
+        "images": 42,
+        "labelled_boxes": 42,
+        "with_overlapping_prediction": 15,
+        "another_class_scores_higher": 15,
+        "median_best_score": 0.02774960547685623,
+        "recall_at_0.05": 0.0,
+        "count_at_0.05": 0,
+        "recall_at_0.3": 0.0,
+        "count_at_0.3": 0,
+        "recall_at_0.6": 0.0,
+        "count_at_0.6": 0
+      },
+      "train": {
+        "images": 163,
+        "labelled_boxes": 214,
+        "with_overlapping_prediction": 117,
+        "another_class_scores_higher": 117,
+        "median_best_score": 0.02312508225440979,
+        "recall_at_0.05": 0.11682242990654206,
+        "count_at_0.05": 25,
+        "recall_at_0.3": 0.0,
+        "count_at_0.3": 0,
+        "recall_at_0.6": 0.0,
+        "count_at_0.6": 0
+      }
+    },
+    "faster_rcnn_resnet50": {
+      "val": {
+        "images": 42,
+        "labelled_boxes": 42,
+        "with_overlapping_prediction": 12,
+        "another_class_scores_higher": 12,
+        "median_best_score": 0.05422123335301876,
+        "recall_at_0.05": 0.16666666666666666,
+        "count_at_0.05": 7,
+        "recall_at_0.3": 0.023809523809523808,
+        "count_at_0.3": 1,
+        "recall_at_0.6": 0.023809523809523808,
+        "count_at_0.6": 1
+      },
+      "train": {
+        "images": 163,
+        "labelled_boxes": 214,
+        "with_overlapping_prediction": 112,
+        "another_class_scores_higher": 84,
+        "median_best_score": 0.046565014868974686,
+        "recall_at_0.05": 0.2523364485981308,
+        "count_at_0.05": 54,
+        "recall_at_0.3": 0.14485981308411214,
+        "count_at_0.3": 31,
+        "recall_at_0.6": 0.0794392523364486,
+        "count_at_0.6": 17
+      }
+    },
+    "faster_rcnn_resnet50_cyclist": {
+      "val": {
+        "images": 42,
+        "labelled_boxes": 42,
+        "with_overlapping_prediction": 14,
+        "another_class_scores_higher": 13,
+        "median_best_score": 0.0233764941804111,
+        "recall_at_0.05": 0.09523809523809523,
+        "count_at_0.05": 4,
+        "recall_at_0.3": 0.023809523809523808,
+        "count_at_0.3": 1,
+        "recall_at_0.6": 0.023809523809523808,
+        "count_at_0.6": 1
+      },
+      "train": {
+        "images": 163,
+        "labelled_boxes": 214,
+        "with_overlapping_prediction": 139,
+        "another_class_scores_higher": 45,
+        "median_best_score": 0.657557487487793,
+        "recall_at_0.05": 0.4719626168224299,
+        "count_at_0.05": 101,
+        "recall_at_0.3": 0.37850467289719625,
+        "count_at_0.3": 81,
+        "recall_at_0.6": 0.3364485981308411,
+        "count_at_0.6": 72
+      }
+    }
+  },
+  "clip": {
+    "faster_rcnn_resnet50": {
+      "val": {
+        "found": 1,
+        "labelled": 42,
+        "rate": 0.023809523809523808,
+        "ci95": [
+          0.00421529549910029,
+          0.12321481165248252
+        ],
+        "detections_not_matching_a_label": 0
+      },
+      "train": {
+        "found": 16,
+        "labelled": 214,
+        "rate": 0.07476635514018691,
+        "ci95": [
+          0.04654207762811375,
+          0.11798848035530171
+        ],
+        "detections_not_matching_a_label": 0
+      }
+    },
+    "yolo_best": {
+      "val": {
+        "found": 10,
+        "labelled": 42,
+        "rate": 0.23809523809523808,
+        "ci95": [
+          0.13480820811018188,
+          0.38527835082318873
+        ],
+        "detections_not_matching_a_label": 0,
+        "found_at_0.6": 6,
+        "ci95_at_0.6": [
+          0.06715875684189933,
+          0.2784138235217878
+        ]
+      },
+      "train": {
+        "found": 173,
+        "labelled": 214,
+        "rate": 0.8084112149532711,
+        "ci95": [
+          0.7504280958563603,
+          0.8555167741776462
+        ],
+        "detections_not_matching_a_label": 24,
+        "found_at_0.6": 146,
+        "ci95_at_0.6": [
+          0.6171151963425776,
+          0.7409431359502443
+        ]
+      }
+    }
+  },
+  "segments": {
+    "faster_rcnn_resnet50": {
+      "val": {
+        "segments": 4,
+        "by_segment": [
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 0
+          },
+          {
+            "frames": 11,
+            "labelled": 11,
+            "found": 0
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 1
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          }
+        ]
+      },
+      "train": {
+        "segments": 22,
+        "by_segment": [
+          {
+            "frames": 7,
+            "labelled": 26,
+            "found": 0
+          },
+          {
+            "frames": 9,
+            "labelled": 21,
+            "found": 0
+          },
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 0
+          },
+          {
+            "frames": 5,
+            "labelled": 19,
+            "found": 3
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 5
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 0
+          },
+          {
+            "frames": 13,
+            "labelled": 13,
+            "found": 0
+          },
+          {
+            "frames": 12,
+            "labelled": 12,
+            "found": 3
+          },
+          {
+            "frames": 7,
+            "labelled": 10,
+            "found": 2
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 0
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 0
+          },
+          {
+            "frames": 8,
+            "labelled": 8,
+            "found": 0
+          },
+          {
+            "frames": 5,
+            "labelled": 8,
+            "found": 0
+          },
+          {
+            "frames": 7,
+            "labelled": 7,
+            "found": 0
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 0
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 3
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          }
+        ]
+      }
+    },
+    "yolo_best": {
+      "val": {
+        "segments": 4,
+        "by_segment": [
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 1
+          },
+          {
+            "frames": 11,
+            "labelled": 11,
+            "found": 4
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 5
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          }
+        ]
+      },
+      "train": {
+        "segments": 22,
+        "by_segment": [
+          {
+            "frames": 7,
+            "labelled": 26,
+            "found": 22
+          },
+          {
+            "frames": 9,
+            "labelled": 21,
+            "found": 15
+          },
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 19
+          },
+          {
+            "frames": 5,
+            "labelled": 19,
+            "found": 18
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 14
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 10
+          },
+          {
+            "frames": 13,
+            "labelled": 13,
+            "found": 11
+          },
+          {
+            "frames": 12,
+            "labelled": 12,
+            "found": 12
+          },
+          {
+            "frames": 7,
+            "labelled": 10,
+            "found": 6
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 8
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 9
+          },
+          {
+            "frames": 8,
+            "labelled": 8,
+            "found": 6
+          },
+          {
+            "frames": 5,
+            "labelled": 8,
+            "found": 8
+          },
+          {
+            "frames": 7,
+            "labelled": 7,
+            "found": 3
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 2
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 3
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 1
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 2
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 2
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 2
+          }
+        ]
+      }
+    }
+  },
+  "faster_rcnn_test_frame_boxes": {
+    "0.3": {
+      "vehicle": 1305,
+      "pedestrian": 1646,
+      "cyclist": 0
+    },
+    "0.4": {
+      "vehicle": 1094,
+      "pedestrian": 1281,
+      "cyclist": 0
+    },
+    "0.5": {
+      "vehicle": 929,
+      "pedestrian": 1015,
+      "cyclist": 0
+    },
+    "0.6": {
+      "vehicle": 800,
+      "pedestrian": 821,
+      "cyclist": 0
+    }
+  },
+  "yolo_best_test_frame_boxes": {
+    "0.25": {
+      "vehicle": 2248,
+      "pedestrian": 2235,
+      "cyclist": 50
+    },
+    "0.4": {
+      "vehicle": 1948,
+      "pedestrian": 1797,
+      "cyclist": 15
+    },
+    "0.6": {
+      "vehicle": 1608,
+      "pedestrian": 1317,
+      "cyclist": 7
+    }
+  },
+  "box_sizes": "pending: needs the TFRecords (urbanvision box-sizes --data <folder>)"
+}

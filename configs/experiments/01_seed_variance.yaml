@@ -1,0 +1,17 @@
+name: seed_variance_yolo_small
+status: pending
+priority: 1
+question: How much does mAP and cyclist AP change between repeats of the same run?
+change: random seed (0 is already measured; add 1 and 2)
+held_equal: model yolo26s, 640 px, 10 epochs, batch 8, same split and scorer
+base_run: yolo_matched
+expected_information: >
+  High. Every other comparison in this repository is a single run. Without a noise estimate it is unknown whether
+  a difference such as 0.0378 versus 0.0267 cyclist AP is larger than the spread between seeds.
+cost_estimate_usd: 0.42
+cost_basis: two more runs at the measured 0.21 USD of the matched run (8.9 billable minutes on ml.g5.xlarge)
+reproducibility: seed is a training argument and is recorded in job.json; the TensorFlow runs have no seed hook, so this is YOLO only
+relevance_to_cyclists: Indirect but necessary. It sets how large an improvement must be before it counts.
+how_to_run: >
+  Needs the owner approval before any spend. In 3_extensions/yolo/1_yolo_benchmark.ipynb choose the 'matched'
+  preset, set SEED to 1 then 2, set CONFIRM_LAUNCH = True for one launch at a time.
