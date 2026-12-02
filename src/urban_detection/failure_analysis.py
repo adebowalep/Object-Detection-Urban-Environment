@@ -104,6 +104,27 @@ def generalisation_gap(clip: dict) -> dict:
     return report
 
 
+def segment_concentration(clip: dict) -> dict:
+    """Labelled cyclist boxes and boxes found, per driving segment (TFRecord file) and split.
+
+    Frames of one segment are neighbours in time and show the same scene, so they are not independent samples.
+    The count of segments is the honest sample size for "how many different situations were tested".
+    """
+    report = {}
+    for split in clip['splits']:
+        segments = {}
+        for frame in clip['frames']:
+            if frame['split'] != split:
+                continue
+            entry = segments.setdefault(frame['frame'].split('#')[0], {'frames': 0, 'labelled': 0, 'found': 0})
+            entry['frames'] += 1
+            entry['labelled'] += frame['labelled']
+            entry['found'] += frame['matched']
+        report[split] = {'segments': len(segments),
+                         'by_segment': sorted(segments.values(), key=lambda s: -s['labelled'])}
+    return report
+
+
 def test_frame_detections(summary: dict) -> dict:
     """Boxes drawn per class at each score threshold on the 100 unlabelled test frames."""
     return summary['boxes_by_threshold']
@@ -168,6 +189,7 @@ def assemble(root: Path = ROOT) -> dict:
         data = read_json(root / 'outputs' / f'{name}.json')
         if data:
             result['clip'][label] = generalisation_gap(data)
+            result.setdefault('segments', {})[label] = segment_concentration(data)
     detection = read_json(root / 'outputs' / 'detection_summary.json')
     result['faster_rcnn_test_frame_boxes'] = test_frame_detections(detection) if detection else None
     yolo_detection = read_json(root / 'outputs' / 'yolo_detection_summary.json')

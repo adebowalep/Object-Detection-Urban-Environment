@@ -351,6 +351,292 @@
       }
     }
   },
+  "segments": {
+    "faster_rcnn_resnet50": {
+      "val": {
+        "segments": 4,
+        "by_segment": [
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 0
+          },
+          {
+            "frames": 11,
+            "labelled": 11,
+            "found": 0
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 1
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          }
+        ]
+      },
+      "train": {
+        "segments": 22,
+        "by_segment": [
+          {
+            "frames": 7,
+            "labelled": 26,
+            "found": 0
+          },
+          {
+            "frames": 9,
+            "labelled": 21,
+            "found": 0
+          },
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 0
+          },
+          {
+            "frames": 5,
+            "labelled": 19,
+            "found": 3
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 5
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 0
+          },
+          {
+            "frames": 13,
+            "labelled": 13,
+            "found": 0
+          },
+          {
+            "frames": 12,
+            "labelled": 12,
+            "found": 3
+          },
+          {
+            "frames": 7,
+            "labelled": 10,
+            "found": 2
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 0
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 0
+          },
+          {
+            "frames": 8,
+            "labelled": 8,
+            "found": 0
+          },
+          {
+            "frames": 5,
+            "labelled": 8,
+            "found": 0
+          },
+          {
+            "frames": 7,
+            "labelled": 7,
+            "found": 0
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 0
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 3
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          }
+        ]
+      }
+    },
+    "yolo_best": {
+      "val": {
+        "segments": 4,
+        "by_segment": [
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 1
+          },
+          {
+            "frames": 11,
+            "labelled": 11,
+            "found": 4
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 5
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 0
+          }
+        ]
+      },
+      "train": {
+        "segments": 22,
+        "by_segment": [
+          {
+            "frames": 7,
+            "labelled": 26,
+            "found": 22
+          },
+          {
+            "frames": 9,
+            "labelled": 21,
+            "found": 15
+          },
+          {
+            "frames": 20,
+            "labelled": 20,
+            "found": 19
+          },
+          {
+            "frames": 5,
+            "labelled": 19,
+            "found": 18
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 14
+          },
+          {
+            "frames": 14,
+            "labelled": 14,
+            "found": 10
+          },
+          {
+            "frames": 13,
+            "labelled": 13,
+            "found": 11
+          },
+          {
+            "frames": 12,
+            "labelled": 12,
+            "found": 12
+          },
+          {
+            "frames": 7,
+            "labelled": 10,
+            "found": 6
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 8
+          },
+          {
+            "frames": 9,
+            "labelled": 9,
+            "found": 9
+          },
+          {
+            "frames": 8,
+            "labelled": 8,
+            "found": 6
+          },
+          {
+            "frames": 5,
+            "labelled": 8,
+            "found": 8
+          },
+          {
+            "frames": 7,
+            "labelled": 7,
+            "found": 3
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 2
+          },
+          {
+            "frames": 4,
+            "labelled": 4,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 3
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 1
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 0
+          },
+          {
+            "frames": 3,
+            "labelled": 3,
+            "found": 2
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 2
+          },
+          {
+            "frames": 2,
+            "labelled": 2,
+            "found": 2
+          }
+        ]
+      }
+    }
+  },
   "faster_rcnn_test_frame_boxes": {
     "0.3": {
       "vehicle": 1305,

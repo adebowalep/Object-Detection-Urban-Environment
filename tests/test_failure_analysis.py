@@ -80,3 +80,22 @@ def test_assemble_marks_unavailable_analysis_as_pending():
 def test_committed_analysis_is_current():
     committed = json.loads((ROOT / 'reports' / 'cyclist_analysis.json').read_text())
     assert committed == json.loads(json.dumps(fa.assemble()))
+
+
+def test_segment_concentration_groups_frames_by_file():
+    clip = {'splits': {'val': {}}, 'frames': [
+        {'split': 'val', 'frame': 'a.tfrecord#0', 'labelled': 1, 'matched': 1},
+        {'split': 'val', 'frame': 'a.tfrecord#1', 'labelled': 1, 'matched': 0},
+        {'split': 'val', 'frame': 'b.tfrecord#0', 'labelled': 2, 'matched': 0},
+        {'split': 'train', 'frame': 'c.tfrecord#0', 'labelled': 9, 'matched': 9}]}
+    val = fa.segment_concentration(clip)['val']
+    assert val['segments'] == 2
+    assert val['by_segment'] == [{'frames': 2, 'labelled': 2, 'found': 1}, {'frames': 1, 'labelled': 2, 'found': 0}]
+
+
+def test_validation_cyclists_come_from_four_segments():
+    """Measured on the saved clip summaries; if this changes, the report text must change too."""
+    clip = json.loads((ROOT / 'outputs' / 'yolo_cyclist_clip_summary.json').read_text())
+    split = fa.segment_concentration(clip)
+    assert split['val']['segments'] == 4 and split['train']['segments'] == 22
+    assert sorted((s['labelled'] for s in split['val']['by_segment']), reverse=True) == [20, 11, 9, 2]
