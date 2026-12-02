@@ -80,7 +80,10 @@ def _tensorflow_runs(base: Path) -> list[Run]:
 
 def _yolo_runs(base: Path) -> list[Run]:
     runs = []
-    for folder in sorted(base.glob('*/results.json'), key=lambda f: read_json(f)['config'].get('imgsz') or 0):
+    def order(path):  # fixed order on every machine: input size, the control first, then by name
+        return (read_json(path)['config'].get('imgsz') or 0, path.parent.name != 'matched', path.parent.name)
+
+    for folder in sorted(base.glob('*/results.json'), key=order):
         results = read_json(folder)
         config, job = results['config'], results.get('job', {})
         latency = results.get('latency') or {}

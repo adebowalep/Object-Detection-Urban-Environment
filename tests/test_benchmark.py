@@ -109,3 +109,19 @@ def test_results_files_contain_no_account_number():
     import re
     for path in (ROOT / '3_extensions' / 'yolo' / 'results').rglob('*.json'):
         assert not re.search(r'(?<![0-9])[0-9]{12}(?![0-9])', path.read_text()), path
+
+
+def test_run_order_does_not_depend_on_the_filesystem(runs, tmp_path, monkeypatch):
+    """CI failed once because the order of directory listing differs between macOS and Linux."""
+    import random
+    import shutil
+    base = ROOT / '3_extensions' / 'yolo' / 'results'
+    names = [p.name for p in base.iterdir() if (p / 'results.json').exists()]
+    random.Random(1).shuffle(names)          # create the folders in a scrambled order
+    for name in names:
+        (tmp_path / name).mkdir()
+        shutil.copy(base / name / 'results.json', tmp_path / name / 'results.json')
+    monkeypatch.setattr(benchmark, '_relative', str)  # tmp_path is outside the repository
+    ours = [r.key for r in benchmark._yolo_runs(tmp_path)]
+    assert ours == [r.key for r in benchmark._yolo_runs(base)]
+    assert ours[0] == 'yolo_matched' and ours == sorted(ours, key=ours.index)

@@ -56,7 +56,7 @@ oversampled cyclists, two Ultralytics YOLO26 headline runs, and six single-facto
 
 Seed-to-seed spread at 640 px, 10 epochs (3 runs): mAP 0.1762 to 0.1820 (range 0.0058), cyclist AP 0.0267 to 0.0378 (range 0.0111).
 
-Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/seed2/results.json`, `3_extensions/yolo/results/balanced/results.json`, `3_extensions/yolo/results/epochs80/results.json`, `3_extensions/yolo/results/seed1/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/res960/results.json`, `3_extensions/yolo/results/res1280/results.json`, `3_extensions/yolo/results/best/results.json`.
+Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/balanced/results.json`, `3_extensions/yolo/results/epochs80/results.json`, `3_extensions/yolo/results/seed1/results.json`, `3_extensions/yolo/results/seed2/results.json`, `3_extensions/yolo/results/res960/results.json`, `3_extensions/yolo/results/best/results.json`, `3_extensions/yolo/results/res1280/results.json`.
 <!-- benchmark:end -->
 
 `reports/benchmark.json` and `reports/benchmark.csv` hold the same values with more columns (AR@100, AP@.75).
