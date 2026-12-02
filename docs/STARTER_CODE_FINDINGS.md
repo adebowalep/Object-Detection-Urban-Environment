@@ -1,4 +1,4 @@
-# Repository audit (30 November 2026)
+# Findings in the starter code (30 November 2026)
 
 **Source check.** The supplied ZIP (`cd2688-object-detection-in-urban-environment-project-main.zip`) is
 file-for-file identical to the official repository at commit `dc944ed` (3 November 2026). No upstream
@@ -34,6 +34,6 @@ shows every change. The original ZIP was not modified.
 | 8 | `tensorflow/models` is cloned at whatever HEAD is current. | notebook | commit recorded in `experiments/tf_models_commit.txt` |
 | 9 | Cleanup cell fails if deployment stopped half way. | notebook | deletes by name and verifies |
 
-## Deviation from the project brief
+## Deviation from the starter
 
-The brief asked for `num_classes = 3`. That is the cause of finding 1, so 4 is used.
+The starter configuration sets `num_classes: 3`. That is the cause of finding 1, so 4 is used.

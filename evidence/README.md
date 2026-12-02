@@ -1,14 +1,14 @@
 # Evidence
 
-Screenshots of the real runs. Item numbers follow
-[`docs/EVIDENCE_CHECKLIST.md`](../docs/EVIDENCE_CHECKLIST.md). Account details are cropped or blacked out.
+Screenshots of the real runs, numbered E00 to E13 in the order they were taken. Account details were cropped or
+blacked out by the owner before publication; this was not independently verified.
 Street images come from the Waymo Open Dataset and remain subject to its terms.
 
 ## Cost and setup
 
 | File | What it shows |
 |---|---|
-| [E00_budget_before_resources.png](screenshots/E00_budget_before_resources.png) | Udacity budget before any resource was created |
+| [E00_budget_before_resources.png](screenshots/E00_budget_before_resources.png) | Cloud-lab budget before any resource was created |
 | [E00_budget_after_two_jobs_display.png](screenshots/E00_budget_after_two_jobs_display.png) | Budget panel after two jobs; it still showed $25.00, so it lags behind usage |
 | [E01_dataset_overview.png](screenshots/E01_dataset_overview.png) | Class counts, box sizes, objects per image and brightness for both splits |
 | [E01_dataset_examples.webp](screenshots/E01_dataset_examples.webp) | Example street scenes with ground-truth boxes |

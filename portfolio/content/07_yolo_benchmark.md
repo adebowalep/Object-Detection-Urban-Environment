@@ -1,7 +1,7 @@
 <!-- source: 3_extensions/yolo/1_yolo_benchmark.ipynb -->
 # Urban object detection 7: YOLO benchmark
 
-An extension beyond the course project: how far does a current single-stage detector get on the same data? Two
+An extension to the TensorFlow comparison: how far does a current single-stage detector get on the same data? Two
 runs on Amazon SageMaker, both scored with COCO metrics on the same validation images. Ultralytics YOLO is
 released under **AGPL-3.0**.
 
