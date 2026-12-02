@@ -41,3 +41,4 @@ outputs/*.mp4
 *.pt
 *.egg-info/
 .ruff_cache/
+models/
