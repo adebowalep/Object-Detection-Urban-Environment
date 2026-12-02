@@ -1,0 +1,18 @@
+name: combination_yolo_small
+status: pending
+priority: 6
+question: Do the settings that helped on their own (a longer schedule, repeated cyclist images, a larger input) add up?
+change: all three together, built up in two steps (80 epochs plus repeated cyclists at 640 px; then 1280 px as well) and one seed repeat of the full combination
+held_equal: model yolo26s, batch 8, same split and scorer
+base_run: yolo_matched
+expected_information: >
+  High. Single-factor results (seed spread 0.011 cyclist AP; 80 epochs +0.046; repeated cyclists +0.049; 1280 px +0.024)
+  say nothing about whether the effects add up, overlap or interfere. The seed repeat of the full combination tells
+  whether a good result is stable.
+cost_estimate_usd: 3.4
+cost_basis: from measured jobs, not from pixel counts (960 px took 1.24x and 1280 px 1.6x the 640 px time, and repeating cyclists 1.13x). combo640 about 38 min (0.9 USD); combo1280 about 76 min (1.8 USD); the repeat about 76 min (1.8 USD)
+reproducibility: seed 0 and one repeat with seed 1 for the full combination; compare with the 640 px seed spread
+relevance_to_cyclists: Direct. Shows how far small-model settings alone can go toward the medium model's cyclist AP of 0.136.
+how_to_run: >
+  Owner approval given on 2026-12-02 (up to about 7 USD for experiments 06 and 07 including notebook time). In
+  3_extensions/yolo/1_yolo_benchmark.ipynb use PRESET 'combo640', then 'combo1280', then 'combo1280s1', one at a time.

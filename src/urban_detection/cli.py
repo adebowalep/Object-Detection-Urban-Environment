@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import ROOT, benchmark, experiment_record, failure_analysis
+from . import ROOT, benchmark, calibration, experiment_record, failure_analysis
 
 
 def _benchmark(args) -> int:
@@ -46,6 +46,23 @@ def _failure_analysis(args) -> int:
 def _box_sizes(args) -> int:
     boxes = failure_analysis.collect_boxes(Path(args.data))
     print(json.dumps(failure_analysis.box_sizes(boxes), indent=2))
+    return 0
+
+
+def _calibrate(args) -> int:
+    data = json.loads(Path(args.predictions).read_text())
+    report = {'model': data['model'], 'imgsz': data['imgsz'], **calibration.analyse(data['images'])}
+    out = Path(args.output)
+    out.write_text(json.dumps(report, indent=2) + '\n')
+    for name, entry in report['classes'].items():
+        best = entry['best_f1_on_all_data']
+        loso = entry['leave_one_segment_out']
+        def show(value):
+            return 'n/a' if value is None else f'{value:.3f}'
+        print(f"{name}: {entry['labelled_boxes']} boxes in {entry['segments_with_class']} segments; best F1 {show(best['f1'])} at "
+              f"{best['threshold']:.2f} (recall {show(best['recall'])}, precision {show(best['precision'])}); "
+              f"leave-one-segment-out F1 {show(loso['f1'])}")
+    print(f'Wrote {out}')
     return 0
 
 
@@ -99,6 +116,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = commands.add_parser('box-sizes', help='per-class box sizes from TFRecords (data not in the repository)')
     p.add_argument('--data', required=True, help='folder with *.tfrecord files, e.g. data/tfrecords/val')
     p.set_defaults(run=_box_sizes)
+
+    p = commands.add_parser('calibrate', help='precision, recall and false alarms per score threshold, from exported predictions')
+    p.add_argument('--predictions', required=True, help='JSON from scripts/export_predictions.py')
+    p.add_argument('--output', default=str(ROOT / 'reports' / 'threshold_calibration.json'))
+    p.set_defaults(run=_calibrate)
 
     p = commands.add_parser('experiments', help='list planned experiments (none are run by this command)')
     p.add_argument('--details', action='store_true')

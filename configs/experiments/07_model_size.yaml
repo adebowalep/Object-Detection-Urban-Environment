@@ -1,0 +1,16 @@
+name: model_size_yolo
+status: pending
+priority: 7
+question: How much of the best-effort run's gain comes from the larger model rather than resolution and schedule?
+change: model (yolo26s to yolo26m)
+held_equal: 640 px, 10 epochs, batch 8, seed 0, same split and scorer
+base_run: yolo_matched
+expected_information: >
+  Medium to high. The medium run at 1280 px and 80 epochs reaches cyclist AP 0.1359, above every single-factor small
+  run (at most 0.087). This run isolates the model-size part.
+cost_estimate_usd: 0.6
+cost_basis: matched run cost scaled by roughly 2.5x for the larger network; unmeasured
+reproducibility: one seed
+relevance_to_cyclists: Direct.
+how_to_run: >
+  Owner approval given on 2026-12-02 (within the 7 USD for experiments 06 and 07). PRESET 'medium640'.
