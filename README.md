@@ -109,7 +109,10 @@ retraining costs about 0.21 to 2.94 USD per run.
 
 ## Local inference
 
-No weights are committed (licence reasons, see NOTICE). With your own weights from a finished run:
+No weights are committed to this repository. The trained YOLO26-medium weights (1280 px, the best run) are published
+separately for research use only, under the Waymo agreement, with its notice and a copy of the agreement:
+[paragonadey/urbanvision-yolo26m-waymo on Hugging Face](https://huggingface.co/paragonadey/urbanvision-yolo26m-waymo).
+Download `yolo_last.pt` into `models/`, or use your own weights from a finished run:
 
 ```bash
 pip install -e ".[demo]"
