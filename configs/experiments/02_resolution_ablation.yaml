@@ -14,4 +14,5 @@ cost_basis: matched-run cost scaled by pixel count (about 2.25x at 960 and 4x at
 reproducibility: one seed each; compare against the seed spread from experiment 1
 relevance_to_cyclists: Direct. Tests the small-object hypothesis.
 how_to_run: >
-  Needs the owner approval before any spend. Same notebook as experiment 1 with IMGSZ set per run.
+  Owner approval given on 2026-12-02. Same notebook, PRESET 'res960' then 'res1280'. If 1280 runs out
+  of memory, stop and ask before changing the batch size, which would add a second changed factor.

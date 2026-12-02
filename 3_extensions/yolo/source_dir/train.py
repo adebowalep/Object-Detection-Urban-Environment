@@ -25,6 +25,9 @@ def main():
     parser.add_argument('--close_mosaic', type=int, default=3)
     parser.add_argument('--match_steps', type=int, default=1,
                         help='1: every batch is one optimiser step, as in the TF runs. 0: Ultralytics default.')
+    parser.add_argument('--oversample_extra', type=int, default=0,
+                        help='extra copies of every training image that contains the oversampled class (0: none)')
+    parser.add_argument('--oversample_class', type=int, default=4, help='dataset class id; 4 is cyclist')
     args = parser.parse_args()
     output = Path(os.environ['SM_OUTPUT_DATA_DIR'])
     output.mkdir(parents=True, exist_ok=True)
@@ -34,6 +37,10 @@ def main():
     data = Path('/tmp/yolo_data')
     train = yolo.convert_split(Path(os.environ['SM_CHANNEL_TRAIN']), data, 'train')
     val = yolo.convert_split(Path(os.environ['SM_CHANNEL_VAL']), data, 'val')
+    if args.oversample_extra:
+        info = yolo.oversample(train, args.oversample_class, args.oversample_extra)
+        (output / 'oversampling.json').write_text(json.dumps(info, indent=2))
+        print('OVERSAMPLING ' + json.dumps(info))
     print(f'Converted {len(train)} training and {len(val)} validation images. '
           f'Records with area: {any(f["area"] for f in val)}, with crowd flags: {any(f["is_crowd"] for f in val)}')
     (data / 'data.yaml').write_text(yolo.data_yaml(data))

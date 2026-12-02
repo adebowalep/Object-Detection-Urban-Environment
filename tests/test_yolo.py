@@ -2,6 +2,7 @@ import ast
 
 import nbformat
 import numpy as np
+import pytest
 
 from conftest import ROOT
 from test_tfrecord import pb2  # noqa: F401  (fixture: real tf.train.Example wire format)
@@ -52,3 +53,25 @@ def test_notebook_and_job_code_are_valid_and_guarded():
     assert 'CONFIRM_LAUNCH = False' in NOTEBOOK.read_text()
     for path in (ROOT / '3_extensions/yolo/source_dir/train.py', ROOT / 'scripts/check_coco_eval.py'):
         ast.parse(path.read_text())
+
+
+def test_oversample_repeats_only_images_with_the_class(tmp_path):
+    images, labels = tmp_path / 'images' / 'train', tmp_path / 'labels' / 'train'
+    images.mkdir(parents=True)
+    labels.mkdir(parents=True)
+    frames = []
+    for i, label_ids in enumerate(([1, 4], [1], [2])):
+        image = images / f'train_{i:06d}.jpg'
+        image.write_bytes(b'img%d' % i)
+        (labels / f'train_{i:06d}.txt').write_text(f'text{i}')
+        frames.append({'path': image, 'labels': label_ids})
+    info = yolo.oversample(frames, 4, 3)
+    assert info['images_with_class'] == 1 and info['extra_images'] == 3 and info['original_images'] == 3
+    assert info['share_before'] == 1 / 3 and info['share_after'] == 4 / 6
+    assert sorted(p.name for p in images.glob('*_dup*')) == [f'train_000000_dup{k}.jpg' for k in (1, 2, 3)]
+    assert (images / 'train_000000_dup2.jpg').read_bytes() == b'img0'
+    assert (labels / 'train_000000_dup3.txt').read_text() == 'text0'
+    assert len(list(images.iterdir())) == 6  # nothing else was copied
+    assert yolo.oversample(frames, 4, 0)['extra_images'] == 0
+    with pytest.raises(ValueError):
+        yolo.oversample(frames, 4, -1)

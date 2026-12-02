@@ -14,4 +14,4 @@ cost_basis: linear scaling of the matched run's 8.9 minutes by 8x epochs, 0.21 x
 reproducibility: one seed
 relevance_to_cyclists: Direct; tests the training-duration hypothesis.
 how_to_run: >
-  Needs the owner approval before any spend. Same notebook, EPOCHS = 80 with the 640 px 'matched' settings.
+  Owner approval given on 2026-12-02. Same notebook, PRESET 'epochs80' (640 px, 80 epochs).
