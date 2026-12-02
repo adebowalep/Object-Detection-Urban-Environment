@@ -32,7 +32,7 @@ def test_verify_reports_a_wrong_number_instead_of_correcting_it(runs):
 def test_follow_up_runs_are_flagged(runs):
     flagged = {run.key for run in runs if run.follow_up}
     variants = {run.key for run in runs if run.variant_of}
-    assert flagged == {'faster_rcnn_resnet50_cyclist'} | variants and len(variants) == 6
+    assert flagged == {'faster_rcnn_resnet50_cyclist'} | variants and len(variants) == 7
 
 
 def test_input_size_is_read_from_the_config(runs):
@@ -88,8 +88,17 @@ def test_yolo_experiments_are_variants_of_the_matched_run(runs):
 def test_every_experiment_changes_exactly_the_planned_factor(runs):
     """A variant that changed something else would not be a single-factor experiment."""
     for run in runs:
-        if run.variant_of:
-            assert len(set(run.changes) - {'oversample_class'}) == 1, (run.key, run.changes)
+        if run.variant_of and not benchmark.is_combination(run):
+            assert len(benchmark.factors(run.changes)) == 1, (run.key, run.changes)
+
+
+def test_combinations_change_the_planned_factors_and_are_reported_apart(runs):
+    by_key = {run.key: run for run in runs}
+    assert benchmark.factors(by_key['yolo_combo640'].changes) == {'epochs', 'oversample'}
+    assert not benchmark.is_combination(by_key['yolo_balanced'])
+    combos = benchmark.combination_table(runs)
+    assert 'epochs 80' in combos and '(single factor)' in combos
+    assert by_key['yolo_combo640'].title not in benchmark.experiment_table(runs)
 
 
 def test_headline_table_excludes_the_variants_and_the_experiment_table_has_the_control(runs):

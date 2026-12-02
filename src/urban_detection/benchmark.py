@@ -193,6 +193,15 @@ def verify_reference(runs: list[Run], reference: dict) -> list[str]:
     return problems
 
 
+def factors(changes: dict) -> set:
+    """What was changed, counting the two cyclist-repetition settings as one factor."""
+    return {'oversample' if key.startswith('oversample_') else key for key in changes}
+
+
+def is_combination(run: Run) -> bool:
+    return run.variant_of is not None and len(factors(run.changes)) > 1
+
+
 def headline_runs(runs: list[Run]) -> list[Run]:
     return [run for run in runs if run.variant_of is None]
 
@@ -200,7 +209,7 @@ def headline_runs(runs: list[Run]) -> list[Run]:
 def experiment_table(runs: list[Run]) -> str:
     """The single-factor YOLO experiments next to their control, with the change from the control."""
     control = next((run for run in runs if run.key == CONTROL_RUN), None)
-    variants = [run for run in runs if run.variant_of == CONTROL_RUN]
+    variants = [run for run in runs if run.variant_of == CONTROL_RUN and not is_combination(run)]
     if control is None or not variants:
         return ''
     seeds = [control] + sorted((run for run in variants if set(run.changes) == {'seed'}), key=lambda run: run.seed)
@@ -227,6 +236,30 @@ def experiment_table(runs: list[Run]) -> str:
     return '\n'.join(lines)
 
 
+def combination_table(runs: list[Run]) -> str:
+    """Runs that change several settings together, set against the control and the single factors they combine."""
+    control = next((run for run in runs if run.key == CONTROL_RUN), None)
+    combos = [run for run in runs if is_combination(run)]
+    if control is None or not combos:
+        return ''
+    singles = {frozenset(factors(run.changes)): run for run in runs
+               if run.variant_of == CONTROL_RUN and len(factors(run.changes)) == 1}
+
+    def cells(run, label):
+        m = run.metrics
+        delta = lambda key: f"{m[key] - control.metrics[key]:+.4f}" if run is not control else ''  # noqa: E731
+        return (f"| {label} | {fmt(m['mAP'])} | {delta('mAP')} | {fmt(m['AP_cyclist'])} | {delta('AP_cyclist')} | "
+                f"{fmt(m['mAP_small'])} | {fmt(m['job_minutes'], 1)} | {fmt(m['est_cost_usd'], 2)} |")
+
+    lines = ['| Run (change from the control) | mAP | vs control | Cyclist AP | vs control | mAP small | Billable min | Est. USD |',
+             '|---|---|---|---|---|---|---|---|', cells(control, f'{control.title} (control, seed {control.seed})')]
+    for run in sorted(combos, key=lambda r: (r.input_px or 0, r.seed or 0, r.key)):
+        parts = [singles.get(frozenset({f})) for f in sorted(factors(run.changes))]
+        lines += [cells(part, f"{part.title} (single factor)") for part in parts if part is not None]
+        lines.append(cells(run, f"{run.title}: {', '.join(f'{k} {v}' for k, v in run.changes.items())}"))
+    return '\n'.join(lines)
+
+
 def report_block(runs: list[Run]) -> str:
     """The generated part of reports/MODEL_BENCHMARK.md."""
     main = headline_runs(runs)
@@ -235,6 +268,9 @@ def report_block(runs: list[Run]) -> str:
     table = experiment_table(runs)
     if table:
         lines += ['', '### Single-factor YOLO experiments', '', table]
+    combos = combination_table(runs)
+    if combos:
+        lines += ['', '### Combinations on YOLO26-small', '', combos]
     lines += ['', 'Sources: ' + ', '.join(f'`{run.source}`' for run in runs) + '.']
     return '\n'.join(lines)
 

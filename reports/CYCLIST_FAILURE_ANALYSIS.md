@@ -120,6 +120,7 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
 | Input 1280 px | 0.2349 | 0.0618 | 0.1822 |
 | 80 epochs | 0.2060 | 0.0842 | 0.1522 |
 | Cyclist images repeated 4 extra times | 0.1992 | 0.0869 | 0.1477 |
+| 80 epochs and cyclist images repeated (combination) | 0.1979 | 0.0741 | 0.1428 |
 
 - Resolution acts mainly on overall and small-object mAP; its effect on cyclist AP (+0.02) is about twice the seed range.
 - A longer schedule and repeating cyclist images each add about +0.05 cyclist AP, several times the seed range.
@@ -127,7 +128,11 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
   factor; the 80-epoch run (8 times the steps) reached the same cyclist AP, so extra steps alone are unlikely to
   explain it, but this was not isolated.
 - Every variant is one run. Cyclist AP rests on 42 boxes in 4 segments, so these effects are suggestive, not settled.
-- None reaches YOLO26-medium at 1280 px for 80 epochs (cyclist AP 0.1359); model size and combinations were not run.
+- **The two gains do not add up.** The combination of 80 epochs and repeated cyclist images (cyclist AP 0.0741) is not
+  better than either alone (0.0842, 0.0869); the gap is about the seed range (0.011), so the plain reading is that
+  once training is long, repeating the same 163 cyclist images adds nothing. One run.
+- None reaches YOLO26-medium at 1280 px for 80 epochs (cyclist AP 0.1359); model size and the 1280 px combinations are
+  still being run.
 
 ### I. Per-class thresholds (YOLO26-medium, 1280 px, all 258 validation images)
 
@@ -187,8 +192,8 @@ Greedy matching at IoU 0.5 per class and image, from `scripts/export_predictions
 
 Done (see H, I): seed repeats, resolution, schedule, cyclist repetition on YOLO26-small, threshold calibration. Next, in priority order:
 
-1. Combine the effective factors on YOLO26-small (for example 960 px, a longer schedule and cyclist repetition) and
-   repeat with a second seed: do they add up?
+1. Combine the effective factors on YOLO26-small. Done at 640 px (80 epochs plus cyclist repetition: they did not add
+   up, H). Next: the same at 1280 px, then a repeat with a second seed.
 2. YOLO26-medium at 640 px, 10 epochs: isolates model size.
 3. Threshold calibration is done for YOLO26-medium (I): it shows the limit is recall, so more or different training
    data matters more than thresholds.

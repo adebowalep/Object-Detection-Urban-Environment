@@ -1,7 +1,7 @@
 # Model benchmark
 
-Twelve measured runs on one validation set: three TensorFlow Object Detection API models, a follow-up that
-oversampled cyclists, two Ultralytics YOLO26 headline runs, and six single-factor YOLO experiments. The table is generated from the result files by
+Thirteen measured runs on one validation set: three TensorFlow Object Detection API models, a follow-up that
+oversampled cyclists, two Ultralytics YOLO26 headline runs, six single-factor YOLO experiments and one combination. The table is generated from the result files by
 `urbanvision benchmark`; `urbanvision verify` checks quoted numbers against them.
 
 > **This is not a controlled comparison.** The runs differ in framework, input size, schedule and augmentation,
@@ -56,7 +56,16 @@ oversampled cyclists, two Ultralytics YOLO26 headline runs, and six single-facto
 
 Seed-to-seed spread at 640 px, 10 epochs (3 runs): mAP 0.1762 to 0.1820 (range 0.0058), cyclist AP 0.0267 to 0.0378 (range 0.0111).
 
-Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/balanced/results.json`, `3_extensions/yolo/results/epochs80/results.json`, `3_extensions/yolo/results/seed1/results.json`, `3_extensions/yolo/results/seed2/results.json`, `3_extensions/yolo/results/res960/results.json`, `3_extensions/yolo/results/best/results.json`, `3_extensions/yolo/results/res1280/results.json`.
+### Combinations on YOLO26-small
+
+| Run (change from the control) | mAP | vs control | Cyclist AP | vs control | mAP small | Billable min | Est. USD |
+|---|---|---|---|---|---|---|---|
+| YOLO26-small, matched (control, seed 0) | 0.1804 |  | 0.0378 |  | 0.1202 | 8.9 | 0.21 |
+| YOLO26-small, 640 px, 80 epochs (single factor) | 0.2060 | +0.0256 | 0.0842 | +0.0464 | 0.1522 | 34.2 | 0.80 |
+| YOLO26-small, cyclist images repeated (single factor) | 0.1992 | +0.0188 | 0.0869 | +0.0491 | 0.1477 | 10.1 | 0.24 |
+| YOLO26-small, 80 epochs + cyclist images repeated: epochs 80, oversample_extra 4, oversample_class 4 | 0.1979 | +0.0175 | 0.0741 | +0.0363 | 0.1428 | 44.8 | 1.05 |
+
+Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/balanced/results.json`, `3_extensions/yolo/results/combo640/results.json`, `3_extensions/yolo/results/epochs80/results.json`, `3_extensions/yolo/results/seed1/results.json`, `3_extensions/yolo/results/seed2/results.json`, `3_extensions/yolo/results/res960/results.json`, `3_extensions/yolo/results/best/results.json`, `3_extensions/yolo/results/res1280/results.json`.
 <!-- benchmark:end -->
 
 `reports/benchmark.json` and `reports/benchmark.csv` hold the same values with more columns (AR@100, AP@.75).
@@ -109,8 +118,12 @@ What the table supports:
   - **A longer schedule** (80 epochs at 640 px) raises mAP by 0.026 and cyclist AP by 0.046.
   - **Repeating the cyclist training images four times** raises cyclist AP by 0.049 and mAP by 0.019; that run also
     takes about 39% more optimiser steps.
-  - None of these reaches the best run (mAP 0.2664, cyclist AP 0.1359), so model size or the combination matters;
-    combinations were not run. Each variant is a single run.
+  - **The two cyclist gains do not add up.** A longer schedule and repeated cyclist images together (`yolo_combo640`)
+    give mAP 0.1979 and cyclist AP 0.0741, no better than either alone (0.0842 and 0.0869; the gap is about the
+    size of the seed range, 0.011). Once the model trains for 80 epochs, repeating the cyclist images adds nothing
+    measurable. One run.
+  - None of these reaches the best run (mAP 0.2664, cyclist AP 0.1359), so model size or resolution combined with
+    the rest matters; further combinations are planned. Each variant is a single run.
 
 What it does not support: a statement that one architecture is better in general, any statement about performance
 outside this validation set, or anything about safety.
