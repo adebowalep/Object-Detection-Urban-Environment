@@ -58,3 +58,17 @@ def test_committed_benchmark_files_are_current(runs):
     """reports/benchmark.json is generated; if this fails, run `urbanvision benchmark`."""
     committed = json.loads((ROOT / 'reports' / 'benchmark.json').read_text())
     assert committed['runs'] == json.loads(json.dumps(benchmark.to_records(runs)))
+
+
+def test_benchmark_report_block_is_current(runs):
+    text = (ROOT / 'reports' / 'MODEL_BENCHMARK.md').read_text()
+    block = text.split('<!-- benchmark:start -->\n')[1].split('\n<!-- benchmark:end -->')[0]
+    assert block == benchmark.report_block(runs)
+
+
+def test_write_report_keeps_the_text_around_the_block(runs, tmp_path):
+    path = tmp_path / 'r.md'
+    path.write_text('# T\n\nintro\n\n<!-- benchmark:start -->\nold\n<!-- benchmark:end -->\n\noutro\n')
+    benchmark.write_report(runs, path)
+    text = path.read_text()
+    assert 'intro' in text and 'outro' in text and 'old' not in text and 'mAP@[.50:.95]' in text

@@ -19,11 +19,12 @@ def _benchmark(args) -> int:
     out = Path(args.output)
     benchmark.write_json(runs, out / 'benchmark.json')
     benchmark.write_csv(runs, out / 'benchmark.csv')
+    benchmark.write_report(runs, out / 'MODEL_BENCHMARK.md')
     print(benchmark.markdown_table(runs))
     print()
     for note in benchmark.differences(runs):
         print('-', note)
-    print(f'\nWrote {out / "benchmark.json"} and {out / "benchmark.csv"}')
+    print(f'\nWrote benchmark.json, benchmark.csv and the generated block of MODEL_BENCHMARK.md in {out}')
     return 0
 
 

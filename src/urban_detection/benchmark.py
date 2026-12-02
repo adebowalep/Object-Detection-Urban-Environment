@@ -75,7 +75,7 @@ def _tensorflow_runs(base: Path) -> list[Run]:
 
 def _yolo_runs(base: Path) -> list[Run]:
     runs = []
-    for folder in sorted(base.glob('*/results.json')):
+    for folder in sorted(base.glob('*/results.json'), key=lambda f: read_json(f)['config'].get('imgsz') or 0):
         results = read_json(folder)
         config, job = results['config'], results.get('job', {})
         latency = results.get('latency') or {}
@@ -177,3 +177,17 @@ def verify_reference(runs: list[Run], reference: dict) -> list[str]:
             if actual is None or round(actual, digits) != round(value, digits):
                 problems.append(f'{key}: {metric} quoted {value}, artifact has {fmt(actual, digits + 2)}')
     return problems
+
+
+def report_block(runs: list[Run]) -> str:
+    """The generated part of reports/MODEL_BENCHMARK.md."""
+    lines = [markdown_table(runs), '', '**What is not held equal across these runs:**', '']
+    lines += [f'- {note}' for note in differences(runs)]
+    lines += ['', 'Sources: ' + ', '.join(f'`{run.source}`' for run in runs) + '.']
+    return '\n'.join(lines)
+
+
+def write_report(runs: list[Run], path: Path) -> None:
+    """Rewrite only the generated block of the Markdown report; the text around it is kept."""
+    from .report import replace_block
+    replace_block(path, 'benchmark', report_block(runs), 'Model benchmark')
