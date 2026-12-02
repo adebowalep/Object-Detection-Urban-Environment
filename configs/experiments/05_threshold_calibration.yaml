@@ -1,8 +1,8 @@
 name: per_class_threshold_calibration
-status: pending
+status: completed
 priority: 5
 question: Does a per-class score threshold find more unseen cyclists at an acceptable false-positive rate than one global threshold?
-change: score threshold per class, chosen on half of the validation images and scored on the other half
+change: score threshold per class, chosen with leave-one-segment-out (never on the segment being scored); the planned half-split was replaced because 4 cyclist segments cannot be halved
 held_equal: trained weights, split, scorer
 base_run: yolo_best
 expected_information: >
@@ -13,4 +13,13 @@ cost_basis: runs on a CPU with the downloaded weights; no cloud spend
 reproducibility: deterministic given fixed half-splits by image index; the choice of split is the main risk with 42 cyclist boxes
 relevance_to_cyclists: Direct for deployment behaviour; does not change the model.
 how_to_run: >
-  Needs the model weights from the owner (kept outside Git) and no approval for spend. Not implemented yet.
+  scripts/export_predictions.py on a CPU with the YOLO26-medium weights (kept outside Git), then
+  urbanvision calibrate --predictions backups/predictions_yolo_best.json. No cloud spend beyond notebook time.
+cost_actual_usd: 0.0
+cost_actual_basis: CPU run in the notebook instance, about 10 minutes of notebook time (about 0.04 USD at 0.23 USD/h, not read from AWS)
+run_keys: []
+result: >
+  Cyclist: best F1 0.345 at score 0.25 (10 of 42 found, 6 false boxes, precision 0.625, recall 0.238). Lowering the
+  threshold to 0.10 finds the same 10 and adds 12 false boxes, so recall is capped by the model, not the threshold. Every
+  held-out segment picks 0.25, so leave-one-segment-out F1 equals the in-sample 0.345. Pedestrian best F1 0.575 at 0.20,
+  vehicle 0.711 at 0.35. One model, 42 cyclist boxes in 4 segments; precision rests on 16 predicted boxes.

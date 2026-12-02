@@ -86,8 +86,9 @@ for the owner described there.
 suggest. In short: cyclists are rare and few distinct scenes; for the selected model about 70% of unseen cyclists have
 no overlapping prediction at all, and where a box overlaps another class scores higher; score thresholds do not fix
 Faster R-CNN; repeating the same images does not transfer for Faster R-CNN but does help YOLO. Small size is
-plausible but cyclist-specific box sizes need the TFRecords and are pending. Four of five planned single-factor
-experiments have been run ([`configs/experiments/`](configs/experiments/)); the fifth, threshold calibration, has not.
+plausible but cyclist-specific box sizes need the TFRecords and are pending. All five planned single-factor
+experiments have been run ([`configs/experiments/`](configs/experiments/)). Threshold calibration on YOLO26-medium shows the
+limit is the model, not the threshold: at 0.10 it finds the same 10 of 42 cyclists as at 0.25, with 12 more false boxes.
 
 ## Reproducibility
 
@@ -167,7 +168,7 @@ notebook for no behavioural gain ([audit](docs/MODERNIZATION_AUDIT.md)).
 
 The single factors are now measured, so the next experiments are combinations: resolution with a longer schedule and
 cyclist repetition on YOLO26-small, then YOLO26-medium to isolate model size; also seed repeats at the new
-settings and per-class threshold calibration. Then more distinct cyclist scenes, for which
+settings. Then more distinct cyclist scenes, for which
 [a plan](docs/CUSTOM_CYCLIST_DATASET_PLAN.md) exists but no experiment yet.
 
 ## Licence and attribution
