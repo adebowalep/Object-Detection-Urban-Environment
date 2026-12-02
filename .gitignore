@@ -39,3 +39,5 @@ outputs/*.mp4
 3_extensions/yolo/results/*/output/*.jpg
 3_extensions/yolo/results/*/output/*.tar.gz
 *.pt
+*.egg-info/
+.ruff_cache/

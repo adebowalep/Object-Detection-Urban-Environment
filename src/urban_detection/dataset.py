@@ -54,7 +54,10 @@ def analyse_split(files: list) -> dict:
         raise ValueError('No records found')
     all_sizes = np.array([s for v in sizes.values() for s in v])
     objects = np.array([f['objects'] for f in frames])
-    name = lambda i: CATEGORY_INDEX.get(i, {'name': f'unknown id {i}'})['name']
+
+    def name(i):
+        return CATEGORY_INDEX.get(i, {'name': f'unknown id {i}'})['name']
+
     summary = {
         'files': len(files),
         'images': len(frames),
