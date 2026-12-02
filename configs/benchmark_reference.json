@@ -1,0 +1,11 @@
+{
+  "_comment": "Numbers quoted in the project brief of 2026-12-02, kept as a regression check against the result files. They are not measurements; `urbanvision verify` compares them with experiments/*/results.json and 3_extensions/yolo/results/*/results.json.",
+  "digits": {"mAP": 4, "AP_cyclist": 4, "latency_ms": 1},
+  "runs": {
+    "efficientdet_d1": {"mAP": 0.0711, "AP_cyclist": 0.0, "latency_ms": 28.7},
+    "ssd_mobilenet_v2_fpnlite": {"mAP": 0.0792, "AP_cyclist": 0.0, "latency_ms": 15.8},
+    "faster_rcnn_resnet50": {"mAP": 0.1061, "AP_cyclist": 0.0267, "latency_ms": 35.9},
+    "yolo_matched": {"mAP": 0.1804, "AP_cyclist": 0.0378, "latency_ms": 9.6},
+    "yolo_best": {"mAP": 0.2664, "AP_cyclist": 0.1359, "latency_ms": 31.4}
+  }
+}
