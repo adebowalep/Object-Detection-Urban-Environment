@@ -1,5 +1,5 @@
 name: seed_variance_yolo_small
-status: pending
+status: completed
 priority: 1
 question: How much does mAP and cyclist AP change between repeats of the same run?
 change: random seed (0 is already measured; add 1 and 2)
@@ -15,3 +15,8 @@ relevance_to_cyclists: Indirect but necessary. It sets how large an improvement 
 how_to_run: >
   Owner approval given on 2026-12-02. In 3_extensions/yolo/1_yolo_benchmark.ipynb set PRESET to
   'seed1', then 'seed2', and CONFIRM_LAUNCH = True for one launch at a time.
+cost_actual_usd: 0.42
+cost_actual_basis: estimated from billable seconds at 1.408 USD/h, not read from AWS
+run_keys: [yolo_seed1, yolo_seed2]
+result: >
+  mAP 0.1762 and 0.1820 against 0.1804 for seed 0: range 0.0058. Cyclist AP 0.0267 and 0.0369 against 0.0378: range 0.0111, about a third of its typical value. Overall mAP is steady between seeds; cyclist AP differences below about 0.01 should not be read as real. Three runs only.

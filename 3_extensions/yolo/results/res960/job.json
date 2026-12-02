@@ -1,0 +1,27 @@
+{
+  "job_name": "yolo-res960-2026-12-02-11-19-59-225",
+  "status": "Completed",
+  "failure_reason": null,
+  "created": "2026-12-02 11:20:01.178000+00:00",
+  "training_start": "2026-12-02 11:22:09.911000+00:00",
+  "training_end": "2026-12-02 11:32:46.057000+00:00",
+  "billable_seconds": 637,
+  "training_seconds": 637,
+  "instance_type": "ml.g5.xlarge",
+  "training_image": "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/pytorch-training:2.8.0-gpu-py312",
+  "hyperparameters": {
+    "batch": "8",
+    "close_mosaic": "3",
+    "epochs": "10",
+    "imgsz": "960",
+    "match_steps": "1",
+    "model": "yolo26s.pt",
+    "optimizer": "SGD",
+    "seed": "0",
+    "warmup_epochs": "1"
+  },
+  "model_artifact": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-res960/yolo-res960-2026-12-02-11-19-59-225/output/model.tar.gz",
+  "output_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-res960",
+  "tensorboard_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/logs/",
+  "recorded": "2026-12-02T11:32:52+00:00"
+}

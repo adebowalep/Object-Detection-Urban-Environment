@@ -1,0 +1,89 @@
+{
+  "experiment": "yolo_seed1",
+  "title": "YOLO26-small, matched, seed 1",
+  "job": {
+    "job_name": "yolo-seed1-2026-12-02-10-32-06-940",
+    "status": "Completed",
+    "failure_reason": null,
+    "created": "2026-12-02 10:32:09.335000+00:00",
+    "training_start": "2026-12-02 10:36:59.770000+00:00",
+    "training_end": "2026-12-02 10:45:51.170000+00:00",
+    "billable_seconds": 532,
+    "training_seconds": 532,
+    "instance_type": "ml.g5.xlarge",
+    "training_image": "<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/pytorch-training:2.8.0-gpu-py312",
+    "hyperparameters": {
+      "batch": "8",
+      "close_mosaic": "3",
+      "epochs": "10",
+      "imgsz": "640",
+      "match_steps": "1",
+      "model": "yolo26s.pt",
+      "optimizer": "SGD",
+      "seed": "1",
+      "warmup_epochs": "1"
+    },
+    "model_artifact": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-seed1/yolo-seed1-2026-12-02-10-32-06-940/output/model.tar.gz",
+    "output_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/yolo-seed1",
+    "tensorboard_path": "s3://sagemaker-us-east-1-<ACCOUNT_ID>/logs/",
+    "recorded": "2026-12-02T10:45:57+00:00"
+  },
+  "config": {
+    "num_steps": null,
+    "model": "yolo26s.pt",
+    "epochs": 10,
+    "batch": 8,
+    "imgsz": 640,
+    "seed": 1,
+    "optimizer": "SGD",
+    "warmup_epochs": 1,
+    "close_mosaic": 3,
+    "match_steps": 1
+  },
+  "metric_definition": "COCO detection metrics (pycocotools); mAP is averaged over IoU 0.50:0.95",
+  "final_eval": {
+    "summary": {
+      "Precision/mAP": 0.17620963487915836,
+      "Precision/mAP@.50IOU": 0.33402431009378813,
+      "Precision/mAP@.75IOU": 0.1641265075518621,
+      "Precision/mAP (small)": 0.12630579435449155,
+      "Precision/mAP (medium)": 0.4167067829214405,
+      "Precision/mAP (large)": 0.8956185488505248,
+      "Recall/AR@1": 0.04365203205957392,
+      "Recall/AR@10": 0.16118056248579687,
+      "Recall/AR@100": 0.2164174847171983,
+      "Recall/AR@100 (small)": 0.1659284531261242,
+      "Recall/AR@100 (medium)": 0.49445105172333387,
+      "Recall/AR@100 (large)": 0.9358365019011406
+    },
+    "per_class": {
+      "vehicle": {
+        "AP": 0.3260727997262501,
+        "AP50": 0.5457861651083274,
+        "AP75": 0.31985270673981836
+      },
+      "pedestrian": {
+        "AP": 0.17587954155736676,
+        "AP50": 0.3877896416666838,
+        "AP75": 0.14215259205270364
+      },
+      "cyclist": {
+        "AP": 0.026676563353858197,
+        "AP50": 0.06849712350635324,
+        "AP75": 0.03037422386306426
+      }
+    }
+  },
+  "latency": {
+    "num_images": 50,
+    "latency_ms_mean": 9.844577579999623,
+    "latency_ms_p50": 9.747546000028251,
+    "latency_ms_p95": 10.487825949940087,
+    "saved_model_mb": 20.31,
+    "gpus": [
+      "NVIDIA A10G"
+    ],
+    "note": "Batch 1 predict call including pre- and post-processing, on the training instance."
+  },
+  "scalars": {}
+}

@@ -31,7 +31,8 @@ def test_verify_reports_a_wrong_number_instead_of_correcting_it(runs):
 
 def test_follow_up_runs_are_flagged(runs):
     flagged = {run.key for run in runs if run.follow_up}
-    assert flagged == {'faster_rcnn_resnet50_cyclist'}
+    variants = {run.key for run in runs if run.variant_of}
+    assert flagged == {'faster_rcnn_resnet50_cyclist'} | variants and len(variants) == 6
 
 
 def test_input_size_is_read_from_the_config(runs):
@@ -72,3 +73,55 @@ def test_write_report_keeps_the_text_around_the_block(runs, tmp_path):
     benchmark.write_report(runs, path)
     text = path.read_text()
     assert 'intro' in text and 'outro' in text and 'old' not in text and 'mAP@[.50:.95]' in text
+
+
+def test_yolo_experiments_are_variants_of_the_matched_run(runs):
+    by_key = {run.key: run for run in runs}
+    assert by_key['yolo_matched'].variant_of is None and by_key['yolo_best'].variant_of is None
+    changes = {key: run.changes for key, run in by_key.items() if run.variant_of}
+    assert changes['yolo_seed1'] == {'seed': 1} and changes['yolo_seed2'] == {'seed': 2}
+    assert changes['yolo_res960'] == {'imgsz': 960} and changes['yolo_res1280'] == {'imgsz': 1280}
+    assert changes['yolo_epochs80'] == {'epochs': 80}
+    assert changes['yolo_balanced'] == {'oversample_extra': 4, 'oversample_class': 4}
+
+
+def test_every_experiment_changes_exactly_the_planned_factor(runs):
+    """A variant that changed something else would not be a single-factor experiment."""
+    for run in runs:
+        if run.variant_of:
+            assert len(set(run.changes) - {'oversample_class'}) == 1, (run.key, run.changes)
+
+
+def test_headline_table_excludes_the_variants_and_the_experiment_table_has_the_control(runs):
+    block = benchmark.report_block(runs)
+    head, experiments = block.split('### Single-factor YOLO experiments')
+    assert 'seed 1' not in head and 'YOLO26-small, matched' in head
+    assert 'control, seed 0' in experiments and 'Seed-to-seed spread' in experiments
+
+
+def test_seed_spread_is_computed_from_the_results(runs):
+    table = benchmark.experiment_table(runs)
+    seeds = [r.metrics['mAP'] for r in runs if r.key in ('yolo_matched', 'yolo_seed1', 'yolo_seed2')]
+    assert f'range {max(seeds) - min(seeds):.4f}' in table
+
+
+def test_results_files_contain_no_account_number():
+    import re
+    for path in (ROOT / '3_extensions' / 'yolo' / 'results').rglob('*.json'):
+        assert not re.search(r'(?<![0-9])[0-9]{12}(?![0-9])', path.read_text()), path
+
+
+def test_run_order_does_not_depend_on_the_filesystem(runs, tmp_path, monkeypatch):
+    """CI failed once because the order of directory listing differs between macOS and Linux."""
+    import random
+    import shutil
+    base = ROOT / '3_extensions' / 'yolo' / 'results'
+    names = [p.name for p in base.iterdir() if (p / 'results.json').exists()]
+    random.Random(1).shuffle(names)          # create the folders in a scrambled order
+    for name in names:
+        (tmp_path / name).mkdir()
+        shutil.copy(base / name / 'results.json', tmp_path / name / 'results.json')
+    monkeypatch.setattr(benchmark, '_relative', str)  # tmp_path is outside the repository
+    ours = [r.key for r in benchmark._yolo_runs(tmp_path)]
+    assert ours == [r.key for r in benchmark._yolo_runs(base)]
+    assert ours[0] == 'yolo_matched' and ours == sorted(ours, key=ours.index)

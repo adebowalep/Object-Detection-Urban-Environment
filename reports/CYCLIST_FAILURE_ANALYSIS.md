@@ -81,9 +81,10 @@ bound on recall at that threshold.
 | Baseline | 1 of 42 (95% interval 0.4% to 12.3%) | 17 of 214 (8%) |
 | Cyclists oversampled (share of images with a cyclist 9.7% to 35.0%) | 1 of 42 | **72 of 214 (34%)** |
 
-Oversampling made the model far better on the cyclist images it trained on and no better on the unseen ones.
-Validation cyclist AP went from 0.0267 to 0.0069. The model memorised those 163 images rather than learning the
-class. YOLO26-medium shows the same pattern at a smaller scale: 146 of 214 training boxes found at 0.6 against 6 of
+For Faster R-CNN, oversampling made the model far better on the cyclist images it trained on and no better on the
+unseen ones. Validation cyclist AP went from 0.0267 to 0.0069, which points to memorisation of those 163 images
+rather than learning the class. (YOLO26-small responded differently to the same idea: see H.) A gap between seen and
+unseen frames also exists without oversampling. YOLO26-medium finds 146 of 214 training boxes at 0.6 against 6 of
 42 unseen (95% interval for unseen 6.7% to 27.8%; intervals assume independent samples, which four segments do not
 give, so true uncertainty is wider).
 
@@ -102,32 +103,55 @@ dominated by a few scenes.
 ### G. Training duration
 
 Faster R-CNN cyclist AP at the five evaluated checkpoints: 0, 0.0104, 0.0079, 0.0212, 0.0267, still rising at the
-last. EfficientDet D1 and SSD MobileNet stay at 0 throughout although their overall mAP rises (EfficientDet only slightly at the end). Runs lasted 2,000
+last. For YOLO26-small, an 80-epoch run at 640 px reached cyclist AP 0.0842 against 0.027 to 0.038 for 10 epochs (see H). EfficientDet D1 and SSD MobileNet stay at 0 throughout although their overall mAP rises (EfficientDet only slightly at the end). Runs lasted 2,000
 steps (TensorFlow) or 10 epochs; the 80-epoch YOLO run had flat validation losses after about epoch 45. So "undertrained"
-is plausible for the TensorFlow runs and unsupported for the long YOLO run. Checkpoint steps were not recorded, so the
+is supported for the short YOLO26-small runs and plausible for the TensorFlow runs. The long medium run's flat
+validation loss does not rule out further cyclist gains from longer training. Checkpoint steps were not recorded, so the
 curve is by checkpoint index.
+
+### H. Controlled YOLO26-small experiments (new, 2026-12-02)
+
+Each run changes one setting from the 640 px, 10-epoch control (`configs/experiments/`, table in
+[MODEL_BENCHMARK.md](MODEL_BENCHMARK.md)). Seed noise comes from three runs of the control.
+
+| Change | mAP | Cyclist AP | mAP small |
+|---|---:|---:|---:|
+| Control, three seeds | 0.1762 to 0.1820 | 0.0267 to 0.0378 | 0.1202 to 0.1263 |
+| Input 960 px | 0.2158 | 0.0572 | 0.1633 |
+| Input 1280 px | 0.2349 | 0.0618 | 0.1822 |
+| 80 epochs | 0.2060 | 0.0842 | 0.1522 |
+| Cyclist images repeated 4 extra times | 0.1992 | 0.0869 | 0.1477 |
+
+- Resolution acts mainly on overall and small-object mAP; its effect on cyclist AP (+0.02) is about twice the seed range.
+- A longer schedule and repeating cyclist images each add about +0.05 cyclist AP, several times the seed range.
+- Repeating cyclist images used about 39% more optimiser steps than the control, so step count is a second changed
+  factor; the 80-epoch run (8 times the steps) reached the same cyclist AP, so extra steps alone are unlikely to
+  explain it, but this was not isolated.
+- Every variant is one run. Cyclist AP rests on 42 boxes in 4 segments, so these effects are suggestive, not settled.
+- None reaches YOLO26-medium at 1280 px for 80 epochs (cyclist AP 0.1359); model size and combinations were not run.
 
 ## Hypotheses against the evidence
 
 | Hypothesis | Verdict | Basis |
 |---|---|---|
-| Class imbalance | **Contributes; not sufficient** | 130:1 ratio. Fixing only the share of cyclist images did not help unseen cyclists (E). |
-| Small objects, low resolution | **Plausible, not established** | 76-82% of all boxes are small; the larger-input run improved most (B), but it changed three things. Cyclist box sizes pending. |
-| Few distinct training scenes | **Plausible** | 163 images from 22 segments; memorisation under oversampling (E). |
+| Class imbalance | **Contributes** | 130:1 ratio. Repeating cyclist images did not help unseen cyclists for Faster R-CNN (E) but raised YOLO26-small's cyclist AP from about 0.034 to 0.087 (H). The effect depends on the detector. |
+| Small objects, low resolution | **Supported for overall and small-object mAP; weaker for cyclists** | 76-82% of all boxes are small. Resolution alone raised small-object mAP from about 0.124 to 0.182 and cyclist AP by about 0.02 (H). Cyclist box sizes pending. |
+| Few distinct training scenes | **Plausible** | 163 images from 22 segments; memorisation under oversampling for Faster R-CNN (E); not seen for YOLO (H). Untested directly. |
 | Visual similarity with pedestrians | **Consistent with the data** | Another class outscored cyclist in every validation case where a box overlapped (C). Not tested directly. |
-| Short training | **Partly** | Rising cyclist AP at the final TF checkpoint (G); not for the long YOLO run. |
-| Model capacity | **Unknown** | YOLO26-s 0.038 versus -m 0.136 differs in resolution and schedule too. |
+| Short training | **Supported for YOLO26-small** | 80 epochs raised cyclist AP by about 0.05 (H); rising at the final TF checkpoint (G). |
+| Model capacity | **Unknown** | The medium run's cyclist AP 0.136 exceeds any single-factor small run (at most 0.087); model size or the combination of factors accounts for the rest. Not isolated. |
 | Confidence threshold | **Not the cause** for Faster R-CNN | Raw scores are low; lowering the threshold finds little (C, D). Open for YOLO. |
 | Occlusion, annotation quality | **Not analysed** | No attributes or manual audit available. |
 | Domain shift between train and validation | **Cannot be separated** | Confounded with the segment effect (F). |
 
 ## Limitations
 
-- 42 validation cyclists in 4 segments. One run per model, no repeated seeds, so run-to-run noise is unknown. The
-  difference between 0.0267 and 0.0069 cyclist AP may be partly noise.
+- 42 validation cyclists in 4 segments. Seed noise is known only for YOLO26-small at 640 px (3 seeds, cyclist AP range
+  0.011); for the TensorFlow runs it is unknown, and the difference between 0.0267 and 0.0069 cyclist AP may be partly
+  noise.
 - The saved diagnoses cover Faster R-CNN, EfficientDet and the oversampled Faster R-CNN; SSD and YOLO have no raw-score
   diagnosis, only the clip counts.
-- Analyses that need the TFRecords, model weights or a GPU were not repeated in this work. Nothing was retrained.
+- Analyses that need the TFRecords or model weights were not repeated. The section H experiments are new training runs.
 
 ## Not completed, and why
 
@@ -137,19 +161,18 @@ curve is by checkpoint index.
 | Failure-example gallery with false positives and misses | Dataset frames; existing images in `reports/figures/detection_cyclist_*.png` are not extended, to avoid publishing more of the dataset (see [NOTICE.md](../NOTICE.md)) |
 | Precision and false positives vs threshold; calibration | Per-image predictions on labelled frames, from the weights |
 | Occlusion, annotation audit | Attributes or manual labelling |
-| Variance across seeds | New training runs (planned, not launched) |
+| Variance across seeds for the TensorFlow models | New training runs and a seed hook (YOLO seeds: done, H) |
 
-## Recommended experiments
+## Next experiments
 
-In priority order, each changing one factor and recorded in [`configs/experiments/`](../configs/experiments/)
-(`urbanvision experiments --details`). None has been run; all cloud runs need the owner's approval.
+Done (see H): seed repeats, resolution, schedule, cyclist repetition on YOLO26-small. Next, in priority order:
 
-1. Seed repeats of the small YOLO run (about 0.42 USD): sets how large a difference must be.
-2. Resolution ablation at 960 and 1280 px (about 1.30 USD): tests the small-object hypothesis alone.
-3. Schedule ablation, 10 versus 80 epochs (about 1.40 USD).
-4. Class-balanced sampling on YOLO (about 0.30 USD): checks whether the memorisation seen with Faster R-CNN is the
-   method or the detector.
-5. Per-class threshold calibration on CPU (no cloud cost), after the weights and the cyclist box sizes are in hand.
+1. Combine the effective factors on YOLO26-small (for example 960 px, a longer schedule and cyclist repetition) and
+   repeat with a second seed: do they add up?
+2. YOLO26-medium at 640 px, 10 epochs: isolates model size.
+3. Per-class threshold calibration on a CPU (no cloud cost), after the weights and the cyclist box sizes are in hand
+   (`configs/experiments/05_threshold_calibration.yaml`).
+4. An independent cyclist test set from more scenes ([plan](../docs/CUSTOM_CYCLIST_DATASET_PLAN.md)): the 42-box,
+   4-segment validation set limits every conclusion above.
 
-Larger gains would more likely come from more distinct cyclist scenes than from re-weighting the same 163 images, but
-that is a hypothesis; this repository has no experiment on it.
+Cloud runs need the owner's approval first.

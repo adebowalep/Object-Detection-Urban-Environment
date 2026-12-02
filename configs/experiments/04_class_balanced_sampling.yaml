@@ -1,5 +1,5 @@
 name: class_balanced_sampling_yolo_small
-status: pending
+status: completed
 priority: 4
 question: Does repeating cyclist images in training raise unseen-cyclist AP, as it did not for Faster R-CNN?
 change: cyclist training images repeated 4 extra times (the oversampling used for Faster R-CNN)
@@ -16,3 +16,8 @@ relevance_to_cyclists: Direct. Tests the class-imbalance hypothesis on a second 
 how_to_run: >
   Owner approval given on 2026-12-02. Same notebook, PRESET 'balanced'. train.py repeats every
   training image that contains a cyclist 4 extra times (urban_detection.yolo.oversample, tested).
+cost_actual_usd: 0.24
+cost_actual_basis: estimated from billable seconds at 1.408 USD/h, not read from AWS
+run_keys: [yolo_balanced]
+result: >
+  mAP 0.1992, cyclist AP 0.0869 (+0.049 over the control, far above the seed range), small mAP 0.1477. Unlike Faster R-CNN, repeating cyclist images helped unseen cyclists here. The run also took about 39% more optimiser steps than the control, a second changed factor; one run.

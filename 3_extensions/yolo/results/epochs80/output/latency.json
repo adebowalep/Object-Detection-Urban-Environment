@@ -1,0 +1,11 @@
+{
+  "num_images": 50,
+  "latency_ms_mean": 9.835259500032407,
+  "latency_ms_p50": 9.81150500001604,
+  "latency_ms_p95": 10.058976050117963,
+  "saved_model_mb": 20.32,
+  "gpus": [
+    "NVIDIA A10G"
+  ],
+  "note": "Batch 1 predict call including pre- and post-processing, on the training instance."
+}
