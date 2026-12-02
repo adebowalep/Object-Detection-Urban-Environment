@@ -89,7 +89,7 @@ Security:
   12-digit account numbers: only the fake values `123456789012` and `ASIAABCDEFGHIJKLMNOP` inside tests of the
   redaction code. Result files hold `<ACCOUNT_ID>` placeholders.
 - The same scan over the added lines of the full Git history found the same two fake values only.
-- **Not machine-checkable:** the 60 console screenshots in `evidence/screenshots/` may show an account number or
+- **Not machine-checkable:** the 58 console screenshots in `evidence/screenshots/` may show an account number or
   a user name in the console header. They need a manual look before the repository is promoted.
 
 Licensing:
@@ -111,7 +111,7 @@ Findings against those terms:
 
 1. **High.** The required attribution sentence is not in the README or any notice file.
 2. **High.** The repository publishes street frames from the dataset in notebooks, `reports/figures/`,
-   `evidence/` and `portfolio/` (about 25 distinct images, some full frames). Whether this is a "small extract
+   `evidence/` and `portfolio/` (about 20 street-frame images among 75 tracked images, some full frames). Whether this is a "small extract
    for illustration" is a judgment on the terms, not something this audit can settle. The owner chose on
    2026-12-01 to show them. **This PR does not remove them, adds no new dataset imagery, and flags the question
    for the owner.** Removal is a one-line `git rm` plus `scripts/build_portfolio.py` change if the owner prefers.
