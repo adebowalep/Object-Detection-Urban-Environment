@@ -89,8 +89,9 @@ Security:
   12-digit account numbers: only the fake values `123456789012` and `ASIAABCDEFGHIJKLMNOP` inside tests of the
   redaction code. Result files hold `<ACCOUNT_ID>` placeholders.
 - The same scan over the added lines of the full Git history found the same two fake values only.
-- **Not machine-checkable:** the 58 console screenshots in `evidence/screenshots/` may show an account number or
-  a user name in the console header. They need a manual look before the repository is promoted.
+- **Not machine-checkable:** the 58 console screenshots in `evidence/screenshots/` are stated in `evidence/README.md`
+  to have account details cropped or blacked out. That was not independently verified; a manual look before the
+  repository is promoted is cheap.
 
 Licensing:
 
@@ -163,3 +164,20 @@ Findings against those terms:
 - The package stays `urban_detection`. A rename was weighed and rejected (last row above).
 - Notebooks are not rewritten. They keep running against the same package.
 - No AWS call is made anywhere in this work. Nothing is retrained.
+
+## Outcome
+
+Status of each item above once the branch was finished (see the pull request for the commits).
+
+| Item | Result |
+|---|---|
+| Waymo attribution and terms | `NOTICE.md`, attribution sentence in `README.md`, tested. Image question left open for the owner. |
+| CI and linting | `.github/workflows/ci.yml` (ruff and pytest on 3.10 and 3.12, demo build). 3.12 run locally in a clean environment; the workflow itself has not run on GitHub yet. |
+| Benchmark | `urban_detection/benchmark.py`, `reports/MODEL_BENCHMARK.md`, `.json`, `.csv`; five quoted values verified, no discrepancy. |
+| Cyclist analysis | `urban_detection/failure_analysis.py`, `reports/CYCLIST_FAILURE_ANALYSIS.md`. Box sizes, precision and calibration pending data. New finding: the 42 validation cyclists are in 4 segments. |
+| Course material | Archived locally (`backups/course_archive/`, git-ignored) and removed from the tree; history keeps it. `docs/RUNBOOK.md` and setup notes became `docs/AWS_WORKFLOW.md`; the starter audit became `docs/STARTER_CODE_FINDINGS.md`. |
+| Packaging and CLI | `pyproject.toml`, command `urbanvision` (benchmark, verify, failure-analysis, box-sizes, experiments, cleanup). |
+| Experiment records and plans | `experiment_record.py`, five pending plans with costs; nothing launched. |
+| AWS cleanup | `cleanup.py`, dry run by default, prefix-scoped, tested with a fake client; **never run against AWS**. |
+| Demo | `app/`, verified by hand with real YOLO26-medium weights, TensorFlow loader untested. |
+| Not done | Package rename, notebook slimming, TensorFlow seed hook, removal of dataset imagery, a held-out test set. |
