@@ -60,6 +60,27 @@ def convert_split(record_dir: Path, destination: Path, split: str) -> list:
     return frames
 
 
+def oversample(frames: list, class_id: int, extra_copies: int) -> dict:
+    """Write `extra_copies` more copies of every frame that has the class, next to the originals.
+
+    Same idea as the Faster R-CNN experiment (src/urban_detection/oversample.py): the class's images are repeated, no
+    pixel or label is changed. Returns the images before and after and the class's share of images.
+    """
+    if extra_copies < 0:
+        raise ValueError('extra_copies must be zero or more')
+    selected = [f for f in frames if class_id in f['labels']]
+    for frame in selected:
+        image = Path(frame['path'])
+        label = image.parents[2] / 'labels' / image.parent.name / (image.stem + '.txt')
+        for copy in range(1, extra_copies + 1):
+            (image.parent / f'{image.stem}_dup{copy}{image.suffix}').write_bytes(image.read_bytes())
+            (label.parent / f'{image.stem}_dup{copy}.txt').write_text(label.read_text())
+    total = len(frames) + len(selected) * extra_copies
+    return {'original_images': len(frames), 'images_with_class': len(selected), 'extra_images': len(selected) * extra_copies,
+            'share_before': len(selected) / len(frames), 'share_after': len(selected) * (1 + extra_copies) / total,
+            'extra_copies': extra_copies, 'class_id': class_id}
+
+
 def data_yaml(destination: Path) -> str:
     names = '\n'.join(f"  {YOLO_INDEX[c]}: {CATEGORY_INDEX[c]['name']}" for c in CLASS_IDS)
     return f'path: {destination}\ntrain: images/train\nval: images/val\nnames:\n{names}\n'

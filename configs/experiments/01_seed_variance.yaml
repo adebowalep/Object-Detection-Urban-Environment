@@ -13,5 +13,5 @@ cost_basis: two more runs at the measured 0.21 USD of the matched run (8.9 billa
 reproducibility: seed is a training argument and is recorded in job.json; the TensorFlow runs have no seed hook, so this is YOLO only
 relevance_to_cyclists: Indirect but necessary. It sets how large an improvement must be before it counts.
 how_to_run: >
-  Needs the owner approval before any spend. In 3_extensions/yolo/1_yolo_benchmark.ipynb choose the 'matched'
-  preset, set SEED to 1 then 2, set CONFIRM_LAUNCH = True for one launch at a time.
+  Owner approval given on 2026-12-02. In 3_extensions/yolo/1_yolo_benchmark.ipynb set PRESET to
+  'seed1', then 'seed2', and CONFIRM_LAUNCH = True for one launch at a time.

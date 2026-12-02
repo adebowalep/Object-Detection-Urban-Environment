@@ -14,5 +14,5 @@ cost_basis: matched-run cost plus about 40% more images per epoch
 reproducibility: oversampling is deterministic given the training list (experiments/faster_rcnn_resnet50_cyclist/oversampling.json)
 relevance_to_cyclists: Direct. Tests the class-imbalance hypothesis on a second architecture.
 how_to_run: >
-  Needs the owner approval before any spend, and a small change to 3_extensions/yolo/source_dir/train.py to
-  repeat the listed images; that change is not implemented yet.
+  Owner approval given on 2026-12-02. Same notebook, PRESET 'balanced'. train.py repeats every
+  training image that contains a cyclist 4 extra times (urban_detection.yolo.oversample, tested).
