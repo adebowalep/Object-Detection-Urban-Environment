@@ -10,7 +10,7 @@ python app/app.py --models-dir models/
 
 ## Weights
 
-The repository contains **no model weights**. Put your own in `models/` (git-ignored):
+The repository contains **no model weights**. The best YOLO26-medium weights are on [Hugging Face](https://huggingface.co/paragonadey/urbanvision-yolo26m-waymo) (research use only, Waymo terms). A hosted copy of this demo: [Hugging Face Space](https://huggingface.co/spaces/paragonadey/urbanvision-demo). Put your own in `models/` (git-ignored):
 
 | File | Where it comes from | Loader |
 |---|---|---|

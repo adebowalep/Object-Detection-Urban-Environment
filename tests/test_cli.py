@@ -32,7 +32,7 @@ def test_benchmark_writes_files(tmp_path, capsys):
 
 def test_experiments_lists_without_running_anything(capsys):
     assert cli.main(['experiments']) == 0
-    assert 'pending' in capsys.readouterr().out
+    assert 'completed' in capsys.readouterr().out
 
 
 def test_failure_analysis_command(tmp_path):

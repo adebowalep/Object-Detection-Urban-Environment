@@ -69,10 +69,9 @@ bound on recall at that threshold.
   **no labels**, so how many are right is unknown. The model's own cyclist-clip check on labelled frames finds 10 of
   42 validation cyclists at 0.25 (6 at 0.6), and on cyclist-labelled frames it draws no unmatched cyclist box in
   validation and 24 in training.
-- Precision and false-positive rate over a whole labelled test set cannot be computed from these files, because the
-  clip contains only frames that have a cyclist. **This analysis is not possible without per-image predictions on a
-  labelled set.** Scores from different architectures are not calibrated alike, so they must not be compared
-  threshold against threshold.
+- Precision and false-positive rate need per-image predictions on every labelled frame, which the clip does not give.
+  That analysis is now done for YOLO26-medium (section I). Scores from different architectures are not calibrated
+  alike, so they must not be compared threshold against threshold.
 
 ### E. Seen versus unseen cyclists
 
@@ -121,6 +120,10 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
 | Input 1280 px | 0.2349 | 0.0618 | 0.1822 |
 | 80 epochs | 0.2060 | 0.0842 | 0.1522 |
 | Cyclist images repeated 4 extra times | 0.1992 | 0.0869 | 0.1477 |
+| 80 epochs and cyclist images repeated (combination) | 0.1979 | 0.0741 | 0.1428 |
+| YOLO26-medium, 640 px, 10 epochs | 0.2127 | 0.0827 | 0.1564 |
+| 1280 px + 80 epochs + repeated cyclists, seed 0 | 0.2299 | 0.0691 | 0.1793 |
+| same, seed 1 | 0.2478 | 0.1236 | 0.1975 |
 
 - Resolution acts mainly on overall and small-object mAP; its effect on cyclist AP (+0.02) is about twice the seed range.
 - A longer schedule and repeating cyclist images each add about +0.05 cyclist AP, several times the seed range.
@@ -128,7 +131,35 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
   factor; the 80-epoch run (8 times the steps) reached the same cyclist AP, so extra steps alone are unlikely to
   explain it, but this was not isolated.
 - Every variant is one run. Cyclist AP rests on 42 boxes in 4 segments, so these effects are suggestive, not settled.
-- None reaches YOLO26-medium at 1280 px for 80 epochs (cyclist AP 0.1359); model size and combinations were not run.
+- **The two gains do not add up.** The combination of 80 epochs and repeated cyclist images (cyclist AP 0.0741) is not
+  better than either alone (0.0842, 0.0869); the gap is about the seed range (0.011), so the plain reading is that
+  once training is long, repeating the same 163 cyclist images adds nothing. One run.
+- At 1280 px the same combination gave cyclist AP 0.0691 (seed 0) and 0.1236 (seed 1): seed noise at that size is
+  about 0.055, five times the 640 px spread, so these two runs cannot rank the settings. The medium model at 640 px
+  reached 0.0827, about the gain of each single factor on the small model.
+- None reaches YOLO26-medium at 1280 px for 80 epochs (cyclist AP 0.1359); the large model with resolution and
+  schedule together is the only configuration so far above 0.13 without a seed-dependent result.
+
+### I. Per-class thresholds (YOLO26-medium, 1280 px, all 258 validation images)
+
+Greedy matching at IoU 0.5 per class and image, from `scripts/export_predictions.py` and `urbanvision calibrate`
+([`threshold_calibration.json`](threshold_calibration.json)). Score thresholds of 0.10, 0.25, 0.40 and 0.60:
+
+| Cyclist, score at least | Found of 42 | False boxes | Precision | Recall | F1 | False boxes per image |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.10 | 10 | 18 | 0.36 | 0.24 | 0.29 | 0.070 |
+| 0.25 | 10 | 6 | 0.63 | 0.24 | **0.34** | 0.023 |
+| 0.40 | 7 | 4 | 0.64 | 0.17 | 0.26 | 0.016 |
+| 0.60 | 6 | 1 | 0.86 | 0.14 | 0.24 | 0.004 |
+
+- **Recall is capped by the model.** Going from 0.25 to 0.10 finds no extra cyclist and adds 12 false boxes. The 32
+  missed cyclists have no matching box with a score even of 0.10, so no threshold recovers them.
+- Best F1 per class: vehicle 0.711 at 0.35, pedestrian 0.575 at 0.20, cyclist 0.345 at 0.25. A single global
+  threshold of 0.25 costs little for vehicles and pedestrians (F1 0.708 and 0.572) and nothing for cyclists.
+- Leave-one-segment-out chose the same threshold for every held-out segment (vehicle: 0.30 once, otherwise 0.35), so
+  the choice is stable but, for cyclists, only 4 segments carry evidence.
+- Limits: one model; the cyclist precision rests on 16 predicted boxes; the same validation set was used to
+  compare models, so these figures are descriptive, not an untouched test.
 
 ## Hypotheses against the evidence
 
@@ -139,8 +170,8 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
 | Few distinct training scenes | **Plausible** | 163 images from 22 segments; memorisation under oversampling for Faster R-CNN (E); not seen for YOLO (H). Untested directly. |
 | Visual similarity with pedestrians | **Consistent with the data** | Another class outscored cyclist in every validation case where a box overlapped (C). Not tested directly. |
 | Short training | **Supported for YOLO26-small** | 80 epochs raised cyclist AP by about 0.05 (H); rising at the final TF checkpoint (G). |
-| Model capacity | **Unknown** | The medium run's cyclist AP 0.136 exceeds any single-factor small run (at most 0.087); model size or the combination of factors accounts for the rest. Not isolated. |
-| Confidence threshold | **Not the cause** for Faster R-CNN | Raw scores are low; lowering the threshold finds little (C, D). Open for YOLO. |
+| Model capacity | **Contributes** | The medium model at 640 px, 10 epochs reaches cyclist AP 0.083 (+0.045 over the small control, one seed), about the gain of each other single factor; the best medium run (0.136) combines size, resolution and schedule. |
+| Confidence threshold | **Not the cause** | Faster R-CNN raw scores are low (C, D). For YOLO26-medium, 0.10 finds the same 10 of 42 as 0.25 (I). |
 | Occlusion, annotation quality | **Not analysed** | No attributes or manual audit available. |
 | Domain shift between train and validation | **Cannot be separated** | Confounded with the segment effect (F). |
 
@@ -159,19 +190,19 @@ Each run changes one setting from the 640 px, 10-epoch control (`configs/experim
 |---|---|
 | Per-class box size and aspect ratio | TFRecords (code ready, tested on synthetic boxes) |
 | Failure-example gallery with false positives and misses | Dataset frames; existing images in `reports/figures/detection_cyclist_*.png` are not extended, to avoid publishing more of the dataset (see [NOTICE.md](../NOTICE.md)) |
-| Precision and false positives vs threshold; calibration | Per-image predictions on labelled frames, from the weights |
+| Precision and false positives vs threshold for the TF models and YOLO26-small | Per-image predictions from those weights (done for YOLO26-medium, I) |
 | Occlusion, annotation audit | Attributes or manual labelling |
 | Variance across seeds for the TensorFlow models | New training runs and a seed hook (YOLO seeds: done, H) |
 
 ## Next experiments
 
-Done (see H): seed repeats, resolution, schedule, cyclist repetition on YOLO26-small. Next, in priority order:
+Done (see H, I): seed repeats, resolution, schedule, cyclist repetition on YOLO26-small, threshold calibration. Next, in priority order:
 
-1. Combine the effective factors on YOLO26-small (for example 960 px, a longer schedule and cyclist repetition) and
-   repeat with a second seed: do they add up?
+1. Combine the effective factors on YOLO26-small. Done at 640 px (80 epochs plus cyclist repetition: they did not add
+   up, H). Next: the same at 1280 px, then a repeat with a second seed.
 2. YOLO26-medium at 640 px, 10 epochs: isolates model size.
-3. Per-class threshold calibration on a CPU (no cloud cost), after the weights and the cyclist box sizes are in hand
-   (`configs/experiments/05_threshold_calibration.yaml`).
+3. Threshold calibration is done for YOLO26-medium (I): it shows the limit is recall, so more or different training
+   data matters more than thresholds.
 4. An independent cyclist test set from more scenes ([plan](../docs/CUSTOM_CYCLIST_DATASET_PLAN.md)): the 42-box,
    4-segment validation set limits every conclusion above.
 

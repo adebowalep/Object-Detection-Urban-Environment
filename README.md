@@ -5,7 +5,7 @@
 > How reliably can modern object-detection architectures find vehicles, pedestrians and cyclists in urban driving
 > scenes, and what trade-offs appear between accuracy, latency and cost?
 
-Six measured training runs on one validation set (TensorFlow Object Detection API on SageMaker, plus Ultralytics
+Sixteen measured training runs on one validation set (TensorFlow Object Detection API on SageMaker, plus Ultralytics
 YOLO26), a deployed endpoint, and a systematic look at why cyclists are detected so poorly. The project started from a
 student starter and is documented as such: see [NOTICE.md](NOTICE.md).
 
@@ -32,6 +32,10 @@ All numbers are from the owner's runs and use a validation set of 258 images. Ru
   from about 0.034 to 0.087, well beyond the seed-to-seed spread of 0.011.
 - **What moved YOLO26-small most** ([controlled runs](reports/MODEL_BENCHMARK.md)): resolution for overall mAP (0.18 to
   0.235 at 1280 px), longer training and cyclist repetition for cyclist AP (about 0.085 each). Each is one run.
+- **Combining the helpful settings did not add up, and at 1280 px the seed dominates.** At 640 px, 80 epochs plus
+  cyclist repetition gave cyclist AP 0.074, below either alone. At 1280 px the full combination gave 0.069 with one
+  seed and 0.124 with another; the medium model at 640 px gave 0.083. Seed noise there is about five times larger
+  than at 640 px.
 - **Fixing a configuration defect was needed before cyclists could be learned at all.** The starter set
   `num_classes: 3` while labels use ids 1, 2 and 4, which turns cyclist targets into all zeros
   ([findings](docs/STARTER_CODE_FINDINGS.md)).
@@ -86,8 +90,8 @@ for the owner described there.
 suggest. In short: cyclists are rare and few distinct scenes; for the selected model about 70% of unseen cyclists have
 no overlapping prediction at all, and where a box overlaps another class scores higher; score thresholds do not fix
 Faster R-CNN; repeating the same images does not transfer for Faster R-CNN but does help YOLO. Small size is
-plausible but cyclist-specific box sizes need the TFRecords and are pending. Four of five planned single-factor
-experiments have been run ([`configs/experiments/`](configs/experiments/)); the fifth, threshold calibration, has not.
+plausible but cyclist-specific box sizes need the TFRecords and are pending. All planned single-factor experiments and combinations have been run ([`configs/experiments/`](configs/experiments/)). Threshold calibration on YOLO26-medium shows the
+limit is the model, not the threshold: at 0.10 it finds the same 10 of 42 cyclists as at 0.25, with 12 more false boxes.
 
 ## Reproducibility
 
@@ -105,7 +109,10 @@ retraining costs about 0.21 to 2.94 USD per run.
 
 ## Local inference
 
-No weights are committed (licence reasons, see NOTICE). With your own weights from a finished run:
+No weights are committed to this repository. The trained YOLO26-medium weights (1280 px, the best run) are published
+separately for research use only, under the Waymo agreement, with its notice and a copy of the agreement:
+[paragonadey/urbanvision-yolo26m-waymo on Hugging Face](https://huggingface.co/paragonadey/urbanvision-yolo26m-waymo).
+A hosted copy of the demo runs on free CPU (it sleeps when idle and takes several seconds per image): [UrbanVision demo on Hugging Face Spaces](https://huggingface.co/spaces/paragonadey/urbanvision-demo). To run it yourself, download `yolo_last.pt` into `models/`, or use your own weights from a finished run:
 
 ```bash
 pip install -e ".[demo]"
@@ -115,6 +122,8 @@ python app/app.py --models-dir models/
 The page lets you upload an image, pick a model and threshold, and see boxes, classes, scores and timing. Without
 weights it says so and does nothing else. It was verified by hand with YOLO26-medium weights on one frame and by
 automated tests with a stub; the TensorFlow loader is written but not run. See [app/README.md](app/README.md).
+
+![The demo on a street photo: 9 vehicles, 15 pedestrians and 1 cyclist found at score 0.25](reports/figures/demo_screenshot.jpg)
 
 ## AWS deployment (optional)
 
@@ -165,10 +174,9 @@ notebook for no behavioural gain ([audit](docs/MODERNIZATION_AUDIT.md)).
 
 ## Future work
 
-The single factors are now measured, so the next experiments are combinations: resolution with a longer schedule and
-cyclist repetition on YOLO26-small, then YOLO26-medium to isolate model size; also seed repeats at the new
-settings and per-class threshold calibration. Then more distinct cyclist scenes, for which
-[a plan](docs/CUSTOM_CYCLIST_DATASET_PLAN.md) exists but no experiment yet.
+The single factors and the combinations are measured. At 1280 px the seed moved cyclist AP from 0.069 to 0.124, so
+the next step is not another setting but more evidence: several seeds per configuration, and more distinct cyclist
+scenes, for which [a plan](docs/CUSTOM_CYCLIST_DATASET_PLAN.md) exists but no experiment yet.
 
 ## Licence and attribution
 

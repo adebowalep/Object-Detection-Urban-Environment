@@ -1,0 +1,248 @@
+{
+  "model": "backups/yolo26m_best_model.tar.gz",
+  "imgsz": 1280,
+  "images": 258,
+  "segments": 13,
+  "classes": {
+    "vehicle": {
+      "labelled_boxes": 5963,
+      "images_with_class": 258,
+      "segments_with_class": 13,
+      "fixed_thresholds": [
+        {
+          "threshold": 0.1,
+          "tp": 3954,
+          "fp": 1965,
+          "fn": 2009,
+          "precision": 0.6680182463253928,
+          "recall": 0.6630890491363408,
+          "f1": 0.6655445211243899,
+          "false_alarms_per_image": 7.616279069767442
+        },
+        {
+          "threshold": 0.25,
+          "tp": 3774,
+          "fp": 931,
+          "fn": 2189,
+          "precision": 0.8021253985122211,
+          "recall": 0.632902901224216,
+          "f1": 0.7075365579302587,
+          "false_alarms_per_image": 3.608527131782946
+        },
+        {
+          "threshold": 0.4,
+          "tp": 3564,
+          "fp": 525,
+          "fn": 2399,
+          "precision": 0.871606749816581,
+          "recall": 0.5976857286600704,
+          "f1": 0.7091126144050935,
+          "false_alarms_per_image": 2.0348837209302326
+        },
+        {
+          "threshold": 0.6,
+          "tp": 3139,
+          "fp": 208,
+          "fn": 2824,
+          "precision": 0.9378547953391096,
+          "recall": 0.5264128794231092,
+          "f1": 0.6743286788399571,
+          "false_alarms_per_image": 0.8062015503875969
+        }
+      ],
+      "best_f1_on_all_data": {
+        "threshold": 0.35,
+        "tp": 3639,
+        "fp": 633,
+        "fn": 2324,
+        "precision": 0.8518258426966292,
+        "recall": 0.6102632902901224,
+        "f1": 0.7110893991206644,
+        "false_alarms_per_image": 2.453488372093023
+      },
+      "leave_one_segment_out": {
+        "thresholds_by_held_out_segment": {
+          "segment-1191788760630624072_3880_000_3900_000_with_camera_labels.tfrecord": 0.35,
+          "segment-11925224148023145510_1040_000_1060_000_with_camera_labels.tfrecord": 0.35,
+          "segment-11928449532664718059_1200_000_1220_000_with_camera_labels.tfrecord": 0.35,
+          "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord": 0.35,
+          "segment-11967272535264406807_580_000_600_000_with_camera_labels.tfrecord": 0.35,
+          "segment-11971497357570544465_1200_000_1220_000_with_camera_labels.tfrecord": 0.35,
+          "segment-12012663867578114640_820_000_840_000_with_camera_labels.tfrecord": 0.3,
+          "segment-12027892938363296829_4086_280_4106_280_with_camera_labels.tfrecord": 0.35,
+          "segment-1208303279778032257_1360_000_1380_000_with_camera_labels.tfrecord": 0.35,
+          "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord": 0.35,
+          "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord": 0.35,
+          "segment-12179768245749640056_5561_070_5581_070_with_camera_labels.tfrecord": 0.35,
+          "segment-12200383401366682847_2552_140_2572_140_with_camera_labels.tfrecord": 0.35
+        },
+        "tp": 3646,
+        "fp": 670,
+        "fn": 2317,
+        "precision": 0.8447636700648748,
+        "recall": 0.6114371960422607,
+        "f1": 0.7094075299153614
+      }
+    },
+    "pedestrian": {
+      "labelled_boxes": 2114,
+      "images_with_class": 162,
+      "segments_with_class": 10,
+      "fixed_thresholds": [
+        {
+          "threshold": 0.1,
+          "tp": 1122,
+          "fp": 924,
+          "fn": 992,
+          "precision": 0.5483870967741935,
+          "recall": 0.5307473982970672,
+          "f1": 0.5394230769230769,
+          "false_alarms_per_image": 3.5813953488372094
+        },
+        {
+          "threshold": 0.25,
+          "tp": 1007,
+          "fp": 401,
+          "fn": 1107,
+          "precision": 0.7151988636363636,
+          "recall": 0.4763481551561022,
+          "f1": 0.5718341851220897,
+          "false_alarms_per_image": 1.554263565891473
+        },
+        {
+          "threshold": 0.4,
+          "tp": 906,
+          "fp": 223,
+          "fn": 1208,
+          "precision": 0.8024800708591674,
+          "recall": 0.42857142857142855,
+          "f1": 0.5587419056429233,
+          "false_alarms_per_image": 0.8643410852713178
+        },
+        {
+          "threshold": 0.6,
+          "tp": 714,
+          "fp": 80,
+          "fn": 1400,
+          "precision": 0.8992443324937027,
+          "recall": 0.33774834437086093,
+          "f1": 0.49105914718019256,
+          "false_alarms_per_image": 0.31007751937984496
+        }
+      ],
+      "best_f1_on_all_data": {
+        "threshold": 0.2,
+        "tp": 1049,
+        "fp": 488,
+        "fn": 1065,
+        "precision": 0.682498373454782,
+        "recall": 0.49621570482497634,
+        "f1": 0.574637085729937,
+        "false_alarms_per_image": 1.8914728682170543
+      },
+      "leave_one_segment_out": {
+        "thresholds_by_held_out_segment": {
+          "segment-1191788760630624072_3880_000_3900_000_with_camera_labels.tfrecord": 0.2,
+          "segment-11925224148023145510_1040_000_1060_000_with_camera_labels.tfrecord": 0.2,
+          "segment-11928449532664718059_1200_000_1220_000_with_camera_labels.tfrecord": 0.2,
+          "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord": 0.2,
+          "segment-11967272535264406807_580_000_600_000_with_camera_labels.tfrecord": 0.2,
+          "segment-11971497357570544465_1200_000_1220_000_with_camera_labels.tfrecord": 0.2,
+          "segment-12012663867578114640_820_000_840_000_with_camera_labels.tfrecord": 0.2,
+          "segment-12027892938363296829_4086_280_4106_280_with_camera_labels.tfrecord": 0.2,
+          "segment-1208303279778032257_1360_000_1380_000_with_camera_labels.tfrecord": 0.2,
+          "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord": 0.2,
+          "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord": 0.2,
+          "segment-12179768245749640056_5561_070_5581_070_with_camera_labels.tfrecord": 0.2,
+          "segment-12200383401366682847_2552_140_2572_140_with_camera_labels.tfrecord": 0.2
+        },
+        "tp": 1049,
+        "fp": 488,
+        "fn": 1065,
+        "precision": 0.682498373454782,
+        "recall": 0.49621570482497634,
+        "f1": 0.574637085729937
+      }
+    },
+    "cyclist": {
+      "labelled_boxes": 42,
+      "images_with_class": 42,
+      "segments_with_class": 4,
+      "fixed_thresholds": [
+        {
+          "threshold": 0.1,
+          "tp": 10,
+          "fp": 18,
+          "fn": 32,
+          "precision": 0.35714285714285715,
+          "recall": 0.23809523809523808,
+          "f1": 0.2857142857142857,
+          "false_alarms_per_image": 0.06976744186046512
+        },
+        {
+          "threshold": 0.25,
+          "tp": 10,
+          "fp": 6,
+          "fn": 32,
+          "precision": 0.625,
+          "recall": 0.23809523809523808,
+          "f1": 0.3448275862068966,
+          "false_alarms_per_image": 0.023255813953488372
+        },
+        {
+          "threshold": 0.4,
+          "tp": 7,
+          "fp": 4,
+          "fn": 35,
+          "precision": 0.6363636363636364,
+          "recall": 0.16666666666666666,
+          "f1": 0.2641509433962264,
+          "false_alarms_per_image": 0.015503875968992248
+        },
+        {
+          "threshold": 0.6,
+          "tp": 6,
+          "fp": 1,
+          "fn": 36,
+          "precision": 0.8571428571428571,
+          "recall": 0.14285714285714285,
+          "f1": 0.24489795918367346,
+          "false_alarms_per_image": 0.003875968992248062
+        }
+      ],
+      "best_f1_on_all_data": {
+        "threshold": 0.25,
+        "tp": 10,
+        "fp": 6,
+        "fn": 32,
+        "precision": 0.625,
+        "recall": 0.23809523809523808,
+        "f1": 0.3448275862068966,
+        "false_alarms_per_image": 0.023255813953488372
+      },
+      "leave_one_segment_out": {
+        "thresholds_by_held_out_segment": {
+          "segment-1191788760630624072_3880_000_3900_000_with_camera_labels.tfrecord": 0.25,
+          "segment-11925224148023145510_1040_000_1060_000_with_camera_labels.tfrecord": 0.25,
+          "segment-11928449532664718059_1200_000_1220_000_with_camera_labels.tfrecord": 0.25,
+          "segment-11940460932056521663_1760_000_1780_000_with_camera_labels.tfrecord": 0.25,
+          "segment-11967272535264406807_580_000_600_000_with_camera_labels.tfrecord": 0.25,
+          "segment-11971497357570544465_1200_000_1220_000_with_camera_labels.tfrecord": 0.25,
+          "segment-12012663867578114640_820_000_840_000_with_camera_labels.tfrecord": 0.25,
+          "segment-12027892938363296829_4086_280_4106_280_with_camera_labels.tfrecord": 0.25,
+          "segment-1208303279778032257_1360_000_1380_000_with_camera_labels.tfrecord": 0.25,
+          "segment-12161824480686739258_1813_380_1833_380_with_camera_labels.tfrecord": 0.25,
+          "segment-12174529769287588121_3848_440_3868_440_with_camera_labels.tfrecord": 0.25,
+          "segment-12179768245749640056_5561_070_5581_070_with_camera_labels.tfrecord": 0.25,
+          "segment-12200383401366682847_2552_140_2572_140_with_camera_labels.tfrecord": 0.25
+        },
+        "tp": 10,
+        "fp": 6,
+        "fn": 32,
+        "precision": 0.625,
+        "recall": 0.23809523809523808,
+        "f1": 0.3448275862068966
+      }
+    }
+  }
+}

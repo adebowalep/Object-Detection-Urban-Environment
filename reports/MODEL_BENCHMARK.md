@@ -1,7 +1,7 @@
 # Model benchmark
 
-Twelve measured runs on one validation set: three TensorFlow Object Detection API models, a follow-up that
-oversampled cyclists, two Ultralytics YOLO26 headline runs, and six single-factor YOLO experiments. The table is generated from the result files by
+Sixteen measured runs on one validation set: three TensorFlow Object Detection API models, a follow-up that
+oversampled cyclists, two Ultralytics YOLO26 headline runs, seven single-factor YOLO experiments (including the medium model at 640 px) and three combinations. The table is generated from the result files by
 `urbanvision benchmark`; `urbanvision verify` checks quoted numbers against them.
 
 > **This is not a controlled comparison.** The runs differ in framework, input size, schedule and augmentation,
@@ -52,11 +52,24 @@ oversampled cyclists, two Ultralytics YOLO26 headline runs, and six single-facto
 | YOLO26-small, 640 px, 80 epochs: epochs 80 | 0.2060 | +0.0256 | 0.0842 | +0.0464 | 0.1522 | 34.2 | 0.80 |
 | YOLO26-small, 1280 px: imgsz 1280 | 0.2349 | +0.0545 | 0.0618 | +0.0240 | 0.1822 | 14.1 | 0.33 |
 | YOLO26-small, 960 px: imgsz 960 | 0.2158 | +0.0354 | 0.0572 | +0.0194 | 0.1633 | 10.6 | 0.25 |
+| YOLO26-medium, 640 px, 10 epochs: model yolo26m.pt | 0.2127 | +0.0323 | 0.0827 | +0.0449 | 0.1564 | 10.0 | 0.24 |
 | YOLO26-small, cyclist images repeated: oversample_extra 4, oversample_class 4 | 0.1992 | +0.0188 | 0.0869 | +0.0491 | 0.1477 | 10.1 | 0.24 |
 
 Seed-to-seed spread at 640 px, 10 epochs (3 runs): mAP 0.1762 to 0.1820 (range 0.0058), cyclist AP 0.0267 to 0.0378 (range 0.0111).
 
-Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/balanced/results.json`, `3_extensions/yolo/results/epochs80/results.json`, `3_extensions/yolo/results/seed1/results.json`, `3_extensions/yolo/results/seed2/results.json`, `3_extensions/yolo/results/res960/results.json`, `3_extensions/yolo/results/best/results.json`, `3_extensions/yolo/results/res1280/results.json`.
+### Combinations on YOLO26-small
+
+| Run (change from the control) | mAP | vs control | Cyclist AP | vs control | mAP small | Billable min | Est. USD |
+|---|---|---|---|---|---|---|---|
+| YOLO26-small, matched (control, seed 0) | 0.1804 |  | 0.0378 |  | 0.1202 | 8.9 | 0.21 |
+| YOLO26-small, 640 px, 80 epochs (single factor) | 0.2060 | +0.0256 | 0.0842 | +0.0464 | 0.1522 | 34.2 | 0.80 |
+| YOLO26-small, cyclist images repeated (single factor) | 0.1992 | +0.0188 | 0.0869 | +0.0491 | 0.1477 | 10.1 | 0.24 |
+| YOLO26-small, 1280 px (single factor) | 0.2349 | +0.0545 | 0.0618 | +0.0240 | 0.1822 | 14.1 | 0.33 |
+| YOLO26-small, 80 epochs + cyclist images repeated: epochs 80, oversample_extra 4, oversample_class 4 | 0.1979 | +0.0175 | 0.0741 | +0.0363 | 0.1428 | 44.8 | 1.05 |
+| YOLO26-small, 1280 px + 80 epochs + cyclist images repeated: epochs 80, imgsz 1280, oversample_extra 4, oversample_class 4 | 0.2299 | +0.0494 | 0.0691 | +0.0312 | 0.1793 | 100.7 | 2.36 |
+| YOLO26-small, 1280 px + 80 epochs + repeated cyclists, seed 1: epochs 80, imgsz 1280, seed 1, oversample_extra 4, oversample_class 4 | 0.2478 | +0.0674 | 0.1236 | +0.0858 | 0.1975 | 99.2 | 2.33 |
+
+Sources: `experiments/efficientdet_d1/results.json`, `experiments/faster_rcnn_resnet50/results.json`, `experiments/faster_rcnn_resnet50_cyclist/results.json`, `experiments/ssd_mobilenet_v2_fpnlite/results.json`, `3_extensions/yolo/results/matched/results.json`, `3_extensions/yolo/results/balanced/results.json`, `3_extensions/yolo/results/combo640/results.json`, `3_extensions/yolo/results/epochs80/results.json`, `3_extensions/yolo/results/medium640/results.json`, `3_extensions/yolo/results/seed1/results.json`, `3_extensions/yolo/results/seed2/results.json`, `3_extensions/yolo/results/res960/results.json`, `3_extensions/yolo/results/best/results.json`, `3_extensions/yolo/results/combo1280/results.json`, `3_extensions/yolo/results/combo1280s1/results.json`, `3_extensions/yolo/results/res1280/results.json`.
 <!-- benchmark:end -->
 
 `reports/benchmark.json` and `reports/benchmark.csv` hold the same values with more columns (AR@100, AP@.75).
@@ -109,8 +122,19 @@ What the table supports:
   - **A longer schedule** (80 epochs at 640 px) raises mAP by 0.026 and cyclist AP by 0.046.
   - **Repeating the cyclist training images four times** raises cyclist AP by 0.049 and mAP by 0.019; that run also
     takes about 39% more optimiser steps.
-  - None of these reaches the best run (mAP 0.2664, cyclist AP 0.1359), so model size or the combination matters;
-    combinations were not run. Each variant is a single run.
+  - **The two cyclist gains do not add up.** A longer schedule and repeated cyclist images together (`yolo_combo640`)
+    give mAP 0.1979 and cyclist AP 0.0741, no better than either alone (0.0842 and 0.0869; the gap is about the
+    size of the seed range, 0.011). Once the model trains for 80 epochs, repeating the cyclist images adds nothing
+    measurable. One run.
+  - **At 1280 px the seed matters more than the combination.** Resolution, 80 epochs and repeated cyclists together
+    (`yolo_combo1280`, seed 0) give mAP 0.2299 and cyclist AP 0.0691; the same settings with seed 1
+    (`yolo_combo1280s1`) give 0.2478 and 0.1236. The seed alone moved cyclist AP by 0.055, five times the 640 px
+    spread, so no 1280 px cyclist comparison is settled. mAP stays near resolution alone (0.2349). Each run took
+    1.7 h (about 2.35 USD).
+  - **Model size** (`yolo_medium640`, YOLO26-medium at 640 px, 10 epochs) gives mAP 0.2127 (+0.032) and cyclist AP
+    0.0827 (+0.045) at 10.6 ms, as much as 80 epochs or repeated cyclists on the small model. One seed.
+  - None of the 640 px settings reaches the best run (mAP 0.2664, cyclist AP 0.1359); the large model with
+    resolution and schedule together does. Each variant is one or two runs.
 
 What it does not support: a statement that one architecture is better in general, any statement about performance
 outside this validation set, or anything about safety.

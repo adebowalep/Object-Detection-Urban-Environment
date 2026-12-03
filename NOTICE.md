@@ -44,7 +44,9 @@ was read on 2026-12-02). In short, as the repository owner understands it; read 
 - Only small extracts of data may be published, for illustration in research publications.
 - Trained model weights may be published only with a prominent notice that they are released under the Waymo
   agreement, that further use is subject to its non-commercial terms, a copy of the agreement, and the attribution
-  above. **No weights are committed to this repository.**
+  above. **No weights are committed to this repository.** The YOLO26-medium weights of the best run were published on
+  2026-12-03 at https://huggingface.co/paragonadey/urbanvision-yolo26m-waymo with that notice, the attribution and a copy of
+  the agreement, under the clause on distributing trained models; they also carry the Ultralytics AGPL-3.0 terms. A demo Space that loads them is at https://huggingface.co/spaces/paragonadey/urbanvision-demo (its source files are public there).
 - Models and weights must not be used in operating a vehicle, in production systems or for primarily commercial
   purposes. Nothing here is suitable for that, and the results are far below what such use would need.
 
