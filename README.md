@@ -119,11 +119,11 @@ pip install -e ".[demo]"
 python app/app.py --models-dir models/
 ```
 
-The page lets you upload an image, pick a model and threshold, and see boxes, classes, scores and timing.
-
-![The demo on a street photo: 9 vehicles, 15 pedestrians and 1 cyclist found at score 0.25](reports/figures/demo_screenshot.jpg) Without
+The page lets you upload an image, pick a model and threshold, and see boxes, classes, scores and timing. Without
 weights it says so and does nothing else. It was verified by hand with YOLO26-medium weights on one frame and by
 automated tests with a stub; the TensorFlow loader is written but not run. See [app/README.md](app/README.md).
+
+![The demo on a street photo: 9 vehicles, 15 pedestrians and 1 cyclist found at score 0.25](reports/figures/demo_screenshot.jpg)
 
 ## AWS deployment (optional)
 
